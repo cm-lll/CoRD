@@ -1,0 +1,54 @@
+{
+ "bank": "DBLP",
+ "inputs": [
+  "9681c413e4871ff8b2bebc51f974bb9a99f0775cd9d95e168711e68e32a81747",
+  "1a171126cc200943366a16cf8031578cebe8278be306463c41b8d8262b3b3ed8"
+ ],
+ "fit": [
+  {
+   "relation": 1,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 83,
+   "maxerr": 0.0005706592220500123,
+   "grad": 1.0436836306285569e-12
+  },
+  {
+   "relation": 2,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 543,
+   "maxerr": 0.0006086564569800501,
+   "grad": 1.0635690006650933e-10
+  },
+  {
+   "relation": 3,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 29,
+   "maxerr": 0.0002087262407712842,
+   "grad": 1.496381957146603e-13
+  }
+ ],
+ "ref": {
+  "n": 11240,
+  "m": 36645,
+  "layers": 3,
+  "maxdeg": 951,
+  "sha": "223e1abb20d42d515fc8ecf98336b2c42414db2fe3bb80cfbad8d4f758b058ca"
+ },
+ "perm": {
+  "n": 11240,
+  "m": 36645,
+  "layers": 3,
+  "maxdeg": 951,
+  "sha": "a3f113f13457c02f7e875f750458e479bae7b6d1e7b7101c12323dcf28d10b6f"
+ },
+ "bcm": {
+  "n": 11240,
+  "m": 36654,
+  "layers": 3,
+  "maxdeg": 916,
+  "sha": "9a4a2da4b16ace40f1a2c1abd379e31db7637320e25a30ec75334e355af30f0d"
+ }
+}

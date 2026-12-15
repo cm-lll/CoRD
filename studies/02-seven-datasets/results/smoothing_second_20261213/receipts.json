@@ -1,0 +1,1346 @@
+[
+ {
+  "bank": "DBLP_1",
+  "seed": 1859101,
+  "index": 645001,
+  "reference_edges": 281,
+  "edges": [
+   632,
+   609
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "09165522cf74de24526d9de3195d527999b5ec37efa51a0e65d220672d9cfaf2",
+   "sample_1.npz": "3cd54abd31f4ae2a74f29e91d2936665d985ba7a189ce31a45edb78560ceaf3c",
+   "generator.pt": "2df1d814387196a26cf65d9cda2b76ba1df1599dcec47ece8bb9a86d97978aee"
+  }
+ },
+ {
+  "bank": "DBLP_1",
+  "seed": 1859100,
+  "index": 645000,
+  "reference_edges": 281,
+  "edges": [
+   954,
+   769
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "9fdc712a248aa3b5e99945ce04f6b8dd1e4edac623c720474fff1536a07dbcf0",
+   "sample_1.npz": "bdaf8ded5fc9f2ad055bce54e163891abf833abe78cd11595e1601f780a215f3",
+   "generator.pt": "3d5c5be3a8b7cca6861cbe996010b6b608a9f15079688dec9a61ffaebdab3d89"
+  }
+ },
+ {
+  "bank": "MovieLens_1",
+  "seed": 1859701,
+  "index": 645001,
+  "reference_edges": 671,
+  "edges": [
+   3961,
+   4339
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "de3e992dc9c2a603daf0c810fe551781fc2b6bf902e86f697ee6f765d877e670",
+   "sample_1.npz": "f04f320eb15e5a3be7ef7ee40323ccf11a6fb3fd43141f979e384425af38c0f7",
+   "generator.pt": "d2e079917ef3a0a43cbb140902baa67b5c21c8e6559ba6fce28dddbf7b460633"
+  }
+ },
+ {
+  "bank": "MovieLens_1",
+  "seed": 1859700,
+  "index": 645000,
+  "reference_edges": 671,
+  "edges": [
+   820,
+   691
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "7331f2c6b02460235b82e244950a842ba1e9dc25a4f455023a6614309cc87280",
+   "sample_1.npz": "1b1bd8462207a6f6886db45ce35e2d1a799aba0da05a18505b1cf849d47a17e2",
+   "generator.pt": "b71c061aec09bdddac76cfd8de42c7022bdf102753b98fba411a98582c3e1ddc"
+  }
+ },
+ {
+  "bank": "MovieLens_2",
+  "seed": 1859800,
+  "index": 645000,
+  "reference_edges": 649,
+  "edges": [
+   3816,
+   3491
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "f2f62da06203976f11e2cbe6e53f4ffccd54e52d3af6814e6b5da41b5a3a23aa",
+   "sample_1.npz": "7e279c28e7635c720ea27f0b3cf403afc0a07319893c91ce3cd33c31e8a29034",
+   "generator.pt": "0b5fffe2ee7fb06bc2fb247fb1403d3e62c29888d520f11a732b4339ce5cee8e"
+  }
+ },
+ {
+  "bank": "LastFM_1",
+  "seed": 1860300,
+  "index": 645000,
+  "reference_edges": 350,
+  "edges": [
+   2426,
+   2491
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "84203719a455dc5de45689c29404534d3153a9a43d3e87393c2b872290c2a560",
+   "sample_1.npz": "c7995918191088f390d88bc325ffd4d61bb2bee3fe14660cc7899af6dd629472",
+   "generator.pt": "34d8572f53cd72d703e04a94041f3eba83057eaf743040465ef8edb4cc534da4"
+  }
+ },
+ {
+  "bank": "LastFM_1",
+  "seed": 1860301,
+  "index": 645001,
+  "reference_edges": 350,
+  "edges": [
+   1120,
+   1129
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "132695b5b56eeccec02005a7c95eb46772061e5dd6cae6ab5ece0ee35251e8ca",
+   "sample_1.npz": "06e7977a949392e996712b2be8a03344e6b8d83d13bafee6d0543aec72ec8621",
+   "generator.pt": "45b33a6249238061f80efc5e8b2f3bfb67d70d4c189b023565c38b297560c37b"
+  }
+ },
+ {
+  "bank": "IMDB_1",
+  "seed": 1857301,
+  "index": 645001,
+  "reference_edges": 248,
+  "edges": [
+   857,
+   856
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "aaa38efb6a2f0976beba8cfd85eb55bf28d01de888873fad8973e57a7c0e803a",
+   "sample_1.npz": "52efb0b740e5ebc28dd2e10f28ce4179eb554a469b0a2cb78f64eabd2e89dab5",
+   "generator.pt": "397d369d2947062f1200dfaf9bb2badeabf7779e777d01f8193a75e7ab610b61"
+  }
+ },
+ {
+  "bank": "IMDB_1",
+  "seed": 1857300,
+  "index": 645000,
+  "reference_edges": 248,
+  "edges": [
+   714,
+   999
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "9a1bab36bf309ff7f28ccb8f42c750cb19517d56d17c7249cf2b556354b04f86",
+   "sample_1.npz": "713e308012887989579b4a40ab0253c4e9a71cb7f19fb0dbc5423698f8c801a7",
+   "generator.pt": "5df448d8c7835a564fbb3f1b60f6fcc063b1888526fc39548419e7ff7128d788"
+  }
+ },
+ {
+  "bank": "Hetionet_1",
+  "seed": 1860901,
+  "index": 645001,
+  "reference_edges": 334,
+  "edges": [
+   1399,
+   1441
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "6bf3847bda02da060444f3074088f4bd13aa4ed43e29eb4ccc8f0f792572d04b",
+   "sample_1.npz": "f8076ab548d631884ffb7d91014bc83358c535444c7065ef03a45697252df61d",
+   "generator.pt": "b1f4ce196c3c131189696ec1f04d8c7904f8bb548275b0e9798aa45c826ab514"
+  }
+ },
+ {
+  "bank": "DBLP_2",
+  "seed": 1859200,
+  "index": 645000,
+  "reference_edges": 239,
+  "edges": [
+   1365,
+   1255
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "f3914979ef88c00c60f4fb91e337d17cca2175c1df26484126137fae8744b4b6",
+   "sample_1.npz": "02cbdc6948fbcd0aa801295e61e8b59098792ed365df28d590003f73154e9841",
+   "generator.pt": "11eb921d04612f7215e2fc60004196d278df4c9ef3384eb0cd19fad959f8f91e"
+  }
+ },
+ {
+  "bank": "Hetionet_1",
+  "seed": 1860900,
+  "index": 645000,
+  "reference_edges": 334,
+  "edges": [
+   1712,
+   1750
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "defca27644c4300c0fc0236f082e845e25aa42f17be87f91bd9ceb6d6bac324e",
+   "sample_1.npz": "9b7036cde23ced02141885663114ff3c789345a1ed1a713582d1fa24ca5912b6",
+   "generator.pt": "1ca714f60cf48e77460b5ada241677d197bc17c7cc34a725e11561a58bc600b1"
+  }
+ },
+ {
+  "bank": "LastFM_2",
+  "seed": 1860400,
+  "index": 645000,
+  "reference_edges": 326,
+  "edges": [
+   2366,
+   2289
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "c187b459a9f6d223f924297f52fa0cacf0e9d6cdfbb6297fd3fef9c1ed195af4",
+   "sample_1.npz": "caebd01fc9808ed23307c803493f26c30e5965bb7f59e31e264e89027650af83",
+   "generator.pt": "95456bb562811df65dee4ed6605227de92595d3f8c322e934ed5a4d18e81ad8e"
+  }
+ },
+ {
+  "bank": "MovieLens_2",
+  "seed": 1859801,
+  "index": 645001,
+  "reference_edges": 649,
+  "edges": [
+   1366,
+   1224
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "4667a2223efafba835b4ec4e37b0a5fd87390ca354529879573b35f5d45ad823",
+   "sample_1.npz": "18a1bfea751a932cd56678181dc82f988fc73c7cb36564686fc76b8c5039a36d",
+   "generator.pt": "80435f4eb9db2af522bf9886e0e028bf802dc5cd85387678b0fa2cdb886d2f38"
+  }
+ },
+ {
+  "bank": "IMDB_2",
+  "seed": 1857400,
+  "index": 645000,
+  "reference_edges": 240,
+  "edges": [
+   606,
+   717
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "26fdefb74e1686dfde2326f186806ab24c846c54c770c306e197fe4aedbb0b92",
+   "sample_1.npz": "7e5a2c9a1ddaac72bd433b493e2f0512f76b313889fd848916e1c3bae8ea2b3f",
+   "generator.pt": "4a20dcb5b0d70cc418f6987669c908cb2d33069f62f3935ea21defbc0e917e85"
+  }
+ },
+ {
+  "bank": "ACM_1",
+  "seed": 1858500,
+  "index": 645000,
+  "reference_edges": 290,
+  "edges": [
+   756,
+   746
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "e161fa2eb084207627bc71ecd3a05aa9aa49147c667eb5fec0d3ddfaeccfa1e9",
+   "sample_1.npz": "26c8bca43511c25156b31af4e55bfe7fed74d899d9e82d1b62dbbc987f0b9ffd",
+   "generator.pt": "2510ff4ad2f057fa435f7ededda8f2e216b0e45308f3938f14e61cb2278032ce"
+  }
+ },
+ {
+  "bank": "ACM_1",
+  "seed": 1858501,
+  "index": 645001,
+  "reference_edges": 290,
+  "edges": [
+   876,
+   802
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "3b377301754ecf51851493ad8dc476d51010f59a22203b9912c1fa1555ed99a3",
+   "sample_1.npz": "43a2a1b77e08a1f8eb5b80f0c6a7890823d7ee285ac6ec62ed45233406f291c1",
+   "generator.pt": "762c6daae07004805f1dd9863f9d6b5699cd593a8aec23d8e09e2141266b3287"
+  }
+ },
+ {
+  "bank": "LastFM_2",
+  "seed": 1860401,
+  "index": 645001,
+  "reference_edges": 326,
+  "edges": [
+   1755,
+   1833
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "7ca6ce98da760a4b2d6daf13da5ec2b7760a4aeabb12a349383d5c72358f5fe2",
+   "sample_1.npz": "5e9a2e9cc3f3ea872c87d9db5c71696b965ac1aa98ad0986d05ea45b0270737c",
+   "generator.pt": "2e90e37b8d51abefa38b8b6287bf186a60f880900bfdfdf4a0e654db6ada90e2"
+  }
+ },
+ {
+  "bank": "DBLP_2",
+  "seed": 1859201,
+  "index": 645001,
+  "reference_edges": 239,
+  "edges": [
+   816,
+   886
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "d4e43ea31e0327fe3c23143e561a0b64f339cc63d13ae02cf5f44bbdcc5d2aae",
+   "sample_1.npz": "9791bc91a9d5f9f22e69c0bf9d690f684c3dffca6681724f5101daec083e1b7a",
+   "generator.pt": "a8f9af2cf18ad76fc9084a4726b1380526ea546a1ba35c2f1a35d4a6c88432d9"
+  }
+ },
+ {
+  "bank": "Hetionet_2",
+  "seed": 1861000,
+  "index": 645000,
+  "reference_edges": 332,
+  "edges": [
+   818,
+   898
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "a915aff2a9308f49275e9d20668bf9001bfed035f8949727816e3ebb32fddf89",
+   "sample_1.npz": "3f5c22e22973e9799ca9a405415942e0c26a3df54ced457d188e628df628fe83",
+   "generator.pt": "2718fe9c0e023f948b89671f5f3b82738a155df2c91ce41424c87ef496d33087"
+  }
+ },
+ {
+  "bank": "IMDB_2",
+  "seed": 1857401,
+  "index": 645001,
+  "reference_edges": 240,
+  "edges": [
+   797,
+   755
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "2344c5d3a6cbc647bb5a7f2b96f46b71639f2181a0a0094adb07eb62fff6e7e3",
+   "sample_1.npz": "4e2271ee77682dc2f24aa3f6213896fd19526b05715f17d77f9ced4ac5ed1da8",
+   "generator.pt": "71487864b7b5370da47fc35208fb63c22469b3bb76ade7babae28b0ee0f5568f"
+  }
+ },
+ {
+  "bank": "MovieLens_3",
+  "seed": 1859900,
+  "index": 645000,
+  "reference_edges": 578,
+  "edges": [
+   3802,
+   3703
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "bd03e1f4b1b20c07ea30ac1e4f283bb3e039dbe5392027a001d0f92321bc09b7",
+   "sample_1.npz": "cb03f65f22293f578a1d6cb12bc79d992f4b26ff25ed8a8615b62cd63f3f3572",
+   "generator.pt": "f2ec5d6f9e94296bba40b704f61679acad924cc2e5d81d87b8e5584fab2d8865"
+  }
+ },
+ {
+  "bank": "PubMed_1",
+  "seed": 1857900,
+  "index": 645000,
+  "reference_edges": 392,
+  "edges": [
+   2040,
+   1865
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "d158146347368a260581ffe7d2bb83990b398635e10a53c06b239b3efff7b180",
+   "sample_1.npz": "40bbe2b8a630f7d7419fdd43e6132677ea0763283407fda2e87447d09c94944f",
+   "generator.pt": "61e39638ee6f34e88d52dfa8abe5835eb0c967517d1c1e4baa561a78c83e96a6"
+  }
+ },
+ {
+  "bank": "PubMed_1",
+  "seed": 1857901,
+  "index": 645001,
+  "reference_edges": 392,
+  "edges": [
+   982,
+   983
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "68b51696562dc7064532f5e4633d05f31fec393140e975aa12e7d21ec57848ce",
+   "sample_1.npz": "db628256d65c20f207e172a7de0cf7e74dbc8a6b52af8699c1048f7f3076c59f",
+   "generator.pt": "e532c801a3e480b78cad7aa65513ec28731f10b48200c955b9ddc3ab22a3bedd"
+  }
+ },
+ {
+  "bank": "ACM_2",
+  "seed": 1858600,
+  "index": 645000,
+  "reference_edges": 313,
+  "edges": [
+   851,
+   809
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "3b2c494f114428209df0bb000497d4c69796a5cb3fa8588cfc7f377ab12d94fd",
+   "sample_1.npz": "b0baa791969d7a4dfda1322923c2702e39e6f66c04859416a6b7b749ac0a8369",
+   "generator.pt": "59820e983c818a870cfe69c5a5b85a9ef6fa271daefab1d05814dd0e6f25b778"
+  }
+ },
+ {
+  "bank": "IMDB_3",
+  "seed": 1857500,
+  "index": 645000,
+  "reference_edges": 234,
+  "edges": [
+   590,
+   573
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "2c1ae4286607511a52563916790539b9f4684f35bbb827ff186915ce1359e296",
+   "sample_1.npz": "50ae877649d9a388ab94592d7f0dbb3d2c99a6cb3230491170d98c25002a3fba",
+   "generator.pt": "ecc612c0556553d23b3d1723d4f34488aa6051a8b12ec73ee84cd289a07a0609"
+  }
+ },
+ {
+  "bank": "LastFM_3",
+  "seed": 1860500,
+  "index": 645000,
+  "reference_edges": 398,
+  "edges": [
+   1212,
+   1189
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "bfc60b5d01de6e04b14f9624113dca606407bb2150abf5459d842c831732a588",
+   "sample_1.npz": "8d585a64662f77076fd08b3c7219ac278e011d94bb1f020ec54771f9c3bed90f",
+   "generator.pt": "9f29bdd2eadd8295e0ee3f0498e853931f6cf11bc876148b7a4459433d42fa3a"
+  }
+ },
+ {
+  "bank": "PubMed_2",
+  "seed": 1858000,
+  "index": 645000,
+  "reference_edges": 511,
+  "edges": [
+   1699,
+   1794
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "1c2104b83b136037de2c722cefb1f508ef85395cd282769ea47a548f520ab5eb",
+   "sample_1.npz": "2181eae6337708a3c952d82fb21f6b7d17674c2d7fa8b2cc872aad493d370556",
+   "generator.pt": "ea25061c5dc36b96e5a2615d09a29a0f98f4ae0ad2117b9086a03ac71ca32fac"
+  }
+ },
+ {
+  "bank": "DBLP_3",
+  "seed": 1859300,
+  "index": 645000,
+  "reference_edges": 247,
+  "edges": [
+   622,
+   682
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "2017ba4fa44bc0b27368719a261c0694b537d127318715afe45b0523afc0a5c0",
+   "sample_1.npz": "eed3d76aa599fae3481175bc9530440ab9569d10461d0067e66c0d43c3163e31",
+   "generator.pt": "49b3bcc7d2c156cd7c2e3ce112c8833cf9b24be712a0e8c9b68ceaf230f23864"
+  }
+ },
+ {
+  "bank": "ACM_2",
+  "seed": 1858601,
+  "index": 645001,
+  "reference_edges": 313,
+  "edges": [
+   630,
+   586
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "adc580f220c9765c54f8442e16e77893122de9caa6b6c80753875cf87f5956c4",
+   "sample_1.npz": "fea33ee94136dc079167e5f6f8171620b1d07250d990e2b70349bc50f403cd4b",
+   "generator.pt": "af42120e0addfb48cb3e9c3c935e7c2805da812a3c77c562a535b6e307a6ea24"
+  }
+ },
+ {
+  "bank": "MovieLens_3",
+  "seed": 1859901,
+  "index": 645001,
+  "reference_edges": 578,
+  "edges": [
+   1299,
+   1454
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "c15333bd74b5f2e1d4a7de3aa903f67fb6bd71c3f1f094f652a9fefe0dd11f5a",
+   "sample_1.npz": "0c0eef4f3404e2835a95e7acf9da3de60b6fed3addb0649bd2f5d61d3378ebf3",
+   "generator.pt": "ecd732d811c94622a47d1d25c68e9a9c3357985c62c5a0d07060b1f900090d79"
+  }
+ },
+ {
+  "bank": "Hetionet_2",
+  "seed": 1861001,
+  "index": 645001,
+  "reference_edges": 332,
+  "edges": [
+   998,
+   1103
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "983953a48ac3be868c696921a21435c0aec28ecf7ac97d09c9618325d36c87b3",
+   "sample_1.npz": "9877463638b2984453716d5062cc0efc9acd345d1ac3cef709cacea2dc787953",
+   "generator.pt": "b557e813164f29b81f2c7f35733423ba888423216f43799fab2296b3087412be"
+  }
+ },
+ {
+  "bank": "IMDB_3",
+  "seed": 1857501,
+  "index": 645001,
+  "reference_edges": 234,
+  "edges": [
+   756,
+   832
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "e461173d35b2e7474d5b1d35b21e3dd837b901dae756dd64af52ed9d9ad21f7f",
+   "sample_1.npz": "7495d2628bb0fd0ba0221b7b1ca23ae902672586b92345ec31b5b12a82cbbfbd",
+   "generator.pt": "efce1415a180de06ed1b48831ec23d5f9133cecf6c2993eaf8ed4bd362e7eb58"
+  }
+ },
+ {
+  "bank": "DBLP_3",
+  "seed": 1859301,
+  "index": 645001,
+  "reference_edges": 247,
+  "edges": [
+   749,
+   735
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "92446c916c9946bae218c9aa9fc95d531d82e155260f2282cac5c3cde388142e",
+   "sample_1.npz": "4fadf53b6e2341f376e633d6c2273e84eb90165e0e91dbf52e7e00c719421b3a",
+   "generator.pt": "f72814738dcb4c4a95f38fdf59b89e598cd2405a7c456b8897bc412073504f81"
+  }
+ },
+ {
+  "bank": "LastFM_3",
+  "seed": 1860501,
+  "index": 645001,
+  "reference_edges": 398,
+  "edges": [
+   1405,
+   1361
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "d3430d5a77f0dafd5e5824a2832916f222ac36853129f96d26f75efdbe28c8e9",
+   "sample_1.npz": "90ed164d49d9f38356f04beb2611cbda083bf3ec568bf81bfccfbdf388db2460",
+   "generator.pt": "b06ba3ecde2fc0ef6d11d8aff41710cecf7bdaf37918fb8711b588ccb768f4a1"
+  }
+ },
+ {
+  "bank": "MovieLens_4",
+  "seed": 1860000,
+  "index": 645000,
+  "reference_edges": 589,
+  "edges": [
+   1173,
+   1103
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "ca5369f5bb697990d502afa5398c4cf3c8423f102040ff14a13f704bf081d20d",
+   "sample_1.npz": "bfd7c1d04b26d14d576a5782732a3a32a8abcce5ffe7444e9152afc80fdeeb22",
+   "generator.pt": "9b11907d7e67a3168d314b18e3bbaf4b02c79f1b4b21133e3d03eee1d7094b24"
+  }
+ },
+ {
+  "bank": "ACM_3",
+  "seed": 1858700,
+  "index": 645000,
+  "reference_edges": 348,
+  "edges": [
+   921,
+   1006
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "e076b23243d1dea6ab82c9ac3058af4fc6958db86b7908ebfb285f85ddae04bf",
+   "sample_1.npz": "1d7a141dc4cec597314b73e1d983553061274eabf9c11c370a09c0b9f06386f9",
+   "generator.pt": "fc13bee249e5fb100e041d76692a2f0a9d091671b278161e7d88ae8aafa82c00"
+  }
+ },
+ {
+  "bank": "Hetionet_3",
+  "seed": 1861100,
+  "index": 645000,
+  "reference_edges": 316,
+  "edges": [
+   1256,
+   1226
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "18ad7d9c6a5fdd04929b409d4038d4e3a867852f08faf3f6382f09f5468da048",
+   "sample_1.npz": "8cf13e1ad49d8eb9a5c57816f609c90201fbf282d95a062392ed38f9a5ca61ba",
+   "generator.pt": "3a470346d90636be4b202b84975a1421b75b9a1d5a417b38a1684005f14e8b85"
+  }
+ },
+ {
+  "bank": "PubMed_2",
+  "seed": 1858001,
+  "index": 645001,
+  "reference_edges": 511,
+  "edges": [
+   1964,
+   2020
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "7ceab51a02d825657da36e5d74e7aba376e42dbcc8e6fac5a3ae916ea08fd67d",
+   "sample_1.npz": "dc709a8b16c8bdb756f1ed24cf2942a4e7fcfbbc88145cb1b33780c71eeb8e05",
+   "generator.pt": "32ed2ca9009d1e6042058105de097caebe00118c9143a2444bcff99f239e855e"
+  }
+ },
+ {
+  "bank": "LastFM_4",
+  "seed": 1860600,
+  "index": 645000,
+  "reference_edges": 308,
+  "edges": [
+   949,
+   971
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "75cd11944117b425e1629ad8f464036336ba6877822b7221a4bf820ee117de12",
+   "sample_1.npz": "acc44a00ce2104c5de53a13a706e22baf79c919d7169fc5a3fb75ee968c6da59",
+   "generator.pt": "9541c198f51d1c63b852145ef90507200c44dcaedbce0be2eb2260552640724a"
+  }
+ },
+ {
+  "bank": "IMDB_4",
+  "seed": 1857600,
+  "index": 645000,
+  "reference_edges": 216,
+  "edges": [
+   736,
+   668
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "8e4894abf9de8f43b1ada840e2eee85f4426f9b4902d6847916dae229d0dadbe",
+   "sample_1.npz": "aa53e513350c0d6ad92c3ab7f09621b39578d558603811f1400494219f0bbb5f",
+   "generator.pt": "0ab5d6d2b9e41e5229824f9ea58f47914af00f9cc67fd891bb960afc8f99a4bc"
+  }
+ },
+ {
+  "bank": "DBLP_4",
+  "seed": 1859400,
+  "index": 645000,
+  "reference_edges": 219,
+  "edges": [
+   654,
+   679
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "d5fe45cb8754f859b7716b508391bb10c8cf5360134d69f2da2986d63aaa0bb4",
+   "sample_1.npz": "09d9cd82f6834d74a6bdf2a214268aabd3e142faec236b8ce33dbf9969ec7706",
+   "generator.pt": "9d3922fc0e6457b27302fd2b95293f51c40f8acff3955bd273962eb59676ef80"
+  }
+ },
+ {
+  "bank": "MovieLens_4",
+  "seed": 1860001,
+  "index": 645001,
+  "reference_edges": 589,
+  "edges": [
+   1396,
+   1563
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "2cf667fb45d349ed805ce5ea6809b96c4fe916d1de0ef2a76115a2140e075c92",
+   "sample_1.npz": "d9351f2db17b5435c0b6011e40f82d4ade12ff9e0568a1863dbe24d143dab229",
+   "generator.pt": "0b2e1dda655f68d8cc51be297a9559face0e985675e1b8e26046aac080d671f9"
+  }
+ },
+ {
+  "bank": "Hetionet_3",
+  "seed": 1861101,
+  "index": 645001,
+  "reference_edges": 316,
+  "edges": [
+   1404,
+   1439
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "477b49e8b132c006c4c1a475829bb11bb01f9c80b135dc2afda5a429d32078d6",
+   "sample_1.npz": "be269dc043c172e30645746ae53bae810250b84c918a19ef49c746bc3be89130",
+   "generator.pt": "d465b5d095790e25442241ba8bdf53162773095efd22ce87c66ba5f868fe6976"
+  }
+ },
+ {
+  "bank": "PubMed_3",
+  "seed": 1858100,
+  "index": 645000,
+  "reference_edges": 423,
+  "edges": [
+   1191,
+   1063
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "196e8f53247517b4c2b7c97c4050858a1d84cdde88d4090432c3613581f4fc36",
+   "sample_1.npz": "3ce2be34dbac326ffbad2ca00c93730bf9a9dbd7bbc42b635c4b18dcbf13ec05",
+   "generator.pt": "b48836fe9f76be215907448643cc2be3284db6befbb7b878b7020bf843af80ec"
+  }
+ },
+ {
+  "bank": "ACM_4",
+  "seed": 1858800,
+  "index": 645000,
+  "reference_edges": 359,
+  "edges": [
+   743,
+   828
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "0cb8f1ec0a7c6187aa2a8b1d6b06bf959020c2f23d6ef5185899ab28232e551b",
+   "sample_1.npz": "32a6a7776cd17f844cae4e6f8f7675969a0b9d17ca70d24d6fe49f52040c9011",
+   "generator.pt": "7e3a1566bbe6acc3f8a6b81303c6f44b7f1a08409bffd5f1c4772daece47a3dc"
+  }
+ },
+ {
+  "bank": "ACM_3",
+  "seed": 1858701,
+  "index": 645001,
+  "reference_edges": 348,
+  "edges": [
+   1044,
+   1025
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "f44f098a6a349262afa282e5a0984c5b058a3f7afc2d6be825d44e2e2b7cac1a",
+   "sample_1.npz": "449b24537131a798c5cd15cbd3e821c7144bb14393967c2b21df755e50deec03",
+   "generator.pt": "9576e9411f45812a94d96385a2d6eca3ab5fae1a5523f7a8f595de1ea58e749f"
+  }
+ },
+ {
+  "bank": "IMDB_4",
+  "seed": 1857601,
+  "index": 645001,
+  "reference_edges": 216,
+  "edges": [
+   728,
+   739
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "d1f27938b42ba5be8645ade450c6b7521b5bc6b2533115b7e184edb00652f135",
+   "sample_1.npz": "8335720b6e271afb21bb66ded93245930dc426126e2df1f3be1afb9e6262475e",
+   "generator.pt": "850f16d19e03d301465c4b0757524500798af279eb3d15c5ec8a8e144c47be07"
+  }
+ },
+ {
+  "bank": "DBLP_4",
+  "seed": 1859401,
+  "index": 645001,
+  "reference_edges": 219,
+  "edges": [
+   617,
+   642
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "61544ed5211dde7d1f8877f2069188032cadeccb9fde1244a69752ade323b2a6",
+   "sample_1.npz": "53f727e59b66b1bd9d3ff0c697c3c3a428cbe2781db8688f126f35598296673b",
+   "generator.pt": "dd3e1638b8b765e8e98c4af4b75e6101de2beefea6873b480a80d0fe4c0b66ec"
+  }
+ },
+ {
+  "bank": "MovieLens_5",
+  "seed": 1860100,
+  "index": 645000,
+  "reference_edges": 609,
+  "edges": [
+   1695,
+   1603
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "0ccdfb2dc94156d8af805042e072a68f264d72ce6e7afd5471be5f94b8a4feef",
+   "sample_1.npz": "a8796d0ed26b28f3fdb5be9a8077c490a70b785be6848bf44025b07e7030221b",
+   "generator.pt": "740c05cd2ed298b2ab0eb3012c0c729487274e29402dc4d90f5ddd6a1dd916bd"
+  }
+ },
+ {
+  "bank": "LastFM_4",
+  "seed": 1860601,
+  "index": 645001,
+  "reference_edges": 308,
+  "edges": [
+   2034,
+   1938
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "96aadf17293c947d11f903e8043b017627f6f0d72cd2679602d8608a59093c03",
+   "sample_1.npz": "d6f6f46a9c3d3aa6a6309444eb50598a383741a836e14dde65bf92347ab7a0a3",
+   "generator.pt": "bde9919001c11b5682b2fb8bac326f4a05db363197bb1e1a91e7813dca2dabd9"
+  }
+ },
+ {
+  "bank": "Hetionet_4",
+  "seed": 1861200,
+  "index": 645000,
+  "reference_edges": 270,
+  "edges": [
+   1087,
+   1154
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "98afa031f508d9d304c87493259bb4d669a99305e59ddb15088065b10d952b29",
+   "sample_1.npz": "3dffd6d27499c68b660fe3e86231e102b4a8129a0378277b41e12c404b5cf786",
+   "generator.pt": "9b8422f39390d8ec278b8bf48ea5023d258e666167334e6cfb420cf9f640cbdf"
+  }
+ },
+ {
+  "bank": "PubMed_3",
+  "seed": 1858101,
+  "index": 645001,
+  "reference_edges": 423,
+  "edges": [
+   2402,
+   2413
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "52fc1c43e0884a8db0d7d634c0dc92fd25d4371beb06e0004eeb3530707e5ae2",
+   "sample_1.npz": "aabeb8f167147571244f01ab62fe1debf1c4177f081720fb7bf5178c592c2836",
+   "generator.pt": "e46b209af41d417557be6a6a67b87694609b6cb6b6344d9df8f5bb1389d18216"
+  }
+ },
+ {
+  "bank": "PubMed_4",
+  "seed": 1858200,
+  "index": 645000,
+  "reference_edges": 331,
+  "edges": [
+   1223,
+   1150
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "3144168b4ceb2eeb29ce914c93829f89994cf8327b15acf493145d88b94bef9f",
+   "sample_1.npz": "d637c23cc920b9ee94cde57d850a4508ab5e78c6d2e8002a1a7a22f7f4aef0a5",
+   "generator.pt": "5a55b2e8c73e0a988dad5177728dddfb7cb5c32bf46d11c7e99805a27a4ddd77"
+  }
+ },
+ {
+  "bank": "Hetionet_4",
+  "seed": 1861201,
+  "index": 645001,
+  "reference_edges": 270,
+  "edges": [
+   1119,
+   1093
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "b85a9069c94cda6a8e785038e460d54576dfe6bcd1e0ee72b285af17f8785e8c",
+   "sample_1.npz": "ee2ab23a8983d08206dd43ebe11a5a3b3da050f385c4deb321236bb448bf8f07",
+   "generator.pt": "5a6c9259e0cd0d21edf95415a7a9cfefda691fadfafd41bccebc3baff9883021"
+  }
+ },
+ {
+  "bank": "DBLP_5",
+  "seed": 1859500,
+  "index": 645000,
+  "reference_edges": 210,
+  "edges": [
+   470,
+   476
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "ca3a785ee7f5cb73a9dc6aff78f9a70c69964fef015e89be10263b71f790c3b4",
+   "sample_1.npz": "34b0f99837136b047f07bea31fbc0e3ae7e75971fb5dfe6808da62231188e416",
+   "generator.pt": "901bae6d3b07af721e0babdabb3ce86a22b2caba432c658f4d951947e55198fb"
+  }
+ },
+ {
+  "bank": "ACM_4",
+  "seed": 1858801,
+  "index": 645001,
+  "reference_edges": 359,
+  "edges": [
+   1408,
+   1466
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "b2a3c11ec0135d924560e8ccbccbdc0b27357879ea7a38007174ed443efb4d62",
+   "sample_1.npz": "c42b1592b6e8bbe78d686d63ad793fc11bce0847ea2b24bcc6bcdd4976aa3499",
+   "generator.pt": "d3beab89233968ae2ae1809faabf97b59b29b1098bbbe23ac5744456277ab9b2"
+  }
+ },
+ {
+  "bank": "MovieLens_5",
+  "seed": 1860101,
+  "index": 645001,
+  "reference_edges": 609,
+  "edges": [
+   4978,
+   4763
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "6ad003fb4a91ff707f16253b521a1d89999a19c49cec9fb75a08a80dc30fd185",
+   "sample_1.npz": "265f544989d1d60a5c788f97919366c92e17a29c95987c22f85145b8fc412d93",
+   "generator.pt": "024600772a7019f78d6542df2dd0df4c3c11a0508273a5708874ecd1dc10fd2c"
+  }
+ },
+ {
+  "bank": "LastFM_5",
+  "seed": 1860700,
+  "index": 645000,
+  "reference_edges": 309,
+  "edges": [
+   1968,
+   1708
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "74ad5144de4508a7118793c7b773d9cacb892946f7855c60abc36ae3854f5999",
+   "sample_1.npz": "4c8e958567980bdf1a601163921a1dcb46c8dd1f2e865effe35f061b55a70a28",
+   "generator.pt": "1b04565e997c885933668da98ee23765ebf85c41d33e279ccb1a811015f0a768"
+  }
+ },
+ {
+  "bank": "IMDB_5",
+  "seed": 1857700,
+  "index": 645000,
+  "reference_edges": 296,
+  "edges": [
+   889,
+   831
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "8fe2ce2cc9304b6b4866b301929db82d6d5b5b95328a06be422066af0693e7d8",
+   "sample_1.npz": "e8732ebf99e957a9de20a91bde6ed0a6ee9f9eec6f6bd2a5181ed6cfa1ff3b24",
+   "generator.pt": "7f474bcbc857c5c3bbbae300ca613dde5fb1b82e9711a4e6d8979fcbc33ada97"
+  }
+ },
+ {
+  "bank": "ACM_5",
+  "seed": 1858900,
+  "index": 645000,
+  "reference_edges": 337,
+  "edges": [
+   1504,
+   1369
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "59a1519121f0a736782b07383f61edbba720cc106cc6dabb07faa6105ed2e82c",
+   "sample_1.npz": "580222b92bfe864c2cc588f6f32248773865a7ca182901b386b5082e9456c4d8",
+   "generator.pt": "52ab17d096b295eb345d39807f2ca2a59d453907ec0b973fa7cc63bb69eb9fe2"
+  }
+ },
+ {
+  "bank": "LastFM_5",
+  "seed": 1860701,
+  "index": 645001,
+  "reference_edges": 309,
+  "edges": [
+   1971,
+   1715
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "3a277decb8566a831b6e3eab1acd229ba2bee7c05c63d53d8511f6407a8d3a38",
+   "sample_1.npz": "d4aadfea3ca3a3b20cdbc1d2dd733dca764b911a595b10d89752776868b84384",
+   "generator.pt": "299c55ed9740bc8e7366eb3e70914bc213556ccba90972eadc1ad8152925031b"
+  }
+ },
+ {
+  "bank": "PubMed_5",
+  "seed": 1858300,
+  "index": 645000,
+  "reference_edges": 211,
+  "edges": [
+   1394,
+   1314
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "de460a960bfbb5541f33876ba2887b6879cecf0c53026def08ed103097c70cc9",
+   "sample_1.npz": "9a6772194c019b578a1e2079dc1d1e8d6741c5ee5ed3ef5d2f7d8bb6d7a961dd",
+   "generator.pt": "c867ec98dfc9cae000f5368598f997f92e5d908109eb9eeceee0608dd31aa481"
+  }
+ },
+ {
+  "bank": "Hetionet_5",
+  "seed": 1861300,
+  "index": 645000,
+  "reference_edges": 266,
+  "edges": [
+   1405,
+   1408
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "2d7e14c2cd73c33babd1879ef488cdd836418fa2c2b0f0d6db8820b5dfd6ac02",
+   "sample_1.npz": "770ab987dbbc8f20efa12cfeca1bcfb04690b2f65d6e93ae1cd79b9b9a311706",
+   "generator.pt": "17736cf3f43ae8cea05cba362bf9a298959e9c383ae9c079c9288ed98347dd45"
+  }
+ },
+ {
+  "bank": "PubMed_4",
+  "seed": 1858201,
+  "index": 645001,
+  "reference_edges": 331,
+  "edges": [
+   1904,
+   1827
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "a959e2392b1f0f415fb9a4b26faf73b9bf4ad3ca7209a57e1f35483d59e0cab2",
+   "sample_1.npz": "33484743550572e00c77ad9ab49b887ca782d50b1450ec586410534196d3d120",
+   "generator.pt": "688164505acce82bab2012e0d5afc2c2e31ecb9fab5d157e82b4956e90f15d21"
+  }
+ },
+ {
+  "bank": "IMDB_5",
+  "seed": 1857701,
+  "index": 645001,
+  "reference_edges": 296,
+  "edges": [
+   735,
+   784
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "cb1f942649aaaacdc53f5900dfa9950e95e7bbf3151a0a8b2a555b41ec4d431c",
+   "sample_1.npz": "9273fcb8bbf1c1d00a8713e05408352d38f5ae6b11ef464846a21badfe574645",
+   "generator.pt": "ad5679bfcfa29e0cb827642ceb326c17774ddf2d43670b2c1bccb391afc6ecbe"
+  }
+ },
+ {
+  "bank": "MovieLens_6",
+  "seed": 1860200,
+  "index": 645000,
+  "reference_edges": 673,
+  "edges": [
+   3686,
+   4183
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "600b428d8b7aede3d067567801d72ce14757af5dcbea8ca45fa892d40b4141f9",
+   "sample_1.npz": "671dc221bbbc65ae0da832e568d923a9e92a9e80e3bca83682db0c3fec3f0da8",
+   "generator.pt": "c419d309220d8b71d33ec5235edfc651e3e84988a27e92afb7bb389dab8b10cd"
+  }
+ },
+ {
+  "bank": "DBLP_5",
+  "seed": 1859501,
+  "index": 645001,
+  "reference_edges": 210,
+  "edges": [
+   580,
+   475
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "cafa84c9a5fe1240f2634c1fa1f9ea80473b819e9fcfaea8d62ff8749db0ea73",
+   "sample_1.npz": "d61826a538af7ac55ecd1bf72e67c0b99a1e352042fbc23847cdfbca3d67fc05",
+   "generator.pt": "fc5f7e9fe5f07896125c6b485f227fb8f61ac2f8bd8316cd234101e063badd66"
+  }
+ },
+ {
+  "bank": "ACM_5",
+  "seed": 1858901,
+  "index": 645001,
+  "reference_edges": 337,
+  "edges": [
+   1086,
+   1075
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "09c07a3fddb820158d026598f5d63a1eec1de8ed97c4087e29ad56a8a713a251",
+   "sample_1.npz": "064da0a578185db6f1d8bbbfb1d44befdd89f43d1629c3900e2a8960d3f868bc",
+   "generator.pt": "a1c7b39f93d873ef73e34ce58d1e8593b45c95d330e9e4b516ef5392accbb0d8"
+  }
+ },
+ {
+  "bank": "LastFM_6",
+  "seed": 1860800,
+  "index": 645000,
+  "reference_edges": 345,
+  "edges": [
+   1855,
+   1902
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "f607fc3b55cd0c93752449ae7a9c19358c95edc09fe35d9f6bfaec4909e5917c",
+   "sample_1.npz": "febbe30ac72bcb244b70cdb608ac7b26fc75d4cd0f9a5aa8ccf37d8f76ef0847",
+   "generator.pt": "7d613e31a133abed56c52073189fa56fb776970910565e542766ce9f295c9ce6"
+  }
+ },
+ {
+  "bank": "Hetionet_6",
+  "seed": 1861400,
+  "index": 645000,
+  "reference_edges": 297,
+  "edges": [
+   381,
+   189
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "e3a12e8b43d42203cb8efb63253256031486f2884aa774738a6e50c5b187fa07",
+   "sample_1.npz": "749ec76cd3e28554af3e05c5536a566d08e0ecde1178c0e96f45ed771073e1cd",
+   "generator.pt": "07166bc52ff9651bc2a4ffec5162e0c51811f0191472d9a1dcb942382db5aa0f"
+  }
+ },
+ {
+  "bank": "DBLP_6",
+  "seed": 1859600,
+  "index": 645000,
+  "reference_edges": 205,
+  "edges": [
+   759,
+   890
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "8ea3e3d6722e41e74ef567f6c71fbe78731a9b85cdcb002cc036fafa158ab3ba",
+   "sample_1.npz": "ccc76f7d5f0b54df1db706614b8a984113384bfd47cb0d620fa59d9928e14b3d",
+   "generator.pt": "7df81eff61581e3aee569635294c9d3e8aa299114a597da1ebe14bdcb0c05790"
+  }
+ },
+ {
+  "bank": "PubMed_5",
+  "seed": 1858301,
+  "index": 645001,
+  "reference_edges": 211,
+  "edges": [
+   1686,
+   1631
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "24b9f9cf29148ea12ca9b6dbbb2817c216ce47cd2f3ad7453249ad23762a19db",
+   "sample_1.npz": "25517cd8ca678ab4a285e0c407b5856424d173b5ee4c675aec919d35728dd9a4",
+   "generator.pt": "74515733a65624f562102cb19f5a53bfc5f4126d8fc4da88caa075277c876be0"
+  }
+ },
+ {
+  "bank": "MovieLens_6",
+  "seed": 1860201,
+  "index": 645001,
+  "reference_edges": 673,
+  "edges": [
+   1103,
+   958
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "80c3f278001eb2296ca923fc9f093f2bc965f304baa7e1778398d90a90f80f3d",
+   "sample_1.npz": "9397bf1ae2e2c2486f72b569de8bb91d6b9e8c0a007e3253bef92188303d81cc",
+   "generator.pt": "14dfd1ac7f7b8d9f931e16a3f07184a7ce09935a41d1b1817fe51e4441c48854"
+  }
+ },
+ {
+  "bank": "Hetionet_6",
+  "seed": 1861401,
+  "index": 645001,
+  "reference_edges": 297,
+  "edges": [
+   4269,
+   4189
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "5e6725e279b1262e3fe41e02d29a593a3d1b97a9ffd7e24d92846c7be1ef852a",
+   "sample_1.npz": "538818f599fb18017a975f41d19126c86dc79d673772ae30ea3cd6979b55d6ca",
+   "generator.pt": "73ee62524e32eb5d45b113e008437f2887aa4ca1a514e9b39c2c20ff73ca518f"
+  }
+ },
+ {
+  "bank": "IMDB_6",
+  "seed": 1857800,
+  "index": 645000,
+  "reference_edges": 280,
+  "edges": [
+   1008,
+   1030
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "e0ce74a8d939783b031e4a7db6f49cce9b2859e8fcb70b753560110dfa219bc8",
+   "sample_1.npz": "5f69ecdf529b770dc43e78d58eefa4c4f5c63915b8c3e58f309bc077e229aeda",
+   "generator.pt": "ce56d258fdf61d550e59381c258dff4453e1c43a0e54067d08d34e8e2370fa55"
+  }
+ },
+ {
+  "bank": "Hetionet_5",
+  "seed": 1861301,
+  "index": 645001,
+  "reference_edges": 266,
+  "edges": [
+   3250,
+   3324
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "ab48248819ed63ae3864f9a7de6b5a4f3786253a4e16336d57d7911d4ed416d3",
+   "sample_1.npz": "f5e840b9432686ab4d038becef1047151a6a3fbe6618344750fc80e3a845e374",
+   "generator.pt": "58535921f2040df4230493e172fac3e68c112bc6f878f22e9d4299b0ff6fc217"
+  }
+ },
+ {
+  "bank": "DBLP_6",
+  "seed": 1859601,
+  "index": 645001,
+  "reference_edges": 205,
+  "edges": [
+   333,
+   371
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "6734facbd48b947680d19c1d0cf615cb80d744591e0f98c223f81276d51620c2",
+   "sample_1.npz": "fd2c204df054c03445fbda906964ec33adcb63ec7a229fa1d2558f4dae9cb5b6",
+   "generator.pt": "c038ba47054547fb5e80c2ef3b37a8d4ba105572632d21740ff343f6a00bee7f"
+  }
+ },
+ {
+  "bank": "LastFM_6",
+  "seed": 1860801,
+  "index": 645001,
+  "reference_edges": 345,
+  "edges": [
+   1463,
+   1312
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "19ddef153384426598c9af5fa14d4997ae23d31f2ecfdd3947fabae1dd435e17",
+   "sample_1.npz": "1378b6019c7807c9d7372616e8eaffb67b126095f1581d4dea7fc621fccd48e5",
+   "generator.pt": "5252a04ad781776a463a7a51e49197bd9a3852a12119873eaf289b1a7d94fc12"
+  }
+ },
+ {
+  "bank": "PubMed_6",
+  "seed": 1858400,
+  "index": 645000,
+  "reference_edges": 133,
+  "edges": [
+   415,
+   436
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "6ed01b0f1fdd1dc0ec1b5fbfd6c2c79806b7f43ee37694b6698cb59200e72d87",
+   "sample_1.npz": "093f5a604334a846adb70ee3f84b47e3e2241e4f6bd9fe95356a9b4ba8decc97",
+   "generator.pt": "6f5abb6cbfff20a05cf418e2bc2ce936bba26b1a7d0ca9cad472b540d991ff64"
+  }
+ },
+ {
+  "bank": "ACM_6",
+  "seed": 1859000,
+  "index": 645000,
+  "reference_edges": 310,
+  "edges": [
+   987,
+   989
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "6736f6e9a714419f588bc29b409ace9ac5d01f0578ca53483fe8a4dba90cc42d",
+   "sample_1.npz": "2a1b062f008bb0f916546936a805e45481ab105f15ffd73310373d1f8f4f8994",
+   "generator.pt": "463c87ea27d6ebb985fc676ca07ba3ab3fc76510c3e3803f754ad4f08f90516f"
+  }
+ },
+ {
+  "bank": "IMDB_6",
+  "seed": 1857801,
+  "index": 645001,
+  "reference_edges": 280,
+  "edges": [
+   1562,
+   1521
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "757205b07502000cab3976e0bf56bb0341db2b1be86c90ff6285de262d833fde",
+   "sample_1.npz": "c0e6b2577e2abefe8ca9b2a31a6c83c6d7b4de0e65c23808924822dfe248ea15",
+   "generator.pt": "62a4bb0cd7c641f410a977088e1f004c82f7e8261342976b3943637ed23978e1"
+  }
+ },
+ {
+  "bank": "PubMed_6",
+  "seed": 1858401,
+  "index": 645001,
+  "reference_edges": 133,
+  "edges": [
+   956,
+   907
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "002818191dbb893a2ec1446e88e062cda41b6165ca0edcb4a430a5c6da02d81f",
+   "sample_1.npz": "b0a7e0eac4a275ced438ce3b30406cc2f32fab7c34acd8eada84ac534370c880",
+   "generator.pt": "f2fd142cf25aefbc390f96866d4fd4959eea9bcc9c2d5187214fce2b961830e0"
+  }
+ },
+ {
+  "bank": "ACM_6",
+  "seed": 1859001,
+  "index": 645001,
+  "reference_edges": 310,
+  "edges": [
+   990,
+   907
+  ],
+  "distinct": true,
+  "sha": {
+   "sample_0.npz": "16d51dbe992f601e4549c6c2e4a8e13a6e57f207225c8889bcb724e744704a2e",
+   "sample_1.npz": "dd2195256d52f171668a494a8216c292a455486912630e910214a8a198a1f4a1",
+   "generator.pt": "19ace6937ea5364cff9e7e1dab1ca09b26970e394ae86b365ba5dc4e0c9ff846"
+  }
+ }
+]

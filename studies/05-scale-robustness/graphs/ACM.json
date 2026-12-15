@@ -1,0 +1,94 @@
+{
+ "bank": "ACM",
+ "inputs": [
+  "294d885ba643fa6579e37e759961aeeec1762276de5ba0f0b04d71d0be975d95",
+  "84579534bf9c2725a047a2cccec47f8e440b2bc7441ad0df9513b02df3a240ff"
+ ],
+ "fit": [
+  {
+   "relation": 1,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 103,
+   "maxerr": 0.0012220648716409796,
+   "grad": 1.0994216402546229e-10
+  },
+  {
+   "relation": 2,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 473,
+   "maxerr": 0.0012890976067753566,
+   "grad": 1.3607338597099259e-11
+  },
+  {
+   "relation": 3,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 349,
+   "maxerr": 0.00047468720003962517,
+   "grad": 8.407919849283754e-09
+  },
+  {
+   "relation": 4,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 151,
+   "maxerr": 0.0009344025971525838,
+   "grad": 3.927309269891738e-11
+  },
+  {
+   "relation": 5,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 645,
+   "maxerr": 0.0009395339427282323,
+   "grad": 6.66929501208502e-11
+  },
+  {
+   "relation": 6,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 70,
+   "maxerr": 0.001587496913500494,
+   "grad": 5.048933005621231e-13
+  },
+  {
+   "relation": 7,
+   "ok": true,
+   "newton": 3,
+   "bfgs": 2500,
+   "maxerr": 0.0009632075373570806,
+   "grad": 3.3839956119392778e-12
+  },
+  {
+   "relation": 8,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 54,
+   "maxerr": 0.001179963905438056,
+   "grad": 8.579562841420918e-14
+  }
+ ],
+ "ref": {
+  "n": 33920,
+  "m": 1108766,
+  "layers": 8,
+  "maxdeg": 12299,
+  "sha": "e570b2c505a655e26859bf54214ab3585104d8abb8957811adbaeb4c04d42cc5"
+ },
+ "perm": {
+  "n": 33920,
+  "m": 1108766,
+  "layers": 8,
+  "maxdeg": 12299,
+  "sha": "48c0ce6d5fd9648d0201d6bd3ef8fdc9d9d64234dfa78d1ca50b7ca209d434cc"
+ },
+ "bcm": {
+  "n": 33920,
+  "m": 1107724,
+  "layers": 8,
+  "maxdeg": 12292,
+  "sha": "ef2fcaccd87c027773b8daa15a14a2f5f70ce245cb0d3b124824db1d4072e249"
+ }
+}

@@ -1,0 +1,1 @@
+Pre-score solver check. On ACM, LastFM and Hetionet a degree likelihood optimizer hit its stopping limit. Finish the identical regularized convex objective for all datasets with damped Newton steps until the largest absolute gradient per node is below 1e-7. Preserve seeds. No pair scores inspected.

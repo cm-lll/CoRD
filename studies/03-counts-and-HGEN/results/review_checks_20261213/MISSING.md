@@ -1,0 +1,1 @@
+Before comparing HGEN scores, a sample frame had no eligible shared group. Match the released standalone implementation and mark the affected three-round report unavailable for every paired comparison, with coverage by seed and output. Do not redraw. Count empty frames. Display exact target distribution among unavailable reports separately. No generator outputs substituted.

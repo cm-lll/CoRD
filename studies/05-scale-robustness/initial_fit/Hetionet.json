@@ -1,0 +1,71 @@
+{
+ "bank": "Hetionet",
+ "inputs": [
+  "611f0411ac666be4e0270e54bbca67407e14720bfc3099311f0f5eec25c5a947"
+ ],
+ "fit": [
+  {
+   "relation": 1,
+   "ok": false,
+   "iters": 2500,
+   "maxerr": 0.0018607251286084647,
+   "grad": 0.0016926392505401228
+  },
+  {
+   "relation": 2,
+   "ok": true,
+   "iters": 499,
+   "maxerr": 0.0012082845329776772,
+   "grad": 7.268917780968779e-06
+  },
+  {
+   "relation": 3,
+   "ok": false,
+   "iters": 2500,
+   "maxerr": 0.004059021533862506,
+   "grad": 0.004168597472179228
+  },
+  {
+   "relation": 4,
+   "ok": true,
+   "iters": 538,
+   "maxerr": 0.0017507177984000457,
+   "grad": 3.8141133782338614e-05
+  },
+  {
+   "relation": 5,
+   "ok": true,
+   "iters": 502,
+   "maxerr": 0.0012326158647708067,
+   "grad": 6.921704563749462e-06
+  },
+  {
+   "relation": 6,
+   "ok": true,
+   "iters": 536,
+   "maxerr": 0.0013154283669400896,
+   "grad": 0.00012792676815103583
+  }
+ ],
+ "ref": {
+  "n": 18075,
+  "m": 179072,
+  "layers": 6,
+  "maxdeg": 8611,
+  "sha": "c532bd98289b25ecf5d77a1e2fed3901b993be03432b8c3ce761d7614d2514a2"
+ },
+ "perm": {
+  "n": 18075,
+  "m": 179072,
+  "layers": 6,
+  "maxdeg": 8612,
+  "sha": "630b434434144af7f5619049c0c0b45757d22e94b6682de4b0f918fb4f2af601"
+ },
+ "bcm": {
+  "n": 18075,
+  "m": 178650,
+  "layers": 6,
+  "maxdeg": 8535,
+  "sha": "483da904f67a7377c9f4a87661a01c993109cf74814b7fc9daadfc7df043c470"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "bank": "PubMed",
+ "inputs": [
+  "dacff5a392e23fbcfb695076a14a6db5317f4a4382b69af2a7596a1a217163f8",
+  "42706434557b4b1fa24bdc71dc9d3ebea3a772689002421e77ad3c4b3b827a94"
+ ],
+ "fit": [
+  {
+   "relation": 1,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 62,
+   "maxerr": 0.0010504227928081035,
+   "grad": 6.006627758115696e-14
+  },
+  {
+   "relation": 2,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 289,
+   "maxerr": 0.0007565277203765932,
+   "grad": 1.4944233621850406e-10
+  },
+  {
+   "relation": 3,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 594,
+   "maxerr": 0.0012959173225603506,
+   "grad": 1.2312065662779467e-10
+  },
+  {
+   "relation": 4,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 208,
+   "maxerr": 0.0015798686580363343,
+   "grad": 6.210960565300461e-14
+  },
+  {
+   "relation": 5,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 71,
+   "maxerr": 0.0010860346010843583,
+   "grad": 5.131000604865349e-12
+  },
+  {
+   "relation": 6,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 1406,
+   "maxerr": 0.0009836897142841722,
+   "grad": 4.690299967261436e-11
+  },
+  {
+   "relation": 7,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 134,
+   "maxerr": 0.0011532988490288367,
+   "grad": 2.5818973695135305e-14
+  },
+  {
+   "relation": 8,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 115,
+   "maxerr": 0.0011422978596179858,
+   "grad": 1.516406358120781e-13
+  },
+  {
+   "relation": 9,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 568,
+   "maxerr": 0.0017458562873315874,
+   "grad": 1.7018850521563489e-12
+  },
+  {
+   "relation": 10,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 23,
+   "maxerr": 0.0009738297772178897,
+   "grad": 1.8311226016379245e-15
+  }
+ ],
+ "ref": {
+  "n": 1565,
+  "m": 12284,
+  "layers": 10,
+  "maxdeg": 674,
+  "sha": "a7b959bcca74e073a24e4c3003267d07f664f44f0c0377951524eb853972d196"
+ },
+ "perm": {
+  "n": 1565,
+  "m": 12284,
+  "layers": 10,
+  "maxdeg": 311,
+  "sha": "5f201c39a303342e41fa9ec5a7cb99430dfc212cfe7ee352eddb49d1522c2765"
+ },
+ "bcm": {
+  "n": 1565,
+  "m": 12434,
+  "layers": 10,
+  "maxdeg": 692,
+  "sha": "cbd89871f6f99e096d019f5e0179eba48f5b67f08d234076b32c7962e6840471"
+ }
+}

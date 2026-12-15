@@ -1,0 +1,53 @@
+{
+ "bank": "MovieLens",
+ "inputs": [
+  "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20"
+ ],
+ "fit": [
+  {
+   "relation": 1,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 1003,
+   "maxerr": 0.001401507855549661,
+   "grad": 2.837404994174373e-08
+  },
+  {
+   "relation": 2,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 209,
+   "maxerr": 0.00046322051888836313,
+   "grad": 9.191647578699405e-12
+  },
+  {
+   "relation": 3,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 62,
+   "maxerr": 0.0005858555818711864,
+   "grad": 3.1723512705639223e-12
+  }
+ ],
+ "ref": {
+  "n": 9962,
+  "m": 1012657,
+  "layers": 3,
+  "maxdeg": 3430,
+  "sha": "7d13db52cb9853bf926ab5b303ed346bd768368bd6344b8a146919ea35a46309"
+ },
+ "perm": {
+  "n": 9962,
+  "m": 1012657,
+  "layers": 3,
+  "maxdeg": 3432,
+  "sha": "4a2cb6aa727841f16614aeea781641b9b14ffc381152dcf43a975637aee8573f"
+ },
+ "bcm": {
+  "n": 9962,
+  "m": 1012288,
+  "layers": 3,
+  "maxdeg": 3385,
+  "sha": "b0971ded6b01bb126ab28049b3f409dad41c835e1a7345db400cdfd3a3980132"
+ }
+}

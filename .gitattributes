@@ -1,0 +1,4 @@
+* -text
+*.gz binary
+*.npy binary
+*.npz binary

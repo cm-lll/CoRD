@@ -1,0 +1,70 @@
+{
+ "bank": "IMDB",
+ "inputs": [
+  "10f1dbbbe55c6a069594b2dcb590d1b8295ca5436320ef4597cd30e6b7f73e42",
+  "351d066a702df18a188cff28822ea92182b0b1eb64ad0375e7f70e6a587ae466"
+ ],
+ "fit": [
+  {
+   "relation": 2,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 80,
+   "maxerr": 0.0010843889996037278,
+   "grad": 3.52698556124742e-14
+  },
+  {
+   "relation": 3,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 48,
+   "maxerr": 0.000875316451053795,
+   "grad": 1.3281422402838805e-14
+  },
+  {
+   "relation": 5,
+   "ok": true,
+   "newton": 0,
+   "bfgs": 23,
+   "maxerr": 0.0008919470538013859,
+   "grad": 1.966336380353884e-08
+  },
+  {
+   "relation": 6,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 51,
+   "maxerr": 0.0009538437973130239,
+   "grad": 9.796214765304494e-14
+  },
+  {
+   "relation": 9,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 178,
+   "maxerr": 0.0006683846092332413,
+   "grad": 1.8271316534410054e-12
+  }
+ ],
+ "ref": {
+  "n": 1653,
+  "m": 4079,
+  "layers": 5,
+  "maxdeg": 497,
+  "sha": "0871cf208baab13b71cbb2555d87521cc413dc2c177a198e45d046cbaefb2e54"
+ },
+ "perm": {
+  "n": 1653,
+  "m": 4079,
+  "layers": 5,
+  "maxdeg": 497,
+  "sha": "20ad974b2582289ecde983fe5d964e9b2763b3b09fe9c2d479e9d6598b98c65c"
+ },
+ "bcm": {
+  "n": 1653,
+  "m": 4071,
+  "layers": 5,
+  "maxdeg": 482,
+  "sha": "5c84304ba0d589876f75b095be0c6289397d40cdbe0d4caddbb481696eae1ed9"
+ }
+}

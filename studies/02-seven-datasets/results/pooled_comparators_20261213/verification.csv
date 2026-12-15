@@ -1,0 +1,8 @@
+bank,selected,max_old_prob_diff,train_per_side
+ACM,gin,0.0,192
+DBLP,degree,0.0,192
+Hetionet,degree,0.0,192
+IMDB,gin,0.0,192
+LastFM,degree,0.0,192
+MovieLens,degree,0.0,192
+PubMed,graphlet,2.682209014892578e-07,192

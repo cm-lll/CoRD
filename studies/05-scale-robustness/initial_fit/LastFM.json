@@ -1,0 +1,57 @@
+{
+ "bank": "LastFM",
+ "inputs": [
+  "6738f48195667ff03caaab4d32ca9a3133d8cc026b7c3cdaf6ce1010e913c59c"
+ ],
+ "fit": [
+  {
+   "relation": 1,
+   "ok": true,
+   "iters": 55,
+   "maxerr": 0.0005100709690321404,
+   "grad": 9.285673348862511e-06
+  },
+  {
+   "relation": 2,
+   "ok": false,
+   "iters": 2500,
+   "maxerr": 0.03249539959847425,
+   "grad": 0.031953384694289724
+  },
+  {
+   "relation": 3,
+   "ok": true,
+   "iters": 340,
+   "maxerr": 0.0009037785681205405,
+   "grad": 3.128753461315232e-05
+  },
+  {
+   "relation": 4,
+   "ok": true,
+   "iters": 1713,
+   "maxerr": 0.0010088139539422881,
+   "grad": 0.00014679248625212827
+  }
+ ],
+ "ref": {
+  "n": 29663,
+  "m": 251117,
+  "layers": 4,
+  "maxdeg": 2956,
+  "sha": "09bdc136e6f6a56b479a339cea166cfb2380fa9a0f303f32e8242eaed91ed1e9"
+ },
+ "perm": {
+  "n": 29663,
+  "m": 251117,
+  "layers": 4,
+  "maxdeg": 2284,
+  "sha": "9f7e403255faabc29c682ae50f3e8e7be79a48ffa51b62409ba6c7bed97d06f3"
+ },
+ "bcm": {
+  "n": 29663,
+  "m": 250515,
+  "layers": 4,
+  "maxdeg": 2977,
+  "sha": "95e22f1f165e9d09ad1d029132ebd5656ce340bb25d94bb5a92540ddf27d4ff5"
+ }
+}

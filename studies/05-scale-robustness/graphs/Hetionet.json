@@ -1,0 +1,77 @@
+{
+ "bank": "Hetionet",
+ "inputs": [
+  "611f0411ac666be4e0270e54bbca67407e14720bfc3099311f0f5eec25c5a947"
+ ],
+ "fit": [
+  {
+   "relation": 1,
+   "ok": true,
+   "newton": 2,
+   "bfgs": 2500,
+   "maxerr": 0.002082285997481586,
+   "grad": 7.34187824004244e-08
+  },
+  {
+   "relation": 2,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 499,
+   "maxerr": 0.001210819118976879,
+   "grad": 2.654642879216379e-09
+  },
+  {
+   "relation": 3,
+   "ok": true,
+   "newton": 2,
+   "bfgs": 2500,
+   "maxerr": 0.0021828299361679885,
+   "grad": 1.7781849821806375e-08
+  },
+  {
+   "relation": 4,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 538,
+   "maxerr": 0.0017502979113488057,
+   "grad": 2.368735740323688e-10
+  },
+  {
+   "relation": 5,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 502,
+   "maxerr": 0.0012330994080303457,
+   "grad": 9.481920486044866e-11
+  },
+  {
+   "relation": 6,
+   "ok": true,
+   "newton": 1,
+   "bfgs": 536,
+   "maxerr": 0.0013157713498139771,
+   "grad": 5.164676844396712e-09
+  }
+ ],
+ "ref": {
+  "n": 18075,
+  "m": 179072,
+  "layers": 6,
+  "maxdeg": 8611,
+  "sha": "c532bd98289b25ecf5d77a1e2fed3901b993be03432b8c3ce761d7614d2514a2"
+ },
+ "perm": {
+  "n": 18075,
+  "m": 179072,
+  "layers": 6,
+  "maxdeg": 8612,
+  "sha": "630b434434144af7f5619049c0c0b45757d22e94b6682de4b0f918fb4f2af601"
+ },
+ "bcm": {
+  "n": 18075,
+  "m": 178650,
+  "layers": 6,
+  "maxdeg": 8535,
+  "sha": "483da904f67a7377c9f4a87661a01c993109cf74814b7fc9daadfc7df043c470"
+ }
+}
