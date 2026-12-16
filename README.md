@@ -1,10 +1,12 @@
 # RelScope
 
-**Measuring cross-relation alignment in generated heterogeneous graphs** · Research materials v1.0.0
+**Measuring cross-relation alignment in generated heterogeneous graphs** · Research materials v1.1.0
 
 RelScope compares a reference graph with a generated graph. For example, a generator can reproduce the number of edges linking directors and actors to films, yet assign the director and actor to the same film too often. RelScope measures how much of the difference in local structure comes from such changes in how relations share nodes.
 
 This repository includes an evaluator for typed graphs, two synthetic examples, derived experimental data and an offline replay of the eight paper tables. See [Reproducibility](REPRODUCIBILITY.md) for the data, analysis steps and limits of the replay.
+
+Version 1.1.0 reproduces all eight tables for the seven-dataset study in one run. Table 2 now uses the same graph pairs as the main evaluation and includes the controls that compare a graph with itself. The earlier six-collection analysis remains available under the v1.0.0 tag.
 
 ## Run the paper checks
 
@@ -21,7 +23,7 @@ python -B replay.py --workers 2
 After installation the replay runs on CPU without downloads. It verifies the checksums, processes the studies in a temporary directory and writes `outputs/table_1.csv` through `outputs/table_8.csv`, the post hoc totals and logs. A successful run ends with
 
 ```text
-PASS: 412 cells across Tables 1–8 at the precision shown in the paper.
+PASS: 434 cells across Tables 1–8 at the precision shown in the paper.
 ```
 
 For a fast check run `python -B replay.py --quick`. This uses the saved summaries for studies 02–05. For a separate destination add `--out path/to/directory`. Use a new directory for runs you want to keep. Leave Python assertions enabled.
@@ -54,6 +56,6 @@ For your own data run `python -B compare.py reference.txt generated.txt --seed 0
 
 ## Scope and reuse
 
-The main experiment measures a distribution of local structures inside each of two fixed graphs. It does not infer the distribution of entire graphs from a single observed graph. A separate six-collection diagnostic studies graph distributions with known probabilities.
+The main experiment measures a distribution of local structures inside each of two fixed graphs. It does not infer the distribution of entire graphs from a single observed graph.
 
 The release provides derived counts, numerical targets, predictions and evaluation code. It excludes original graph records, raw user content, trained model weights and third-party software distributions. See [study inputs and dependencies](REPRODUCIBILITY.md#study-inputs-and-dependencies) for details. Upstream datasets, software and weights remain subject to their providers' terms. No additional rights to those materials are granted here.

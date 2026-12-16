@@ -18,7 +18,6 @@ def row(frame, **filters):
 
 
 def tables(base, total, out):
-    one = base/'01-collections'
     two = base/'02-seven-datasets'
     three = base/'03-counts-and-HGEN'/'results'/'review_checks_20261213'
     four = base/'04-new-generators'
@@ -46,10 +45,40 @@ def tables(base, total, out):
                      int((t.bank == bank).sum()), *means.loc[bank]])
     rows.append(['Overall','','','',len(t),*means.mean()])
     result[1] = export(1, 'bank types layers edges pairs overlap B C', rows)
-    result[2] = export(2, 'method single repeated mae',
-                       read(one/'controlled.csv').values.tolist())
+    pool = two/'results'/'pooled_comparators_20261213'
+    d = read(pool/'contrasts.csv')
+    reports = read(pool/'paired.csv.gz')
+    reports = reports[(reports.kind == 'current') & (reports.k == 3)]
+    methods = ['pgd','aug','wl','fd','poolhalf','combined']
+    columns = {}
+    # For nonzero targets, average outputs within reference graph before datasets.
+    # Controls summarize all reports, separately for each source of variation.
+    for arm, field in [('cp','observed'),('equal','matched'),('self','same'),('shapes','group_only')]:
+        g = reports[reports.arm == arm].copy()
+        assert len(g) == (504 if arm == 'self' else 501)
+        assert len(g.groupby(['bank','block']))==42
+        if arm in ('cp','equal'):
+            assert g.key.nunique() == 167 and g.groupby('key').size().eq(3).all()
+            assert g.groupby('key').C.nunique().eq(1).all()
+            v = g.groupby(['bank','block'])[['C'] + methods].mean().groupby('bank').mean().loc[banks]
+            assert (v[['pgd','aug','wl']].lt(v.C,axis=0)).all().all()
+            assert (v.fd > v.C).all()
+            column = v.mean().values
+            published = read(pool/'main.csv')
+            for i,method in enumerate(methods):
+                rec = row(published,kind='current',arm=arm,bank='ALL',method=method,k=3)
+                assert np.allclose([column[0],column[i+1]], [rec.truth,rec.estimate],atol=1e-12,rtol=0)
+        else:
+            assert np.allclose(g.C.astype(float),0,atol=1e-12,rtol=0)
+            column = np.r_[0.0,g[methods].mean().values]
+            published = read(pool/'main_zeros.csv')
+            for i,method in enumerate(methods):
+                rec = row(published,kind='current',arm=arm,bank='ALL',method=method,k=3)
+                assert abs(column[i+1] - rec['mean'])<1e-12
+        columns[field]=column
+    rows=zip(['exact','pgd','pgd_tensor','wl','direct','half','model'],*columns.values())
+    result[2] = export(2, 'method observed matched same group_only', rows)
 
-    d = read(two/'results'/'pooled_comparators_20261213'/'contrasts.csv')
     keep = d[(d.kind == 'current') & (d.k == 3) & (d.subset == 'both')]
     rows = []
     for arm in ('cp','equal'):
@@ -136,7 +165,7 @@ def check(tables):
             if not ok:
                 raise ValueError(f'Table {n}, row {i}, {k}: computed {val}, printed {expected}')
             count += 1
-    if count != 412:
-        raise ValueError(f'Expected 412 checked cells, got {count}')
+    if count != 434:
+        raise ValueError(f'Expected 434 checked cells, got {count}')
     print(f'PASS: {count} cells across Tables 1–8 at the precision shown in the paper.')
 

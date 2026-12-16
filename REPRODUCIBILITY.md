@@ -22,7 +22,7 @@ The release includes sufficient numerical inputs to run the following checks loc
 | Paper table | Input and operation | Where to inspect |
 | --- | --- | --- |
 | 1 | Reference sizes and exact local targets for the thresholded CP comparison | [Seven datasets](studies/02-seven-datasets/README.md) |
-| 2 | Held-out scores and repeated-draw combinations for six controlled collections | [Controlled diagnostic](studies/01-collections/README.md) |
+| 2 | Mean alignment scores and two controls from the three-round reports | [Seven datasets](studies/02-seven-datasets/README.md) |
 | 3 | Three-round conditional comparison, observed and matched group frequencies | [Seven datasets](studies/02-seven-datasets/README.md) |
 | 4 | Census targets, generator comparisons and post hoc local totals | [Generator replay](studies/04-new-generators/README.md) and [total_local.py](total_local.py) |
 | 5 | HGEN checks for IMDB and PubMed with outputs grouped by training run | [HGEN and access](studies/03-counts-and-HGEN/README.md) |
@@ -30,7 +30,9 @@ The release includes sufficient numerical inputs to run the following checks loc
 | 7 | Observation budget and recorded CPU cost | [HGEN and access](studies/03-counts-and-HGEN/README.md) |
 | 8 | Sparse sampling on larger graphs and checks against a larger sample | [Scale checks](studies/05-scale-robustness/README.md) |
 
-For the main seven datasets, the numerical inputs derive from ACM, DBLP, Hetionet, IMDB, Last.fm, MovieLens and PubMed. Each supplies six reference graphs. References can overlap. In study 04, CP with a top-edge-count rule, RESCAL, variational reconstruction and a binary configuration model each contribute two outputs per reference, for 336 planned outputs. The 84 deterministic autoencoder outputs are exploratory. These settings reuse references. Resample at reference level for the corresponding sensitivity checks.
+The study IDs follow the original archive. Table 2 uses study 02, with kind=current and k=3. For the observed and matched targets we average within reference and then within dataset, taking all datasets equally. For each zero target we average all reports. Both summaries are checked against the archived main.csv and main_zeros.csv. Each score compares one pair of fixed graphs or one pair of control distributions.
+
+For the seven datasets, the numerical inputs derive from ACM, DBLP, Hetionet, IMDB, Last.fm, MovieLens and PubMed. Each supplies six reference graphs. References can overlap. In study 04, CP with a top-edge-count rule, RESCAL, variational reconstruction and a binary configuration model each contribute two outputs per reference, for 336 planned outputs. The 84 deterministic autoencoder outputs are exploratory. These settings reuse references. Resample at reference level for the corresponding sensitivity checks.
 
 The replay starts from stored numerical observations including local census histograms, sampled counts, targets, model probabilities and timing records, depending on the study. It checks predictions and refits downstream combinations where their inputs are available. Original graph extraction, generator training, third-party classifier fitting and hardware timings are outside the replay. Repeating those stages requires access to the upstream datasets, implementations and trained assets under their own terms. The paper identifies the source publications. [Generator notes](studies/04-new-generators/README.md) include the upstream TenGAN revision. Historical protocol scripts are supplied for inspection and can refer to dependencies outside this distribution. The demo accepts two local graphs independently of those assets.
 

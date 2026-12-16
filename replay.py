@@ -56,7 +56,6 @@ def run():
         # The historical scripts regenerate some CSV files in place.
         base = Path(tmp) / 'studies'
         shutil.copytree(HERE/'studies', base)
-        step('01-controlled', base/'01-collections', 'replay.py')
         if not args.quick:
             folder = base/'02-seven-datasets'
             for key in ('counts','score','report','audit_results'):
