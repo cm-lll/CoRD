@@ -10,6 +10,6 @@ Run the repository-level `replay.py` to perform the steps in a temporary working
 | `research_branches/pooled_comparators_20261213` | Replay stages in order — `counts.py`, `score.py`, `report.py`, `audit_results.py` |
 | `results/pooled_comparators_20261213` | Protocol notes, numerical comparisons and consistency checks |
 
-The `cp` rows use observed group frequencies. The `equal` rows compare alignments under a shared distribution of groups. The latter answer a separate question and cannot be added to the group divergence. The tables use equal dataset weights. For the main three-round comparison, `combined` denotes RelScope, `pgd` denotes typed PGD, `aug` uses additional tensor features, `wl` denotes the neighborhood kernel, `fd` uses direct counts and `poolhalf` applies half-count smoothing.
+The `cp` rows use observed group frequencies. The `equal` rows compare alignments under a shared distribution of groups. The latter answer a separate question and cannot be added to the group divergence. The tables use equal dataset weights. For the main three-round comparison, `combined` denotes CoRD, `pgd` denotes typed PGD, `aug` uses additional tensor features, `wl` denotes the neighborhood kernel, `fd` uses direct counts and `poolhalf` applies half-count smoothing.
 
 The supplied classifier predictions and tensor features allow the reported comparisons to be checked without the original third-party models. Historical protocol files describe runs in the original research environment. The reproducible entry point is the root replay script.

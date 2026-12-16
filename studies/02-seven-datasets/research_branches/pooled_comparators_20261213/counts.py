@@ -1,5 +1,5 @@
 import os
-"""Rebuild RelScope, count comparators and the shared protection decision from draws only."""
+"""Rebuild CoRD, count comparators and the shared protection decision from draws only."""
 from prepare import *
 import pandas as pd,itertools
 from concurrent.futures import ProcessPoolExecutor

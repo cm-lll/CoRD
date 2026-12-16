@@ -1,4 +1,4 @@
-# RelScope. Cross-generator replication files
+# CoRD. Cross-generator replication files
 
 Run python -B replay.py after extracting to an empty directory. Tested with Python 3.9.23, numpy 1.26.4, scipy 1.11.0, pandas 2.3.1. No internet, model downloads or GPU required. Set WORKERS=2 on a small machine. This entry point checks hashes, recalculates all new exact targets, both retained estimators, arrangement controls and the frozen conditional estimator. It evaluates PGD scores using the stored out-of-fold probabilities. It calculates and compares the full set of CSV files, without overwriting the originals. The scripts use the main guard, so file names must be preserved.
 

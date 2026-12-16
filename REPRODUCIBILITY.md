@@ -1,10 +1,12 @@
-# Reproducibility guide
+# CoRD reproducibility guide
+
+CoRD stands for Cross-Relation Discrepancy. The archived field `combined` identifies the CoRD estimate in the main comparison. The original plans in studies 03 and 04 use the working name RelScope. We leave those files intact so that the recorded protocol checksums remain verifiable.
 
 ## What the scores measure
 
 Select a connected induced five-node set uniformly among those containing at least two relations. Two outcomes belong to one group if their layers agree up to separate type-preserving node permutations. Their full arrangement agrees if one common permutation works for all layers.
 
-The Jensen–Shannon divergence in bits between the two local distributions is **J = B + C**. The term **B** measures the change in how often groups occur. **C** measures the change in how arrangements occur within the groups. If a group has frequencies r and s, its contribution to C is the divergence between the conditional arrangement distributions with real-source weight r/(r+s), multiplied by (r+s)/2. A group seen under only one source contributes zero to C under those distributions.
+The Jensen–Shannon divergence in bits between the two local distributions is **J = B + C**. The group term **B** measures changes in how often the individual layer structures occur together. A particular way for the layers to share nodes is an alignment. The alignment term **C** measures the contribution of changes in alignment frequencies within groups. Both terms can reflect cross-relation dependence. If a group has frequencies r and s, its contribution to C is the divergence between the conditional arrangement distributions with real-source weight r/(r+s), multiplied by (r+s)/2. A group seen under only one source contributes zero to C under those distributions.
 
 **C_matched** gives both sources the same group law. Each group receives mass proportional to min(r,s), normalized by the sum of these minima (the overlap). This comparison uses equal source weights within each group. It is undefined at zero overlap. Do not add this quantity to B.
 
@@ -40,5 +42,5 @@ The replay starts from stored numerical observations including local census hist
 
 - `replay.py --check-only` verifies the file digests in the top-level `SHA256SUMS`. Each study also has its own manifest. Internal protocol hashes record the original design or runs. They can differ from packaged file digests.
 - `tables.py` builds the eight CSV tables. Only after computation does it read `paper_values.csv`, the printed values and ranges for comparison. Row indices start at zero. The numeric tolerance is half a unit in the last printed place plus a floating-point allowance. String ranges must agree exactly.
-- `outputs/total-local/joint-by-report.csv` contains the post hoc analysis, including the exploratory outputs. The four-setting mean absolute errors for total local JS are approximately 0.00871 bits for typed PGD and 0.00561 bits for RelScope. Keeping all initial observations with half-count smoothing gives 0.00308 bits under the richer observation setting.
+- `outputs/total-local/joint-by-report.csv` contains the post hoc analysis, including the exploratory outputs. The four-setting mean absolute errors for total local JS are approximately 0.00871 bits for typed PGD and 0.00561 bits for CoRD. Keeping all initial observations with half-count smoothing gives 0.00308 bits under the richer observation setting.
 - Keep per-study logs if reporting an error. Check the pinned Python packages and the first failed step. To modify an experiment, work in a separate copy and keep an unchanged release for verification. For precise citations use the version tag and commit hash.

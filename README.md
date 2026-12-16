@@ -1,12 +1,12 @@
-# RelScope
+# CoRD: Measuring cross-relation discrepancy in generated heterogeneous graphs
 
-**Measuring cross-relation alignment in generated heterogeneous graphs** · Research materials v1.1.0
+**Research materials v1.2.0**
 
-RelScope compares a reference graph with a generated graph. For example, a generator can reproduce the number of edges linking directors and actors to films, yet assign the director and actor to the same film too often. RelScope measures how much of the difference in local structure comes from such changes in how relations share nodes.
+Cross-Relation Discrepancy (CoRD) compares one generated heterogeneous graph with one real graph. For example, a generator may reproduce the number of directing and acting edges yet assign directors and actors to the same film too often. CoRD separates changes in the frequencies of local groups from changes in how the layers share nodes within each group.
 
 This repository includes an evaluator for typed graphs, two synthetic examples, derived experimental data and an offline replay of the eight paper tables. See [Reproducibility](REPRODUCIBILITY.md) for the data, analysis steps and limits of the replay.
 
-Version 1.1.0 reproduces all eight tables for the seven-dataset study in one run. Table 2 now uses the same graph pairs as the main evaluation and includes the controls that compare a graph with itself. The earlier six-collection analysis remains available under the v1.0.0 tag.
+Version 1.2.0 uses the name CoRD throughout the evaluation materials. The estimators, samples and numerical results are unchanged from v1.1.0. The archived study plans retain the original working name and checksums. The earlier six-collection analysis is available under the v1.0.0 tag.
 
 ## Run the paper checks
 

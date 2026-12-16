@@ -1,4 +1,4 @@
-# RelScope post-review checks, 2026-12-14
+# CoRD post-review checks, 2026-12-14
 
 This offline archive replays the review checks. Extract in a clean folder and run `python -B replay.py` with Python 3.9+, NumPy, pandas and SciPy. No GPU, training or web access is required. Check the original unpacked files with `sha256sum -c SHA256SUMS` before running. Replay refreshes the derived CSV summaries. Minor last-digit changes are possible across library versions.
 
@@ -7,7 +7,7 @@ The experimental design, empty-frame rule and later checks are documented in res
 ## Fields
 
 * cp, equal, self and shapes refer to observed frequencies, matched frequencies, same-network samples, and a control changing only group frequencies.
-* combined is frozen RelScope. poolhalf and fd are the conditional half-count and empirical estimates. uniform, sym and rev change only the smoothing target or the side-specific shrinkage in the probability-stage sensitivity check.
+* combined is frozen CoRD. poolhalf and fd are the conditional half-count and empirical estimates. uniform, sym and rev change only the smoothing target or the side-specific shrinkage in the probability-stage sensitivity check.
 * budget_pairs.csv records errors and median CPU or wall time per output. grid and grid_half are raw and half-smoothed estimates reported as MAE under the measured time budget. frame in the budget tables uses independent draws of fixed size. frame_pairs.csv uses the actual first-stage draws and stores scores. The two checks use different random streams.
 * hgen/reports.csv contains scores including unavailable rows. hgen/summary.csv gives errors under method names, mean scores in columns ending in _mean, and intervals for paired MAE differences by training seed. frame and frame_half in that file use first-stage observations. Suffix _all includes the six reports excluded from the paired comparison.
 * An output, report or draw is not an independent dataset. Intervals describe resampling the specified references or training seeds only.

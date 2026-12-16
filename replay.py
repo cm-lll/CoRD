@@ -52,7 +52,7 @@ def run():
             print(log.read_text()[-2500:],file=sys.stderr)
             raise RuntimeError(f'Failed: {name}. See {log}.')
 
-    with tempfile.TemporaryDirectory(prefix='relscope-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='cord-') as tmp:
         # The historical scripts regenerate some CSV files in place.
         base = Path(tmp) / 'studies'
         shutil.copytree(HERE/'studies', base)
