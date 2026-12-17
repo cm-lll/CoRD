@@ -1,0 +1,30 @@
+Main panel, median CPU ms per sampled report
+sample_code_count 151.73
+score 20.781
+total 176.431
+replay 19.087
+Exact enumeration and scoring, median CPU ms per pair 70.864
+Faster exact comparisons 299 of 336
+B mean absolute error 0.00213210914
+C mean absolute error 0.000625299288
+J mean absolute error 0.002142498747
+Reference, nodes, edges, mean tries, median codes, score ms, total s
+ACM 33920 1108766 93.8 160 24.7 18.38
+DBLP 11240 36645 9.5 51 11.6 0.81
+Hetionet 18075 179072 393.5 321 36.3 21.04
+IMDB 1653 4079 22.3 93 14.5 0.93
+LastFM 29663 251117 1.6 284 23.6 1.55
+MovieLens 9962 1012657 104.7 43 10.6 24.82
+PubMed 1565 12284 1.9 2362 147.2 0.47
+Separate profile, median CPU ms over 35 reports
+read_prep 783.691
+sample 791.153
+encode 58.875
+count 0.606
+canonical_merge 1.632
+code_count_merge 60.542
+Maximum individual sampler peak MiB 66.2
+Scoring on saved counts, median CPU ms 20.009
+B mean absolute difference from the larger sample 0.00045983
+C mean absolute difference from the larger sample 0.0001728
+J mean absolute difference from the larger sample 0.00044693

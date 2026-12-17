@@ -1,61 +1,53 @@
-# CoRD: Measuring cross-relation discrepancy in generated heterogeneous graphs
+# CoRD
 
-**Research materials v1.2.0**
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.0.0](https://github.com/cm-lll/CoRD/tree/v2.0.0) · five-table manuscript
 
-Cross-Relation Discrepancy (CoRD) compares one generated heterogeneous graph with one real graph. For example, a generator may reproduce the number of directing and acting edges yet assign directors and actors to the same film too often. CoRD separates changes in the frequencies of local groups from changes in how the layers share nodes within each group.
+CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
-This repository includes an evaluator for typed graphs, two synthetic examples, derived experimental data and an offline replay of the eight paper tables. See [Reproducibility](REPRODUCIBILITY.md) for the data, analysis steps and limits of the replay.
+- **B** measures the difference in group frequencies.
+- **C** measures the contribution of alignment within groups.
+- **J = B + C** estimates Jensen–Shannon divergence in bits for the local subgraph distributions. A zero score does not establish graph isomorphism.
+- **matched** compares alignments after matching group frequencies. It is a separate diagnostic. **overlap** reports the common group mass.
 
-Version 1.2.0 uses the name CoRD throughout the evaluation materials. The estimators, samples and numerical results are unchanged from v1.1.0. The archived study plans retain the original working name and checksums. The earlier six-collection analysis is available under the v1.0.0 tag.
+## Reproduce Tables 1–5
 
-## Run the paper checks
+Use Python 3.9 in a clean environment. Run the following from the repository root. After installation both checks run offline on a CPU.
 
-Use Linux and a fresh Python environment. The tested environment uses CPython 3.9.23. From the repository root run
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+```sh
 python -m pip install -r requirements.txt
-python -B replay.py --check-only
-python -B replay.py --workers 2
+python -B replay.py
+python -B replay.py --full
 ```
 
-After installation the replay runs on CPU without downloads. It verifies the checksums, processes the studies in a temporary directory and writes `outputs/table_1.csv` through `outputs/table_8.csv`, the post hoc totals and logs. A successful run ends with
+The first replay checks the archive, the frozen estimator and boundary cases. It aligns 4,158 reports, reconstructs the numerical rows for Tables 1–4 and checks Table 5 against saved timing observations. The full replay also computes scores from saved counts and held-out classifier probabilities. Both use temporary directories and leave the archive unchanged.
 
-```text
-PASS: 434 cells across Tables 1–8 at the precision shown in the paper.
-```
+| Paper results | Checked files |
+| --- | --- |
+| Table 1 · Natural generator outputs | [Dataset rows](tables/bydata.tex), [generator breakdown](tables/generator.csv) |
+| Table 2 · Controlled changes | [Controls](tables/controls.tex) |
+| Table 3 · Contributions of the two corrections | [Ablation](tables/ablation.tex) |
+| Table 4 · Additional generator settings | [Additional outputs](tables/extra.tex) |
+| Table 5 · Sampling and scoring time | [Timing summary](review/timing.txt) |
 
-For a fast check run `python -B replay.py --quick`. This uses the saved summaries for studies 02–05. For a separate destination add `--out path/to/directory`. Use a new directory for runs you want to keep. Leave Python assertions enabled.
+[Experimental protocol](PROTOCOL.md) · [Standalone ZIP](https://raw.githubusercontent.com/cm-lll/CoRD/v2.0.0/review/CoRD-review-replay.zip) · [Instructions inside the ZIP](review/INSTRUCTIONS.md) · [Checksums](SHA256SUMS)
+
+The ZIP contains the data and scripts for numerical replay. To inspect regenerated tables on disk, extract it and follow the instructions inside. Its SHA-256 is `8a13cfbb8c77a8be74080c1956ed881e32627b90fb1c263d5c28070e132861af`.
 
 ## Compare two graphs
 
-The graph examples additionally require GNU g++ with C++17 support. The sampler is compiled in a temporary directory. The first command uses a minimal pair with an exact reference value. The second creates two connected 192-node graphs.
+On Linux with g++ and C++17, run the example below. It samples 24,576 subgraphs per graph. The director and actor share a film in six of eight components in one graph and two of eight in the other. Each layer has the same shape. The exact local divergence is approximately 0.18872 bits. Sampling introduces small fluctuations.
 
-```bash
-python -B compare.py studies/04-new-generators/toys/real.txt studies/04-new-generators/toys/generated.txt
-python -B compare.py --demo
+```sh
+python -B compare.py --demo --save-counts demo-counts
+python -B cord/score.py demo-counts/reference.json demo-counts/generated.json
 ```
 
-Each toy graph has two films in the same genre, one director and one actor. Only the endpoint of the acting edge changes. All five nodes form the only eligible set. In the `retained_direct` result, the difference between group frequencies is **B = 0** and the difference within groups is **C = 1 bit**. Thus **J = 1 bit**. The finite-sample probability model can give a slightly smaller value.
+For new graphs use `python -B compare.py reference.txt generated.txt --seed 0`. Each file contains the node count and edge count on the first line, one integer type for every node on the second line and one edge per remaining line (`u v relation`). Node indices start at zero. Use consistent node types (0–15) and relation codes (1–30) across graphs. The sampler accepts simple undirected graphs without loops. If it cannot draw enough eligible sets within its proposal limit, it stops without a score. The optional `--save-counts` path must be a new directory.
 
-For your own data run `python -B compare.py reference.txt generated.txt --seed 0`. Use the same integer meanings for node types and relations in the two files. Node IDs are local to each graph.
+With saved histograms, only Python is required. Each JSON object maps a comma-separated canonical key to a positive integer multiplicity. The key contains five sorted node types followed by the ten upper-triangular edge codes in row order (zero denotes an absent edge). Use the lexicographically smallest encoding over type-preserving permutations. Both histograms must have the same positive total. See [the estimator](cord/estimator.py) and [group definitions](cord/forms.py).
 
-```text
-5 4
-0 0 1 2 3
-0 2 1
-1 2 1
-0 3 2
-0 4 3
-```
+## Reproduction scope and versions
 
-- Line 1 gives the number of nodes and undirected edges. Line 2 gives one node type (0–15) for each node in order.
-- Subsequent lines contain two zero-based node IDs and one relation ID (1–30). Use a simple graph with no loops or repeated node pairs. Include at least two relations and a connected induced five-node set containing multiple relations.
-- The JSON output distinguishes the estimates obtained by keeping the initial observations from those using limited conditional samples. Check the reported status and overlap before interpreting a conditional score. The [interpretation guide](REPRODUCIBILITY.md#what-the-scores-measure) defines each target.
+The archive includes derived counts, saved estimates, held-out predictions and timing records. Replay does not retrain generators or classifiers, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The classifier archive contains a separate refitting guide. The demo uses only synthetic data.
 
-## Scope and reuse
-
-The main experiment measures a distribution of local structures inside each of two fixed graphs. It does not infer the distribution of entire graphs from a single observed graph.
-
-The release provides derived counts, numerical targets, predictions and evaluation code. It excludes original graph records, raw user content, trained model weights and third-party software distributions. See [study inputs and dependencies](REPRODUCIBILITY.md#study-inputs-and-dependencies) for details. Upstream datasets, software and weights remain subject to their providers' terms. No additional rights to those materials are granted here.
+The [previous eight-table version](https://github.com/cm-lll/CoRD/tree/v1.2.0) is preserved in [legacy/v1.2.0](legacy/v1.2.0). Its estimator and protocol differ. Use the top-level commands above for the current manuscript.

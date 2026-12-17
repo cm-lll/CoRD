@@ -1,76 +1,82 @@
-"""Portable replay. Run from any directory. Requires CPython 3.9+ without -O."""
+"""Verify the CoRD five-table archive and rebuild the reported numbers offline."""
 import argparse
 import hashlib
-import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
-HERE = Path(__file__).resolve().parent
-
-
-def verify():
-    manifest = (HERE / 'SHA256SUMS').read_text().splitlines()
-    for entry in manifest:
-        h, path = entry.split('  ', 1)
-        f = (HERE / path).resolve()
-        if HERE not in f.parents or hashlib.sha256(f.read_bytes()).hexdigest() != h:
-            raise RuntimeError(f'Unexpected input: {path}')
-    print(f'PASS: {len(manifest)} release files match SHA256SUMS.', flush=True)
+ROOT = Path(__file__).resolve().parent
+ARCHIVE = ROOT / "review" / "CoRD-review-replay.zip"
+SHA256 = "8a13cfbb8c77a8be74080c1956ed881e32627b90fb1c263d5c28070e132861af"
 
 
-def run():
+def verify(path, expected):
+    with path.open("rb") as f:
+        digest = hashlib.sha256()
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(block)
+    if digest.hexdigest() != expected:
+        raise SystemExit(f"Checksum mismatch in {path.name}")
+
+
+def run(folder, script, capture=False):
+    print(f"Running {script} ...", flush=True)
+    return subprocess.run([sys.executable, "-B", script], cwd=folder,
+                          check=True, text=True, stdout=subprocess.PIPE if capture else None).stdout
+
+
+def same(a, b):
+    if a.read_bytes() != b.read_bytes():
+        raise SystemExit(f"Unexpected difference in {a.name} and {b.name}")
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check-only', action='store_true', help='Verify file integrity only.')
-    parser.add_argument('--quick', action='store_true', help='Use archived summaries for studies 02–05.')
-    parser.add_argument('--workers', type=int, default=2, help='Parallel processes for supported CPU stages.')
-    parser.add_argument('--out', type=Path, default=HERE / 'outputs', help='Write CSV files and logs here.')
+    parser.add_argument("--full", action="store_true", help="Also recompute scores from counts and predictions.")
+    parser.add_argument("--archive", type=Path, default=ARCHIVE, help="A copy of the pinned review ZIP.")
     args = parser.parse_args()
-    if args.workers < 1 or not __debug__ or os.getenv('PYTHONOPTIMIZE'):
-        parser.error('Use at least one worker and leave Python assertions enabled.')
-    verify()
-    if args.check_only:
-        return
-    out = args.out.resolve()
-    if out == HERE or (HERE/'studies') in (out,*out.parents):
-        parser.error('Use a dedicated output directory outside studies/.')
-    out.mkdir(exist_ok=True,parents=True)
-    os.environ.update(WORKERS=str(args.workers), OPENBLAS_NUM_THREADS='1',
-                      OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', NUMEXPR_NUM_THREADS='1',
-                      PYTHONDONTWRITEBYTECODE='1', PYTHONHASHSEED='0')
-    import tables
-
-    def step(name, folder, script, *extra):
-        log = out / (name+'.log')
-        print('Running',name,flush=True)
-        with log.open('w') as fp:
-            task = subprocess.run([sys.executable, '-B', str(script), *map(str,extra)],
-                                  cwd=folder, stdout=fp, stderr=subprocess.STDOUT)
-        if task.returncode:
-            print(log.read_text()[-2500:],file=sys.stderr)
-            raise RuntimeError(f'Failed: {name}. See {log}.')
-
-    with tempfile.TemporaryDirectory(prefix='cord-') as tmp:
-        # The historical scripts regenerate some CSV files in place.
-        base = Path(tmp) / 'studies'
-        shutil.copytree(HERE/'studies', base)
-        if not args.quick:
-            folder = base/'02-seven-datasets'
-            for key in ('counts','score','report','audit_results'):
-                step('02-'+key, folder, 'research_branches/pooled_comparators_20261213/'+key+'.py')
-            for part in ('03-counts-and-HGEN','04-new-generators','05-scale-robustness'):
-                step(part, base/part, 'replay.py')
-        else:
-            print('Quick check: using the supplied study 02–05 summaries.',flush=True)
-        total = out/'total-local'
-        step('total_local',base,HERE/'total_local.py',base/'04-new-generators',total)
-        result = tables.tables(base,total,out)
-        tables.check(result)
-    print('CSV files and logs:',out)
+    verify(args.archive, SHA256)
+    with tempfile.TemporaryDirectory(prefix="cord-") as tmp:
+        folder = Path(tmp)
+        with zipfile.ZipFile(args.archive) as archive:
+            archive.extractall(folder)
+        for line in (folder / "MANIFEST.sha256").read_text().splitlines():
+            digest, name = line.split("  ", 1)
+            verify(folder / name, digest)
+        for f in (folder / "frozen" / "method").iterdir():
+            if f.is_file():
+                same(f, ROOT / "cord" / f.name)
+        for name in ("PROTOCOL.md", "reference_stats.csv"):
+            same(folder / name, ROOT / name)
+        same(folder / "frozen/method/requirements.txt", ROOT / "requirements.txt")
+        same(folder / "README.md", ROOT / "review/INSTRUCTIONS.md")
+        same(folder / "timing/SUMMARY.txt", ROOT / "review/timing.txt")
+        print("Archive, manifest and estimator verified.", flush=True)
+        run(folder, "sanity.py")
+        tables = folder / "tables"
+        rows = ("bydata.tex", "controls.tex", "ablation.tex", "extra.tex")
+        for row in rows:
+            same(tables / row, ROOT / "tables" / row)
+            (tables / row).rename(folder / ("expected-" + row))
+        run(folder, "manuscript_tables.py")
+        for row in rows:
+            same(tables / row, folder / ("expected-" + row))
+        report = run(folder, "timing/check_csv.py", capture=True)
+        if report.strip() != (folder / "timing/SUMMARY.txt").read_text().strip():
+            raise SystemExit("Timing aggregates differ from the saved results.")
+        print("Tables 1–4 and the timing summaries for Table 5 agree with the archive.", flush=True)
+        if args.full:
+            for archive_name, directory in (
+                ("CoRD-frequency-replay.zip", "CoRD-frequency-replay"),
+                ("CoRD-typedPGD-same-draws.zip", "CoRD-typedPGD"),
+            ):
+                with zipfile.ZipFile(folder / "frozen/archives" / archive_name) as archive:
+                    archive.extractall(folder / "deep")
+                run(folder / "deep" / directory, "replay.py")
+            print("Verified scores from both saved counts and held-out predictions.", flush=True)
 
 
-if __name__ == '__main__':
-    run()
-
+if __name__ == "__main__":
+    main()

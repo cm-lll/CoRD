@@ -1,16 +1,17 @@
-"""Score local structure in a pair of undirected typed graphs on Linux."""
+"""Compare two typed simple graphs with the estimator of the five-table paper."""
 import argparse
-import contextlib
-import io
+from collections import Counter
+import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 
-SOURCE = Path(__file__).resolve().parent/'studies'/'05-scale-robustness'
+SOURCE = Path(__file__).resolve().parent / "cord"
+sys.path.insert(0, str(SOURCE))
+from estimator import estimate
 
 
 def validate(file):
@@ -35,85 +36,69 @@ def validate(file):
             raise ValueError('Check the declared edge count and include at least two relations.')
 
 
+def movies(graph, same):
+    """Eight separate five-node components. Only film alignment varies."""
+    edges = []
+    for i in range(8):
+        offset = 5 * i
+        film = 3 + i % 2
+        actor_film = film if i < same else 7 - film
+        for u, v, relation in [(0, film, 1), (1, actor_film, 2), (2, 3, 3), (2, 4, 3)]:
+            edges.append(f"{offset + u} {offset + v} {relation}")
+    graph.write_text("40 32\n" + " ".join(["0 1 2 3 3"] * 8) + "\n" + "\n".join(edges) + "\n")
+
+
+def sample(exe, graph, seed, side):
+    counts = Counter()
+    for part in range(3):
+        key = f"cord-v2/{seed}/{side}/{part}".encode("ascii")
+        token = int(hashlib.sha256(key).hexdigest()[:16], 16)
+        lines = subprocess.check_output([exe, "simple", graph, str(token), "8192"], text=True).splitlines()
+        trailer = lines.pop().split()
+        if len(trailer) != 5 or trailer[0] != "END" or int(trailer[2]) != 8192:
+            raise RuntimeError("Too few eligible five-node sets within the proposal budget.")
+        for line in lines:
+            *pattern, count = map(int, line.split())
+            counts[tuple(pattern)] += count
+    if sum(counts.values()) != 24576:
+        raise RuntimeError("Sample count mismatch.")
+    return counts
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('graphs', nargs='*', type=Path, help='Reference then generated graph')
-    parser.add_argument('--demo', action='store_true', help='Use a synthetic 192-node film graph pair.')
-    parser.add_argument('--seed', type=int, default=0, help='Stream identifier')
+    parser.add_argument("graphs", nargs="*", type=Path, help="Reference then generated graph")
+    parser.add_argument("--demo", action="store_true", help="Use the illustrative film graphs.")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--save-counts", type=Path, help="A new folder for two reusable JSON histograms.")
     args = parser.parse_args()
-    if not __debug__:
-        parser.error('Run without Python optimization.')
     if len(args.graphs) != (0 if args.demo else 2):
-        parser.error('Use --demo or supply two graph files.')
-    if not shutil.which('g++'):
-        parser.error('Install g++ with C++17 support.')
-    for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS']:
-        os.environ[name] = '1'
-    sys.path.insert(0,str(SOURCE))
-    import stream
-    import conditional
-    from sources import ring
-    from verify import flat, compute
-    from forms import cells
-    result = dict(seed=args.seed, units='bits', retained_draws_per_side=24576)
-    with tempfile.TemporaryDirectory(prefix='film-') as tmp:
+        parser.error("Use --demo or supply two graph files.")
+    if not shutil.which("g++"):
+        parser.error("Install g++ with C++17 support.")
+    with tempfile.TemporaryDirectory(prefix="cord-sample-") as tmp:
         work = Path(tmp)
-        graphs = work/'graphs'
-        graphs.mkdir()
-        stream.D = conditional.D = work
-        # The two internal suffixes are filenames used by the scale study.
-        # User-supplied graphs are never regenerated, perturbed or fitted.
-        name = 'cycle32' if args.demo and args.seed == 0 else f'pair{args.seed}'
+        graphs = args.graphs
         if args.demo:
-            with contextlib.redirect_stdout(io.StringIO()):
-                ring(graphs,32)
-            src = [graphs/f'cycle32-{tag}.txt' for tag in ('ref','bcm')]
-        else:
-            src = args.graphs
-        for file, suffix in zip(src, ('ref','bcm')):
-            validate(file)
-            target = graphs/f'{name}-{suffix}.txt'
-            if file.resolve() != target:
-                shutil.copyfile(file, target)
-        exe = work/'access'
-        subprocess.run(['g++','-std=c++17','-O3',SOURCE/'access_sparse.cpp','-o',exe],check=True)
-        # Reuse the same three 8,192-sample streams in the conditional stage.
-        tables = []
-        for side, suffix in enumerate(('ref','bcm')):
-            from collections import Counter
-            tab = Counter()
-            for t in range(3):
-                token = stream.seed(stream.PFX,'frame',name+'-bcm',side,t)
-                part, stats = stream.count(exe,graphs/f'{name}-{suffix}.txt',8192,token)
-                if stats[1] != 8192:
-                    raise RuntimeError('Sampler did not find enough eligible five-node sets.')
-                tab.update(part)
-            tables.append(tab)
-        if not (cells(tables[0]).keys() & cells(tables[1]).keys()):
-            result.update(overlap=0, conditional=None, reason='No shared group in the initial samples.',
-                          retained={'J':1.,'B':1.,'C':0.,'C_matched':None})
-        else:
-            for smooth in (False,True):
-                j,b,c,matched,overlap = compute(*tables,smooth)
-                result['retained_half' if smooth else 'retained_direct'] = {
-                    'J': j, 'B': b, 'C': c, 'C_matched': matched}
-            result['overlap'] = overlap
-            conditional.setup()
-            for equal in (0,1):
-                conditional.task((name,equal,0))
-                saved = stream.load(work/'conditional'/f'{name}-{equal}-0.json.gz')
-                score = saved['scores']
-                key = 'conditional_matched' if equal else 'conditional_observed'
-                info = result[key] = {'status': saved['status']}
-                if score:
-                    info.update(draws_per_side=score['draws_per_side'],guard_passed=score['passed'])
-                    if equal:
-                        info['C_matched'] = score['C']
-                    else:
-                        info.update(B=b,C=score['C'],J=b+score['C'])
-        print(json.dumps(result, indent=2, allow_nan=False))
+            graphs = [work / "real.txt", work / "generated.txt"]
+            movies(graphs[0], 6)
+            movies(graphs[1], 2)
+        for graph in graphs:
+            validate(graph)
+        exe = work / "sample"
+        subprocess.run(["g++", "-std=c++17", "-O3", SOURCE / "access_sparse.cpp", "-o", exe], check=True)
+        a, b = [sample(exe, g, args.seed, i) for i, g in enumerate(graphs)]
+    if args.save_counts:
+        args.save_counts.mkdir(parents=True, exist_ok=False)
+        for filename, hist in [("reference.json", a), ("generated.json", b)]:
+            data = {",".join(map(str, k)): v for k, v in hist.items()}
+            (args.save_counts / filename).write_text(json.dumps(data, sort_keys=True))
+    v = estimate(a, b)
+    result = dict(B=v["B"]["new"], C=v["obs"]["new"], J=v["J"],
+                  matched=None if v["matched"] is None else v["matched"]["new"],
+                  overlap=v["overlap"], N=sum(a.values()))
+    print(json.dumps(result, indent=2, allow_nan=False))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
-
