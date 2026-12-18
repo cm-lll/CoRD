@@ -29,3 +29,8 @@ For the weak-control zero counts use expected/reports.csv.gz in the classifier a
 
 The timing files record CPU times for sampling and exact enumeration separately. The 393,216-draw comparison on larger graphs is a check of agreement across budgets. The exact target is unknown there.
 
+## Mapping to the four tables
+
+The two primary columns of interest are C (alignment contribution) and J (total local divergence). All errors are mean absolute errors in bits. For Tables 1 and 2, report the exact target separately and compare typed-PGD, direct counting, half-count smoothing and CoRD. Retain the other estimators in the CSV files for the ablations. Table 3 varies the group and alignment corrections on the original and resampled draws from the same graph pairs. Table 4 compares five estimators on additional generators. The classifier was not evaluated on those additional panels. Section 4.6 reports timings in the text.
+
+The four LaTeX fragments run from the first midrule to the last data row. They exclude captions, column headings and the bottom rule. The optional local manuscript check compares these fragments in order, including precision and emphasis. It does not transmit the manuscript or include it in the repository.

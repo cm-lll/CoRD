@@ -1,6 +1,7 @@
-"""Verify the CoRD five-table archive and rebuild the reported numbers offline."""
+"""Verify the CoRD four-table archive and rebuild the reported numbers offline."""
 import argparse
 import hashlib
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -9,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "review" / "CoRD-review-replay.zip"
-SHA256 = "8a13cfbb8c77a8be74080c1956ed881e32627b90fb1c263d5c28070e132861af"
+SHA256 = "7b5de1627d370515bd7d32a6a49c72c235e49ab02fe0115f742dc6072b9fbedb"
 
 
 def verify(path, expected):
@@ -32,11 +33,28 @@ def same(a, b):
         raise SystemExit(f"Unexpected difference in {a.name} and {b.name}")
 
 
+def check_manuscript(path, tables, rows):
+    source = path.read_text(encoding="utf-8")
+    blocks = re.findall(r"\\begin\{table\}.*?\\end\{table\}", source, re.S)
+    if len(blocks) != len(rows):
+        raise SystemExit("Expected four numbered tables.")
+    for block, row, label in zip(blocks, rows, ("main", "controls", "ablation", "extra")):
+        if r"\label{tab:" + label + "}" not in block:
+            raise SystemExit("Unexpected table label or order: " + label)
+        body = block[block.index(r"\midrule"):block.index(r"\bottomrule")]
+        if body.strip() != (tables / row).read_text(encoding="utf-8").strip():
+            raise SystemExit("Manuscript rows differ from " + row)
+    print("Four manuscript table bodies verified, including boldface and rounding.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Also recompute scores from counts and predictions.")
     parser.add_argument("--archive", type=Path, default=ARCHIVE, help="A copy of the pinned review ZIP.")
+    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against the four rebuilt tables.")
     args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Run replay with Python assertions enabled.")
     verify(args.archive, SHA256)
     with tempfile.TemporaryDirectory(prefix="cord-") as tmp:
         folder = Path(tmp)
@@ -51,6 +69,8 @@ def main():
         for name in ("PROTOCOL.md", "reference_stats.csv"):
             same(folder / name, ROOT / name)
         same(folder / "frozen/method/requirements.txt", ROOT / "requirements.txt")
+        for script in ("manuscript_tables.py", "verify_tables.py"):
+            same(folder / script, ROOT / "review" / script)
         same(folder / "README.md", ROOT / "review/INSTRUCTIONS.md")
         same(folder / "timing/SUMMARY.txt", ROOT / "review/timing.txt")
         print("Archive, manifest and estimator verified.", flush=True)
@@ -63,10 +83,12 @@ def main():
         run(folder, "manuscript_tables.py")
         for row in rows:
             same(tables / row, folder / ("expected-" + row))
+        if args.check_tex:
+            check_manuscript(args.check_tex, tables, rows)
         report = run(folder, "timing/check_csv.py", capture=True)
         if report.strip() != (folder / "timing/SUMMARY.txt").read_text().strip():
             raise SystemExit("Timing aggregates differ from the saved results.")
-        print("Tables 1–4 and the timing summaries for Table 5 agree with the archive.", flush=True)
+        print("Tables 1–4 and the timing summaries for Section 4.6 agree with the archive.", flush=True)
         if args.full:
             for archive_name, directory in (
                 ("CoRD-frequency-replay.zip", "CoRD-frequency-replay"),
