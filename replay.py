@@ -12,7 +12,7 @@ from frequency import replay as replay_frequency
 
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "review" / "CoRD-review-replay.zip"
-SHA256 = "70fb66057e3615e2dd759046ae3aba605befc7a263b9299a72d1006ace998530"
+SHA256 = "b0513cf7f0d0329098222e15b6af95a0c86ea2de045cb324f387f6b5614f0d9d"
 
 
 def verify(path, expected):

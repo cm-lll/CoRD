@@ -10,9 +10,11 @@ for key in ("TABPFN_DISABLE_TELEMETRY", "HF_HUB_OFFLINE", "OMP_NUM_THREADS",
             "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "RAYON_NUM_THREADS"):
     os.environ[key] = "1"
 
+# Keep the original fit's numerical library loading order. On Linux, loading
+# torch first can change low-order bits in predictions on identical inputs.
 import numpy as np
-import torch
 from sklearn.preprocessing import StandardScaler
+import torch
 from tabpfn import TabPFNClassifier
 from tabpfn.classifier import ModelVersion
 import weights

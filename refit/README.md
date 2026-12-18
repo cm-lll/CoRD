@@ -6,7 +6,7 @@ Use this optional workflow for the typed-PGD comparison in Tables 1 and 2. The m
 
 Use a separate Python 3.9 environment on Linux with an NVIDIA GPU. The reference configuration used PyTorch 2.5.1 with CUDA 12.1, TabPFN 6.3.2, four ensemble members, FP32 inference, random state 0 and temperature 0.9. Keep the CPU replay environment separate because the NumPy, pandas and SciPy versions differ. The attention code depends on the specified TabPFN version.
 
-Run these commands from the repository root or the extracted review ZIP.
+Run these commands from the repository root or the extracted review ZIP. Run the fit as a standalone process. It loads scikit-learn before PyTorch, matching the original experiment. Importing PyTorch earlier in a notebook can change predictions even with identical version numbers.
 
 ```sh
 python3.9 -m venv ../cord-refit-env
@@ -34,11 +34,16 @@ To repeat the complete comparison, allow time for 4,158 reports with three fits 
 ```sh
 python -B refit/run.py ../cord-fit --checkpoint "$CHECKPOINT" --resume
 python -B refit/verify.py ../cord-fit
+python -B refit/check_tables.py ../cord-fit
 ```
 
 For multiple GPUs run separate processes with distinct `CUDA_VISIBLE_DEVICES` values. Give each process a different `--shard i` and the same `--shards n`, for i from 0 to n−1. Use the same bank list in every process and run verification once all shards finish. Use `--resume` only with results from the same inputs and configuration. It skips existing files. To start over, prepare a new directory.
 
 Verification requires every requested file and checks the held-out masks. The output CSV for each dataset includes the three scores, their absolute differences from the archived scores and the largest probability difference. Each invocation writes the requested subset to `verified-<dataset>.csv`. Use the default full verification last. The default absolute tolerance of 0.0001 is a numerical diagnostic for floating-point differences. It is independent of the manuscript's error measures. Inspect any mismatch before attributing it to hardware. The archived-probability replay is the check for the exact printed values.
+
+The table check reads the seven freshly verified CSVs. It computes mean absolute errors against the archived targets and checks all 16 typed-PGD values in Table 1 and 7 in Table 2 at the seven decimal places used in the paper. It writes `typed-pgd-cells.csv` to the work directory. A match at printed precision does not guarantee exact equality of individual probabilities. For a stricter comparison, use `python -B refit/verify.py ../cord-fit --atol 1e-10`.
+
+Version 2.1.1 imported PyTorch before scikit-learn. In an independent check on PubMed, this changed an individual held-out probability by 0.00012147. Version 2.1.2 restores the original order and retains the original verification tolerances. Use a fresh work directory when switching versions.
 
 ## Optional attention checks
 

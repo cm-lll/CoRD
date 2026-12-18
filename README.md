@@ -1,6 +1,6 @@
 # CoRD
 
-**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.1.1](https://github.com/cm-lll/CoRD/tree/v2.1.1) · four-table manuscript
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.1.2](https://github.com/cm-lll/CoRD/tree/v2.1.2) · four-table manuscript
 
 CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
@@ -37,9 +37,9 @@ If you have the current manuscript source, you can also verify its four table bo
 python -B replay.py --check-tex path/to/sn-article.tex
 ~~~
 
-[Experimental protocol](PROTOCOL.md) · [Standalone ZIP](https://raw.githubusercontent.com/cm-lll/CoRD/v2.1.1/review/CoRD-review-replay.zip) · [Instructions inside the ZIP](review/INSTRUCTIONS.md) · [Checksums](SHA256SUMS)
+[Experimental protocol](PROTOCOL.md) · [Standalone ZIP](https://raw.githubusercontent.com/cm-lll/CoRD/v2.1.2/review/CoRD-review-replay.zip) · [Instructions inside the ZIP](review/INSTRUCTIONS.md) · [Checksums](SHA256SUMS)
 
-The ZIP contains the data and scripts for numerical replay. To inspect regenerated tables on disk, extract it and follow the instructions inside. Its SHA-256 is `70fb66057e3615e2dd759046ae3aba605befc7a263b9299a72d1006ace998530`.
+The ZIP contains the data and scripts for numerical replay. To inspect regenerated tables on disk, extract it and follow the instructions inside. Its SHA-256 is `b0513cf7f0d0329098222e15b6af95a0c86ea2de045cb324f387f6b5614f0d9d`.
 
 ## Compare two graphs
 
@@ -64,8 +64,12 @@ For new graphs use `python -B compare.py reference.txt generated.txt --seed 0`. 
 
 With saved histograms, only Python is required. Each JSON object maps a comma-separated canonical key to a positive integer multiplicity. The key contains five sorted node types followed by the ten upper-triangular edge codes in row order (zero denotes an absent edge). Use the lexicographically smallest encoding over type-preserving permutations. Both histograms must have the same positive total. See [the estimator](cord/estimator.py) and [group definitions](cord/forms.py).
 
+## Refit typed-PGD
+
+[Independent refit instructions](refit/README.md) include a separate dependency list, the expected checkpoint digest and checks for both individual predictions and table-level results. Run the CPU replay above to reproduce the archived results without a GPU.
+
 ## Reproduction scope and versions
 
 The archive includes derived counts, saved estimates, held-out predictions and timing records. Replay does not retrain generators or classifiers, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
 
-This release adds independent classifier refitting and updates Figure 1. The estimator, two input archives and four tables are unchanged from [v2.1.1](https://github.com/cm-lll/CoRD/tree/v2.1.1). The [earlier release](https://github.com/cm-lll/CoRD/tree/v2.0.0) uses the same two input archives and estimator with an earlier table layout. The [eight-table version](https://github.com/cm-lll/CoRD/tree/v1.2.0) is preserved in [legacy/v1.2.0](legacy/v1.2.0). Its estimator and protocol differ. Use the top-level commands above for the current manuscript.
+Use v2.1.2 for refitting. It restores the library import order used to generate the archived predictions and adds a check of all 23 printed typed-PGD entries in Tables 1 and 2. The earlier [v2.1.1](https://github.com/cm-lll/CoRD/tree/v2.1.1) CPU replay remains valid. Its optional GPU refit could exceed the probability tolerance on PubMed. The estimator, two input archives and four tables are unchanged from [v2.1.2](https://github.com/cm-lll/CoRD/tree/v2.1.2). The [earlier release](https://github.com/cm-lll/CoRD/tree/v2.0.0) uses the same two input archives and estimator with an earlier table layout. The [eight-table version](https://github.com/cm-lll/CoRD/tree/v1.2.0) is preserved in [legacy/v1.2.0](legacy/v1.2.0). Its estimator and protocol differ. Use the top-level commands above for the current manuscript.
