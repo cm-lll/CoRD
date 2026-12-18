@@ -1,0 +1,11 @@
+# Python 3.9. Install the CUDA build of torch first, as described in README.md.
+torch==2.5.1
+tabpfn==6.3.2
+tabpfn-common-utils==0.2.13
+numpy==2.0.2
+scipy==1.13.1
+scikit-learn==1.6.1
+pandas==2.3.3
+huggingface-hub==0.36.2
+pydantic==2.13.3
+pydantic-settings==2.11.0

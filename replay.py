@@ -8,9 +8,11 @@ import sys
 import tempfile
 import zipfile
 
+from frequency import replay as replay_frequency
+
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "review" / "CoRD-review-replay.zip"
-SHA256 = "7b5de1627d370515bd7d32a6a49c72c235e49ab02fe0115f742dc6072b9fbedb"
+SHA256 = "70fb66057e3615e2dd759046ae3aba605befc7a263b9299a72d1006ace998530"
 
 
 def verify(path, expected):
@@ -63,6 +65,10 @@ def main():
         for line in (folder / "MANIFEST.sha256").read_text().splitlines():
             digest, name = line.split("  ", 1)
             verify(folder / name, digest)
+        same(folder / "frequency.py", ROOT / "frequency.py")
+        same(folder / "figure1.py", ROOT / "figure1.py")
+        for f in (folder / "refit").iterdir():
+            same(f, ROOT / "refit" / f.name)
         for f in (folder / "frozen" / "method").iterdir():
             if f.is_file():
                 same(f, ROOT / "cord" / f.name)
@@ -96,7 +102,10 @@ def main():
             ):
                 with zipfile.ZipFile(folder / "frozen/archives" / archive_name) as archive:
                     archive.extractall(folder / "deep")
-                run(folder / "deep" / directory, "replay.py")
+                if directory == "CoRD-frequency-replay":
+                    replay_frequency(folder / "deep" / directory)
+                else:
+                    run(folder / "deep" / directory, "replay.py")
             print("Verified scores from both saved counts and held-out predictions.", flush=True)
 
 

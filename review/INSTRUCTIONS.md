@@ -1,4 +1,4 @@
-# CoRD | Review package | v2.1.0 | 18 December 2026
+# CoRD | Review package | v2.1.1 | 18 December 2026
 
 This package rebuilds comparisons for the manuscript on one reference graph and one generated graph. It contains derived counts, predictions, metadata and CPU measurements. It does not include the authors' manuscript, raw edge lists, licensed model weights or trained generators. The two original archives under frozen/archives are unchanged. Some historical notes inside these archives describe earlier protocol decisions. Use the English guide here and the frozen implementation for the current paper.
 
@@ -13,20 +13,26 @@ python -B manuscript_tables.py
 python -B timing/check_csv.py
 ```
 
-The first command verifies the source data and scripts as distributed, prior to rebuilding tables. The second checks the movie example, support, bounds, label exchange, the 65/66 switch, mismatched budgets and extreme sample sizes. The third checks both original archive digests. It reads saved scores from the two archives, aligns 4,158 reports by their full identities, checks their shared quantities and rebuilds numerical rows for Tables 1–4 in tables/, as well as reference characteristics and generator summaries. The last command independently aggregates timing observations for Section 4.6. It can also run inside timing/. No network or GPU is needed for any of these checks.
+The first command verifies the source data and scripts as distributed, prior to rebuilding tables. The second checks the Figure 1 example, support, bounds, label exchange, the 65/66 switch, mismatched budgets and extreme sample sizes. The third checks both original archive digests. It reads saved scores from the two archives, aligns 4,158 reports by their full identities, checks their shared quantities and rebuilds numerical rows for Tables 1–4 in tables/, as well as reference characteristics and generator summaries. The last command independently aggregates timing observations for Section 4.6. It can also run inside timing/. No network or GPU is needed for any of these checks.
 
 ## Replay from counts and predictions
 
-For a deeper check, extract each original archive separately and run the following commands from this directory. The original replay scripts verify checksums and compare the recomputed outputs with the archived expected files. Their own README files provide further details in Chinese.
+For a deeper check, extract each original archive separately and run the following commands from this directory. The replay scripts verify checksums and compare recomputed outputs with the archived files. Their own README files provide further details in Chinese.
 
 ```sh
 python -m zipfile -e frozen/archives/CoRD-frequency-replay.zip replay
 python -m zipfile -e frozen/archives/CoRD-typedPGD-same-draws.zip replay
-python -B replay/CoRD-frequency-replay/replay.py
+python -B frequency.py replay/CoRD-frequency-replay
 python -B replay/CoRD-typedPGD/replay.py
 ```
 
-The frequency replay recomputes estimates and numerical checks from saved frequency tables. It includes a historical protocol audit with an optional --full mode. The classifier replay recomputes scores from held-out probabilities. Neither replay trains a model. Independent refitting requires compatible project code, dependencies and lawful access to third-party weights. See CoRD-typedPGD/REFIT_ZH.md in the second archive. The timing checker verifies reported summaries, without re-running sampling from edge lists. Reference graph construction, new generator training and exact graph censuses require data beyond this package.
+The frequency replay recomputes estimates and numerical checks from saved frequency tables. It includes a historical protocol audit with an optional --full mode. The classifier replay recomputes scores from held-out probabilities. Neither replay trains a model. For independent refitting from the archived descriptors, see [refit/README.md](https://github.com/cm-lll/CoRD/tree/v2.1.1/refit). It supersedes the instructions inside the frozen classifier archive. The optional fit requires a separate CUDA environment and a legally obtained TabPFN v2.5 checkpoint. The timing checker verifies reported summaries, without re-running sampling from edge lists. Reference graph construction, new generator training and exact graph censuses require data beyond this package.
+
+The portable wrapper `frequency.py` invokes the frozen numerical code and preserves the original per-score checks. The historical zero diagnostic counts values exactly equal to zero. A different numerical library can return a tiny positive value instead. If counts differ, the wrapper recomputes both integer counts from their respective report rows. It prints the discrepancy and fails unless every changed indicator involves values within 16 machine epsilons of zero in float64. This check never rounds or changes scores, table entries or archived files.
+
+## Figure 1 example
+
+Run `python -B compare.py --demo` from this extracted folder with g++ and C++17. The exact counts appear under `figure1_exact`. Among 1,000 subgraphs on each side, the highlighted patterns occur 100 and 300 times. The shared-node pattern occurs 75 times in each graph. Its share among the highlighted patterns changes from 75% to 25%. The example divides the other subgraphs equally between the two remaining drawings. The estimated B, C and J use a separate sample of 24,576 draws per side. The sampler draws with replacement.
 
 ## Evidence map for the 21-page manuscript
 
@@ -44,5 +50,5 @@ See PROTOCOL.md for the generation settings and classifier implementation detail
 
 The archive's historical short description of the zero case needs clarification. In the released function combine, the denominator is max(raw, 1e−30). The function applies the same correction even if the empirical score is zero. For a single category with two identical observations per side, the estimated J is about 0.18097 bit. At the main budget of 24,576 per graph the same example gives zero. The estimator was not modified when preparing the manuscript. The bound involving matched mass applies to the underlying distributions. It is not an extra projection of the estimates.
 
-The frozen method accepts equal positive total counts. The function estimate takes dictionaries of canonical typed subgraph keys and positive multiplicities. The example in sanity.py illustrates the order of the node types and edge positions. Only the code of an observed structure is required. No graph-level truth enters the estimator.
+The frozen method accepts equal positive total counts. The function estimate takes dictionaries of canonical typed subgraph keys and positive multiplicities. The example in figure1.py illustrates the order of the node types and edge positions. Only the code of an observed structure is required. No graph-level truth enters the estimator.
 

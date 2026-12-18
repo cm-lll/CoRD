@@ -1,4 +1,4 @@
-"""Compare two typed simple graphs with the estimator of the five-table paper."""
+"""Compare two typed simple graphs with the estimator from the four-table manuscript."""
 import argparse
 from collections import Counter
 import hashlib
@@ -12,6 +12,7 @@ import tempfile
 SOURCE = Path(__file__).resolve().parent / "cord"
 sys.path.insert(0, str(SOURCE))
 from estimator import estimate
+import figure1
 
 
 def validate(file):
@@ -36,18 +37,6 @@ def validate(file):
             raise ValueError('Check the declared edge count and include at least two relations.')
 
 
-def movies(graph, same):
-    """Eight separate five-node components. Only film alignment varies."""
-    edges = []
-    for i in range(8):
-        offset = 5 * i
-        film = 3 + i % 2
-        actor_film = film if i < same else 7 - film
-        for u, v, relation in [(0, film, 1), (1, actor_film, 2), (2, 3, 3), (2, 4, 3)]:
-            edges.append(f"{offset + u} {offset + v} {relation}")
-    graph.write_text("40 32\n" + " ".join(["0 1 2 3 3"] * 8) + "\n" + "\n".join(edges) + "\n")
-
-
 def sample(exe, graph, seed, side):
     counts = Counter()
     for part in range(3):
@@ -68,7 +57,7 @@ def sample(exe, graph, seed, side):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graphs", nargs="*", type=Path, help="Reference then generated graph")
-    parser.add_argument("--demo", action="store_true", help="Use the illustrative film graphs.")
+    parser.add_argument("--demo", action="store_true", help="Run the Figure 1 example and sample both synthetic graphs.")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--save-counts", type=Path, help="A new folder for two reusable JSON histograms.")
     args = parser.parse_args()
@@ -81,8 +70,8 @@ def main():
         graphs = args.graphs
         if args.demo:
             graphs = [work / "real.txt", work / "generated.txt"]
-            movies(graphs[0], 6)
-            movies(graphs[1], 2)
+            for side, graph in enumerate(graphs):
+                figure1.write_graph(graph, side)
         for graph in graphs:
             validate(graph)
         exe = work / "sample"
@@ -97,6 +86,10 @@ def main():
     result = dict(B=v["B"]["new"], C=v["obs"]["new"], J=v["J"],
                   matched=None if v["matched"] is None else v["matched"]["new"],
                   overlap=v["overlap"], N=sum(a.values()))
+    if args.demo:
+        if any(set(obs) != set(figure1.exact(i)) for i, obs in enumerate((a, b))):
+            raise RuntimeError("The sampled patterns differ from the Figure 1 graph types.")
+        result["figure1_exact"] = figure1.example()
     print(json.dumps(result, indent=2, allow_nan=False))
 
 

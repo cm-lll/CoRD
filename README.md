@@ -1,6 +1,6 @@
 # CoRD
 
-**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.1.0](https://github.com/cm-lll/CoRD/tree/v2.1.0) · four-table manuscript
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.1.1](https://github.com/cm-lll/CoRD/tree/v2.1.1) · four-table manuscript
 
 CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
@@ -19,7 +19,7 @@ python -B replay.py
 python -B replay.py --full
 ```
 
-The first replay checks the archive, the frozen estimator and boundary cases. It aligns 4,158 reports, reconstructs the numerical rows for Tables 1–4 and checks Section 4.6 against saved timing observations. The full replay also computes scores from saved counts and held-out classifier probabilities. Both use temporary directories and leave the archive unchanged.
+The first replay checks the archive, the frozen estimator and boundary cases. It aligns 4,158 reports, reconstructs the numerical rows for Tables 1–4 and checks Section 4.6 against saved timing observations. The full replay also computes scores from saved counts and held-out classifier probabilities. Both use temporary directories and leave the archive unchanged. A floating-point difference at zero in an auxiliary diagnostic is reported and checked against both sets of per-report values, as described in [the guide](review/INSTRUCTIONS.md).
 
 | Paper results | Checked files |
 | --- | --- |
@@ -37,13 +37,23 @@ If you have the current manuscript source, you can also verify its four table bo
 python -B replay.py --check-tex path/to/sn-article.tex
 ~~~
 
-[Experimental protocol](PROTOCOL.md) · [Standalone ZIP](https://raw.githubusercontent.com/cm-lll/CoRD/v2.1.0/review/CoRD-review-replay.zip) · [Instructions inside the ZIP](review/INSTRUCTIONS.md) · [Checksums](SHA256SUMS)
+[Experimental protocol](PROTOCOL.md) · [Standalone ZIP](https://raw.githubusercontent.com/cm-lll/CoRD/v2.1.1/review/CoRD-review-replay.zip) · [Instructions inside the ZIP](review/INSTRUCTIONS.md) · [Checksums](SHA256SUMS)
 
-The ZIP contains the data and scripts for numerical replay. To inspect regenerated tables on disk, extract it and follow the instructions inside. Its SHA-256 is `7b5de1627d370515bd7d32a6a49c72c235e49ab02fe0115f742dc6072b9fbedb`.
+The ZIP contains the data and scripts for numerical replay. To inspect regenerated tables on disk, extract it and follow the instructions inside. Its SHA-256 is `70fb66057e3615e2dd759046ae3aba605befc7a263b9299a72d1006ace998530`.
 
 ## Compare two graphs
 
-On Linux with g++ and C++17, run the example below. It samples 24,576 subgraphs per graph. The director and actor share a film in six of eight components in one graph and two of eight in the other. Each layer has the same shape. The exact local divergence is approximately 0.18872 bits. Sampling introduces small fluctuations.
+The [Figure 1 example](figure1.py) uses 1,000 disjoint five-node components per graph. The two highlighted patterns have the same individual relation layers. Only the first pattern has a shared endpoint for the two highlighted edges.
+
+| Exact counts in Figure 1 | Reference | Generated |
+| --- | ---: | ---: |
+| All eligible subgraphs | 1,000 | 1,000 |
+| Both highlighted patterns | 100 | 300 |
+| Shared endpoint | 75 | 75 |
+| Shared among highlighted | 75% | 25% |
+| Shared among all subgraphs | 7.5% | 7.5% |
+
+The script splits the remaining mass equally between the two other drawings. Its `figure1_exact` field reports the illustrative counts. The score fields use 24,576 random draws with replacement per graph. They may vary with the seed. The second command recomputes those scores from the saved histograms. Use Linux with g++ and C++17.
 
 ```sh
 python -B compare.py --demo --save-counts demo-counts
@@ -56,6 +66,6 @@ With saved histograms, only Python is required. Each JSON object maps a comma-se
 
 ## Reproduction scope and versions
 
-The archive includes derived counts, saved estimates, held-out predictions and timing records. Replay does not retrain generators or classifiers, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The classifier archive contains a separate refitting guide. The demo uses only synthetic data.
+The archive includes derived counts, saved estimates, held-out predictions and timing records. Replay does not retrain generators or classifiers, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
 
-The [previous release](https://github.com/cm-lll/CoRD/tree/v2.0.0) uses the same two input archives and estimator with an earlier table layout. The [eight-table version](https://github.com/cm-lll/CoRD/tree/v1.2.0) is preserved in [legacy/v1.2.0](legacy/v1.2.0). Its estimator and protocol differ. Use the top-level commands above for the current manuscript.
+This release adds independent classifier refitting and updates Figure 1. The estimator, two input archives and four tables are unchanged from [v2.1.1](https://github.com/cm-lll/CoRD/tree/v2.1.1). The [earlier release](https://github.com/cm-lll/CoRD/tree/v2.0.0) uses the same two input archives and estimator with an earlier table layout. The [eight-table version](https://github.com/cm-lll/CoRD/tree/v1.2.0) is preserved in [legacy/v1.2.0](legacy/v1.2.0). Its estimator and protocol differ. Use the top-level commands above for the current manuscript.

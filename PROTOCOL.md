@@ -21,6 +21,8 @@ For each report we randomly split the 24,576 draws from each graph into three eq
 
 Repeated rows retain their multiplicities. With row fingerprints off, the attention implementation replaces k identical copies of a key and value by one copy with ln(k) added to its logit. In 35 checks using 512 observations per side, the difference from the uncompressed computation in the total score before clipping was below 0.000001 bit. The default fingerprint check used standard attention on all three folds for the first report of the first TenGAN-CP output on reference 4 in each dataset.
 
+The optional refitting workflow in [refit/README.md](refit/README.md) starts from these fixed features and fold counts. The CPU replay recomputes the scores from stored predictions.
+
 ## Checks and interpretation
 
 For the first report on each of 336 graph pairs, exchanging the two inputs changed the scores by less than 2e-16 bit. Replacing the large-range approximation by exact summation changed the total estimate by at most 0.0000055 bits and its MAE by less than 0.0000001 bit. See the frequency archive for the numerical checks.
