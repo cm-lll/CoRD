@@ -1,4 +1,4 @@
-"""Verify the current CoRD estimator, main Tables 1–3 and 15 appendix tables offline."""
+"""Verify the current CoRD estimator, main Tables 1–3 and 16 appendix tables offline."""
 import argparse
 import hashlib
 import re
@@ -65,6 +65,7 @@ def run_current(folder, appendix, source):
         task("one_group",appendix,scores,inputs)
         task("extra",appendix,data/"src/model.py")
         task("check_mixture",appendix)
+        task("joint_budgets", data)
         verify_tables(work,appendix,source)
         if source:
             print("All data rows agree with the supplied manuscript.")
@@ -74,7 +75,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Also recompute scores from counts and predictions.")
     parser.add_argument("--archive", type=Path, default=ARCHIVE, help="A copy of the pinned review ZIP.")
-    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against all 18 current tables.")
+    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against all 19 current tables.")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run replay with Python assertions enabled.")

@@ -1,4 +1,4 @@
-"""Compare two typed simple graphs with the estimator from the four-table manuscript."""
+"""Compare two typed simple graphs with the CoRD estimator."""
 import argparse
 from collections import Counter
 import hashlib
@@ -41,8 +41,8 @@ def sample(exe, graph, seed, side):
     counts = Counter()
     for part in range(3):
         key = f"cord-v2/{seed}/{side}/{part}".encode("ascii")
-        token = int(hashlib.sha256(key).hexdigest()[:16], 16)
-        lines = subprocess.check_output([exe, "simple", graph, str(token), "8192"], text=True).splitlines()
+        sample_seed = int(hashlib.sha256(key).hexdigest()[:16], 16)
+        lines = subprocess.check_output([exe, "simple", graph, str(sample_seed), "8192"], text=True).splitlines()
         trailer = lines.pop().split()
         if len(trailer) != 5 or trailer[0] != "END" or int(trailer[2]) != 8192:
             raise RuntimeError("Too few eligible five-node sets within the proposal budget.")

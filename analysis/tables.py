@@ -1,4 +1,4 @@
-"""Rebuild the 18 manuscript tables from derived records, in publication units."""
+"""Rebuild the 19 manuscript tables from derived records, in publication units."""
 import re
 from pathlib import Path
 import json
@@ -163,6 +163,11 @@ def make(work, appendix):
         add('mixed',f'{alpha:.2f}',f'{h.truth.iloc[0]:.6f}',*fmt(h.set_index('method').mae.loc[cols]*1e6))
     for row in read(work/'ablation.csv').itertuples(index=False,name=None):
         add('conditional',row[0],*fmt(row[2:]))
+    nested = read(work/'joint_budgets.csv')
+    expected = read(ROOT/'tables/joint_budgets.csv')
+    pd.testing.assert_frame_equal(nested, expected, check_exact=False, rtol=0, atol=1e-6)
+    for row in nested.itertuples(index=False, name=None):
+        add('jointbudgets', f'{row[1]:,}', *fmt(row[2:]))
     for a in read(app/'medium_sizes.csv').itertuples():
         add('med', 'All' if a.k=='all' else f'{int(a.k):,}',f'{int(a.wins)}/{int(a.count)}',
             f'{100*a.accept:.1f}'+r'\%', *fmt([a.exact,a.sample],3),*fmt([a.MAE_C,a.MAE_J],6))
@@ -184,7 +189,7 @@ def from_tex(path):
     s = path.read_text(encoding='utf-8')
     main, appendix = s.split(r'\begin{appendices}',1)
     result={}
-    for part, size in ((main,3),(appendix,15)):
+    for part, size in ((main,3),(appendix,16)):
         blocks = re.findall(r'\\begin\{table\}(.*?)\\end\{table\}',part,re.S)
         if len(blocks)!=size:
             raise ValueError(f'Expected {size} tables in this section, found {len(blocks)}')
@@ -210,10 +215,10 @@ def compare(rows,expected):
 
 def verify(work,appendix,tex):
     result=make(work,appendix)
-    assert len(result)==18
+    assert len(result)==19
     expected=json.loads((ROOT/'tables/current.json').read_text(encoding='utf-8'))
     compare(result,expected)
     if tex:
         compare(from_tex(tex),result)
-    print('Verified 18 tables:',sum(map(len,result.values())),
+    print('Verified 19 tables:',sum(map(len,result.values())),
           'data rows, including row order, rounding and bold minima.')
