@@ -1,4 +1,4 @@
-"""Verify the CoRD four-table archive and rebuild the reported numbers offline."""
+"""Verify CoRD Tables 1–4, B1–B2 and C1–C2 offline."""
 import argparse
 import hashlib
 import re
@@ -13,6 +13,10 @@ from frequency import replay as replay_frequency
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "review" / "CoRD-review-replay.zip"
 SHA256 = "b0513cf7f0d0329098222e15b6af95a0c86ea2de045cb324f387f6b5614f0d9d"
+
+
+APPENDIX = ROOT / "appendix/CoRD-appendix-evidence.zip"
+APPENDIX_SHA256 = "85785a6c2fb875549d58202699a45ae00f1c1c6c92f8f3f970ee2da43c67bfb9"
 
 
 def verify(path, expected):
@@ -36,7 +40,7 @@ def same(a, b):
 
 
 def check_manuscript(path, tables, rows):
-    source = path.read_text(encoding="utf-8")
+    source = path.read_text(encoding="utf-8").split(r"\begin{appendices}", 1)[0]
     blocks = re.findall(r"\\begin\{table\}.*?\\end\{table\}", source, re.S)
     if len(blocks) != len(rows):
         raise SystemExit("Expected four numbered tables.")
@@ -53,11 +57,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Also recompute scores from counts and predictions.")
     parser.add_argument("--archive", type=Path, default=ARCHIVE, help="A copy of the pinned review ZIP.")
-    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against the four rebuilt tables.")
+    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against all eight tables.")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run replay with Python assertions enabled.")
     verify(args.archive, SHA256)
+    verify(APPENDIX, APPENDIX_SHA256)
     with tempfile.TemporaryDirectory(prefix="cord-") as tmp:
         folder = Path(tmp)
         with zipfile.ZipFile(args.archive) as archive:
@@ -95,6 +100,19 @@ def main():
         if report.strip() != (folder / "timing/SUMMARY.txt").read_text().strip():
             raise SystemExit("Timing aggregates differ from the saved results.")
         print("Tables 1–4 and the timing summaries for Section 4.6 agree with the archive.", flush=True)
+        appendix = folder / "appendix"
+        with zipfile.ZipFile(APPENDIX) as archive:
+            archive.extractall(appendix)
+        for name in ("check.py", "sensitivity.py", "crosscheck.py", "README.md"):
+            same(appendix / name, ROOT / "appendix" / name)
+        same(appendix / "expected/sensitivity.csv", ROOT / "appendix/sensitivity.csv")
+        for name in ("access_sparse.cpp", "estimator.py", "forms.py"):
+            same(appendix / "methods" / name, ROOT / "cord" / name)
+        same(appendix / "requirements.txt", ROOT / "requirements.txt")
+        command = [sys.executable, "-B", "check.py", "--main-data", str(folder)]
+        if args.check_tex:
+            command.extend(["--tex", str(args.check_tex.resolve())])
+        subprocess.run(command, cwd=appendix, check=True)
         if args.full:
             for archive_name, directory in (
                 ("CoRD-frequency-replay.zip", "CoRD-frequency-replay"),

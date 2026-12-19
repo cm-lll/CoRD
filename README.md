@@ -1,6 +1,6 @@
 # CoRD
 
-**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.1.2](https://github.com/cm-lll/CoRD/tree/v2.1.2) · four-table manuscript
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.2.0](https://github.com/cm-lll/CoRD/tree/v2.2.0) · four main tables and four appendix tables
 
 CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
@@ -9,7 +9,7 @@ CoRD compares one reference graph with one generated graph. It samples connected
 - **J = B + C** estimates Jensen–Shannon divergence in bits for the local subgraph distributions. A zero score does not establish graph isomorphism.
 - **matched** compares alignments after matching group frequencies. It is a separate diagnostic. **overlap** reports the common group mass.
 
-## Reproduce Tables 1–4
+## Reproduce Tables 1–4, B1–B2 and C1–C2
 
 Use Python 3.9 in a clean environment. Run the following from the repository root. After installation both checks run offline on a CPU.
 
@@ -19,7 +19,7 @@ python -B replay.py
 python -B replay.py --full
 ```
 
-The first replay checks the archive, the frozen estimator and boundary cases. It aligns 4,158 reports, reconstructs the numerical rows for Tables 1–4 and checks Section 4.6 against saved timing observations. The full replay also computes scores from saved counts and held-out classifier probabilities. Both use temporary directories and leave the archive unchanged. A floating-point difference at zero in an auxiliary diagnostic is reported and checked against both sets of per-report values, as described in [the guide](review/INSTRUCTIONS.md).
+The first replay checks both archives, the frozen estimator and boundary cases. It aligns 4,158 reports and reconstructs the numerical rows for Tables 1–4. It links all 1,008 natural reports to the appendix, checks sampling and sensitivity calculations, verifies Tables B1–B2 and C1–C2, and aggregates the timing observations for Section 4.6. The full replay also computes scores from saved counts and held-out classifier probabilities. Both use temporary directories and leave the archive unchanged. A floating-point difference at zero in an auxiliary diagnostic is reported and checked against both sets of per-report values, as described in [the guide](review/INSTRUCTIONS.md).
 
 | Paper results | Checked files |
 | --- | --- |
@@ -27,19 +27,28 @@ The first replay checks the archive, the frozen estimator and boundary cases. It
 | Table 2 · Controlled changes | [Controls](tables/controls.tex) |
 | Table 3 · Contributions of the two corrections | [Ablation](tables/ablation.tex) |
 | Table 4 · Additional generator settings | [Additional outputs](tables/extra.tex) |
-| Section 4.6 · Sampling and scoring time | [Timing summary](review/timing.txt) |
+| Section 4.6 · Sampling and scoring time | [Original timing summary](review/timing.txt), [additional measurements](appendix/README.md) |
+| Appendix A · Sampling | [Five-node enumeration and 42-reference comparison](appendix/check.py) |
+| Tables B1 and B2 · Subsets and reference intervals | [Subset and paired checks](appendix/check.py), [sensitivity results](appendix/sensitivity.csv) |
+| Tables C1 and C2 · Computational cost | [Medium graphs and timing data](appendix/CoRD-appendix-evidence.zip) |
 
-The four tables contain 80, 35, 16 and 30 numeric results, respectively. The [table renderer](review/manuscript_tables.py) and [aggregation script](review/verify_tables.py) are mirrored from the ZIP. Use the extracted ZIP to run them directly. The [sample-size curve](tables/budget.csv) corresponds to Figure 3. Joint correction is retained in the underlying files and in Table 4.
+The four main tables contain 80, 35, 16 and 30 numeric results, respectively. The [table renderer](review/manuscript_tables.py) and [aggregation script](review/verify_tables.py) are mirrored from the ZIP. Use the extracted ZIP to run them directly. The [sample-size curve](tables/budget.csv) corresponds to Figure 3. Joint correction is retained in the underlying files and in Table 4.
 
-If you have the current manuscript source, you can also verify its four table bodies locally. The manuscript is not distributed here.
+If you have the current manuscript source, you can also verify all eight table bodies locally. The manuscript is not distributed here.
 
 ~~~sh
 python -B replay.py --check-tex path/to/sn-article.tex
 ~~~
 
-[Experimental protocol](PROTOCOL.md) · [Standalone ZIP](https://raw.githubusercontent.com/cm-lll/CoRD/v2.1.2/review/CoRD-review-replay.zip) · [Instructions inside the ZIP](review/INSTRUCTIONS.md) · [Checksums](SHA256SUMS)
+[Experimental protocol](PROTOCOL.md) · [Main ZIP](review/CoRD-review-replay.zip) · [Main replay guide](review/INSTRUCTIONS.md) · [Appendix ZIP](appendix/CoRD-appendix-evidence.zip) · [Appendix guide](appendix/README.md) · [Checksums](SHA256SUMS)
 
-The ZIP contains the data and scripts for numerical replay. To inspect regenerated tables on disk, extract it and follow the instructions inside. Its SHA-256 is `b0513cf7f0d0329098222e15b6af95a0c86ea2de045cb324f387f6b5614f0d9d`.
+Both ZIPs are bundled with this version. Use the top-level replay for the combined checks. For a separate appendix replay, extract the appendix ZIP into an empty directory and follow its README. The scripts displayed in the appendix folder mirror the files in that ZIP and require the extracted data.
+
+## What the controls show
+
+CoRD corrects the group and alignment contributions separately. Where only group frequencies change, the true alignment contribution is zero. In this control CoRD reduces the mean spurious contribution from 0.0001262 bits with joint correction to 0.0000475 bits. Joint correction has lower error for same-graph samples and for some additional generators.
+
+The correction used references 1–3 in development, and descriptor selection used references 1–4. References 5–6 avoid both steps, but may share nodes with other references. On these 112 pairs, the seven-dataset MAE reduction relative to typed-PGD is 74.2% for C and 50.3% for J. Relative to direct counting, the corresponding reductions are 8.11% and 14.96%. For C the reduction drops to 0.31% without Last.fm. [The post hoc analysis](appendix/sensitivity.py) repeats this calculation for every dataset omission. [The results](appendix/sensitivity.csv) cover all seven datasets, three reference subsets and four comparators.
 
 ## Compare two graphs
 
@@ -72,4 +81,4 @@ With saved histograms, only Python is required. Each JSON object maps a comma-se
 
 The archive includes derived counts, saved estimates, held-out predictions and timing records. Replay does not retrain generators or classifiers, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
 
-Use v2.1.2 for refitting. It restores the library import order used to generate the archived predictions and adds a check of all 23 printed typed-PGD entries in Tables 1 and 2. The earlier [v2.1.1](https://github.com/cm-lll/CoRD/tree/v2.1.1) CPU replay remains valid. Its optional GPU refit could exceed the probability tolerance on PubMed. The estimator, two input archives and four tables are unchanged from [v2.1.2](https://github.com/cm-lll/CoRD/tree/v2.1.2). The [earlier release](https://github.com/cm-lll/CoRD/tree/v2.0.0) uses the same two input archives and estimator with an earlier table layout. The [eight-table version](https://github.com/cm-lll/CoRD/tree/v1.2.0) is preserved in [legacy/v1.2.0](legacy/v1.2.0). Its estimator and protocol differ. Use the top-level commands above for the current manuscript.
+Version 2.2.0 adds the appendix records and checks, including the post hoc dataset analysis. It retains the estimator, main archive and GPU refitting procedure of [v2.1.2](https://github.com/cm-lll/CoRD/tree/v2.1.2). The [legacy workflow](legacy/v1.2.0) uses a different estimator and protocol. Follow the commands above for the current manuscript.
