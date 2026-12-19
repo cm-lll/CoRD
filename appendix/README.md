@@ -1,3 +1,5 @@
+> **Historical archive.** The table numbers, dependencies and standalone commands below describe the original inputs. Use the [current replay instructions](../README.md) for v2.3.0 and the current manuscript.
+
 # CoRD appendix evidence
 
 This companion to [CoRD v2.2.0](https://github.com/cm-lll/CoRD/tree/v2.2.0) provides the post hoc checks in Appendices A–C and the added paragraphs of Sections 4.2, 4.4–4.6. It uses derived type counts and timing observations. No original graphs, node IDs, model weights, account details or predictions for individual people are included.

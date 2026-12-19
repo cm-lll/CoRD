@@ -31,8 +31,16 @@ For the weak-control zero counts use expected/reports.csv.gz in the classifier a
 
 The timing files record CPU times for sampling and exact enumeration separately. The 393,216-draw comparison on larger graphs is a check of agreement across budgets. The exact target is unknown there.
 
-## Mapping to the four tables
+## Current paper and version history
 
-The two primary columns of interest are C (alignment contribution) and J (total local divergence). All errors are mean absolute errors in bits. For Tables 1 and 2, report the exact target separately and compare typed-PGD, direct counting, half-count smoothing and CoRD. Retain the other estimators in the CSV files for the ablations. Table 3 varies the group and alignment corrections on the original and resampled draws from the same graph pairs. Table 4 compares five estimators on additional generators. The classifier was not evaluated on those additional panels. Section 4.6 reports timings in the text.
+Tables 1–3 cover generated graphs, controls and ablations. The additional generator settings appear in C7. Paired comparisons, generator profiles and matching checks appear in C1–C6. D1–D4 cover budgets and sensitivity. E1–E3 report runtime and accuracy for larger graphs. Refer to [the replay map](README.md) for the individual scripts. The three main tables express errors in millionths of a bit. Profiles and the direct scorer use bits.
 
-The four LaTeX fragments run from the first midrule to the last data row. They exclude captions, column headings and the bottom rule. The optional local manuscript check compares these fragments in order, including precision and emphasis. It does not transmit the manuscript or include it in the repository.
+For HGEN, we used an earlier test split with nine fits per dataset and seven additional fits on PubMed. Within each dataset the 192-node reference and embeddings stayed fixed across fits. Each fit had 3,750 discriminator updates, 750 generator updates and the same two assembly seeds. All 50 outputs were complete simple graphs with eligible subgraphs. These are conditional checks on two references.
+
+The stored scores precede the explicit convention at D = R0 = 0. The current estimator sets the weight on R0 to one for D <= R0, including equality at zero. With fixed group correction and the same cap, mixing preserves the zero set of the full alignment chance correction. The empirical threshold used to tabulate positive scores is 1e-12 bit. This threshold is a numerical tolerance, never a significance test.
+
+In the mixed-change check, each shared group's two alignment distributions are interpolated toward their group-mass-weighted average, keeping group probabilities unchanged. The mixing strengths are 0, 0.25 and 1, with three independent draws per pair and strength. The common-weight check uses the minimum group probability across the reference and four outputs, normalized once per reference. The two checks reuse the original data and are exploratory.
+
+The reference-specific ranges in Table C4 use 20,000 reference resamples. The two-reference diagnostic in the text enumerates all ordered draws with replacement. Each dataset contributes 4 ordered draws, so there are 4^7 equally weighted outcomes. Positive differences are baseline MAE minus CoRD MAE. The first stage of replay also verifies the older Monte Carlo summaries for the subset.
+
+The optional manuscript check compares only the numerical rows and their labels in the current table layout. Archived TeX fragments and logs use historical table numbers and precision. No paper source is included or sent to a service.

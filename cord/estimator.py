@@ -72,7 +72,7 @@ def missing(l,r,n,m):
     return np.clip(q,0,1)
 
 def combine(raw,noise,base,cap=1.0):
-    weight=min(1.,noise/max(raw,1e-30))
+    weight = 1.0 if raw <= noise else noise / raw
     # Project only after summing the contributions. Never threshold at 0.05.
     value=np.clip(raw-((1-weight)*base+weight*noise),0.,cap)
     return dict(new=float(value),raw=float(raw),noise=float(noise),base=float(base),

@@ -1,0 +1,8 @@
+bank,refs,generated,endpoint_schema_check,pairs_testing_overlap,max_vertex_overlap,max_edge_overlap
+ACM,6,48,passed,9,0,0
+DBLP,6,48,passed,9,5,0
+Hetionet,6,48,passed,9,0,0
+IMDB,6,48,passed,9,6,0
+LastFM,6,48,passed,9,0,0
+MovieLens,6,48,passed,9,30,0
+PubMed,6,48,passed,9,11,0

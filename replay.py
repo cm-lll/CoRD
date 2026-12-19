@@ -1,4 +1,4 @@
-"""Verify CoRD Tables 1–4, B1–B2 and C1–C2 offline."""
+"""Verify the current CoRD estimator, main Tables 1–3 and 15 appendix tables offline."""
 import argparse
 import hashlib
 import re
@@ -39,28 +39,46 @@ def same(a, b):
         raise SystemExit(f"Unexpected difference in {a.name} and {b.name}")
 
 
-def check_manuscript(path, tables, rows):
-    source = path.read_text(encoding="utf-8").split(r"\begin{appendices}", 1)[0]
-    blocks = re.findall(r"\\begin\{table\}.*?\\end\{table\}", source, re.S)
-    if len(blocks) != len(rows):
-        raise SystemExit("Expected four numbered tables.")
-    for block, row, label in zip(blocks, rows, ("main", "controls", "ablation", "extra")):
-        if r"\label{tab:" + label + "}" not in block:
-            raise SystemExit("Unexpected table label or order: " + label)
-        body = block[block.index(r"\midrule"):block.index(r"\bottomrule")]
-        if body.strip() != (tables / row).read_text(encoding="utf-8").strip():
-            raise SystemExit("Manuscript rows differ from " + row)
-    print("Four manuscript table bodies verified, including boldface and rounding.", flush=True)
+def run_current(folder, appendix, source):
+    """Compute current analyses in disposable storage. Leave the checkout untouched."""
+    from analysis.tables import verify as verify_tables
+    analysis = ROOT / "analysis"
+    with tempfile.TemporaryDirectory(prefix="tables-",dir=folder) as tmp:
+        work = Path(tmp)
+        for label in ("frequency-replay", "typedPGD-same-draws"):
+            with zipfile.ZipFile(folder / "frozen/archives" / ("CoRD-"+label+".zip")) as z:
+                z.extractall(work)
+        data = work / "CoRD-frequency-replay"
+        inputs = work / "CoRD-typedPGD/inputs"
+        scores = data / "expected/reports.csv.gz"
+
+        def task(name,*args):
+            print("Checking",name,flush=True)
+            subprocess.run([sys.executable,"-B",str(analysis / (name+".py")),
+                            *map(str,args)],cwd=work,check=True)
+
+        task("boundary",scores)
+        task("paired",ROOT)
+        task("check_sensitivity",ROOT,"--out",work)
+        task("check_medium",appendix,data/"src")
+        task("check_proposals",appendix,scores,inputs)
+        task("one_group",appendix,scores,inputs)
+        task("extra",appendix,data/"src/model.py")
+        task("check_mixture",appendix)
+        verify_tables(work,appendix,source)
+        if source:
+            print("All data rows agree with the supplied manuscript.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Also recompute scores from counts and predictions.")
     parser.add_argument("--archive", type=Path, default=ARCHIVE, help="A copy of the pinned review ZIP.")
-    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against all eight tables.")
+    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against all 18 current tables.")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run replay with Python assertions enabled.")
+    print("Checking historical inputs and archived diagnostics first.", flush=True)
     verify(args.archive, SHA256)
     verify(APPENDIX, APPENDIX_SHA256)
     with tempfile.TemporaryDirectory(prefix="cord-") as tmp:
@@ -73,18 +91,18 @@ def main():
         same(folder / "frequency.py", ROOT / "frequency.py")
         same(folder / "figure1.py", ROOT / "figure1.py")
         for f in (folder / "refit").iterdir():
-            same(f, ROOT / "refit" / f.name)
+            if f.name not in ("README.md", "check_tables.py"):
+                same(f, ROOT / "refit" / f.name)
         for f in (folder / "frozen" / "method").iterdir():
-            if f.is_file():
+            if f.is_file() and f.name not in ("estimator.py", "requirements.txt"):
                 same(f, ROOT / "cord" / f.name)
-        for name in ("PROTOCOL.md", "reference_stats.csv"):
+        for name in ("reference_stats.csv",):
             same(folder / name, ROOT / name)
-        same(folder / "frozen/method/requirements.txt", ROOT / "requirements.txt")
+        same(ROOT / "cord/requirements.txt", ROOT / "requirements.txt")
         for script in ("manuscript_tables.py", "verify_tables.py"):
             same(folder / script, ROOT / "review" / script)
-        same(folder / "README.md", ROOT / "review/INSTRUCTIONS.md")
         same(folder / "timing/SUMMARY.txt", ROOT / "review/timing.txt")
-        print("Archive, manifest and estimator verified.", flush=True)
+        print("Verified archive digest, manifest and unchanged frozen inputs. Old table numbers in archived logs are historical.", flush=True)
         run(folder, "sanity.py")
         tables = folder / "tables"
         rows = ("bydata.tex", "controls.tex", "ablation.tex", "extra.tex")
@@ -94,25 +112,23 @@ def main():
         run(folder, "manuscript_tables.py")
         for row in rows:
             same(tables / row, folder / ("expected-" + row))
-        if args.check_tex:
-            check_manuscript(args.check_tex, tables, rows)
         report = run(folder, "timing/check_csv.py", capture=True)
         if report.strip() != (folder / "timing/SUMMARY.txt").read_text().strip():
             raise SystemExit("Timing aggregates differ from the saved results.")
-        print("Tables 1–4 and the timing summaries for Section 4.6 agree with the archive.", flush=True)
+        print("Historical table inputs and timing summaries agree with the archive.", flush=True)
         appendix = folder / "appendix"
         with zipfile.ZipFile(APPENDIX) as archive:
             archive.extractall(appendix)
-        for name in ("check.py", "sensitivity.py", "crosscheck.py", "README.md"):
+        for name in ("check.py", "sensitivity.py", "crosscheck.py"):
             same(appendix / name, ROOT / "appendix" / name)
         same(appendix / "expected/sensitivity.csv", ROOT / "appendix/sensitivity.csv")
-        for name in ("access_sparse.cpp", "estimator.py", "forms.py"):
+        same(folder / "frozen/method/estimator.py", appendix / "methods/estimator.py")
+        for name in ("access_sparse.cpp", "forms.py"):
             same(appendix / "methods" / name, ROOT / "cord" / name)
-        same(appendix / "requirements.txt", ROOT / "requirements.txt")
+        same(appendix / "requirements.txt", folder / "frozen/method/requirements.txt")
         command = [sys.executable, "-B", "check.py", "--main-data", str(folder)]
-        if args.check_tex:
-            command.extend(["--tex", str(args.check_tex.resolve())])
         subprocess.run(command, cwd=appendix, check=True)
+        run_current(folder, appendix, args.check_tex)
         if args.full:
             for archive_name, directory in (
                 ("CoRD-frequency-replay.zip", "CoRD-frequency-replay"),

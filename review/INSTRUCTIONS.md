@@ -1,3 +1,5 @@
+> **Historical archive.** The table numbers, dependencies and standalone commands below describe the original inputs. Use the [current replay instructions](../README.md) for v2.3.0 and the current manuscript.
+
 # CoRD | Review package | v2.1.2
 
 This package rebuilds comparisons for the manuscript on one reference graph and one generated graph. It contains derived counts, predictions, metadata and CPU measurements. It does not include the authors' manuscript, raw edge lists, licensed model weights or trained generators. The two original archives under frozen/archives are unchanged. Some historical notes inside these archives describe earlier protocol decisions. Use the English guide here and the frozen implementation for the current paper.
@@ -51,4 +53,3 @@ See PROTOCOL.md for the generation settings and classifier implementation detail
 The archive's historical short description of the zero case needs clarification. In the released function combine, the denominator is max(raw, 1e−30). The function applies the same correction even if the empirical score is zero. For a single category with two identical observations per side, the estimated J is about 0.18097 bit. At the main budget of 24,576 per graph the same example gives zero. The estimator was not modified when preparing the manuscript. The bound involving matched mass applies to the underlying distributions. It is not an extra projection of the estimates.
 
 The frozen method accepts equal positive total counts. The function estimate takes dictionaries of canonical typed subgraph keys and positive multiplicities. The example in figure1.py illustrates the order of the node types and edge positions. Only the code of an observed structure is required. No graph-level truth enters the estimator.
-

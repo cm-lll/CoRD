@@ -4,6 +4,7 @@ import csv
 import gzip
 import io
 import re
+import json
 from pathlib import Path
 from statistics import mean
 
@@ -18,13 +19,9 @@ def cells(rows, metric):
     return ref, fit
 
 
-def printed(name):
-    out = []
-    for line in (ROOT / "tables" / name).read_text().splitlines():
-        if " & " in line:
-            field = line.split(" & ")[2]
-            out.append(float(re.sub(r"\\textbf\{(.*)\}", r"\1", field)))
-    return out
+def printed(label):
+    data = json.loads((ROOT / "tables/current.json").read_text(encoding="utf-8"))
+    return [float(re.sub(r"\\textbf\{(.*)\}", r"\1", row[1])) for row in data[label]]
 
 
 def main():
@@ -56,6 +53,10 @@ def main():
     natural = [(r, v) for r, v in pairs if r["control"] == "real"]
     results = []
     for k in "CJ":
+        subset = [(r, v) for r, v in natural if int(r["block"]) >= 5]
+        if len(subset) != 336:
+            raise ValueError("Incomplete subset for references 5 and 6.")
+        results.append(("1", "Refs. 5-6", k, *cells(subset, k)))
         for bank in BANKS + ["Mean"]:
             rows = [(r, v) for r, v in natural if bank == "Mean" or r["bank"] == bank]
             results.append(("1", bank, k, *cells(rows, k)))
@@ -63,22 +64,22 @@ def main():
         rows = [(r, v) for r, v in pairs if r["control"] == control]
         for k in ("C" if control == "groups" else "CJ"):
             results.append(("2", control, k, *cells(rows, k)))
-    text = printed("bydata.tex") + printed("controls.tex")
-    if len(text) != len(results) or len(results) != 23:
-        raise ValueError("Expected 16 typed-PGD entries in Table 1 and 7 in Table 2.")
+    text = printed("main") + printed("controls")
+    if len(text) != len(results) or len(results) != 25:
+        raise ValueError("Expected 18 typed-PGD entries in Table 1 and 7 in Table 2.")
     differences = 0
     with (work / "typed-pgd-cells.csv").open("w", newline="") as f:
         table = csv.writer(f)
-        table.writerow(["table", "subset", "metric", "archived_mae", "refitted_mae", "delta", "same_at_7_decimals"])
+        table.writerow(["table", "subset", "metric", "archived_mae", "refitted_mae", "delta", "same_at_printed_precision"])
         for (number, label, k, archived, refitted), target in zip(results, text):
-            if f"{archived:.7f}" != f"{target:.7f}":
+            if round(archived * 1e6, 1) != target:
                 raise ValueError(f"Archived MAE disagrees with the published cell {number} {label} {k}.")
-            same = f"{refitted:.7f}" == f"{target:.7f}"
+            same = round(refitted * 1e6, 1) == target
             table.writerow([number, label, k, archived, refitted, refitted - archived, same])
             if not same:
                 differences += 1
                 print("Changed", number, label, k, f"{archived:.7f}", f"{refitted:.7f}")
-    print("Agreement at seven decimal places", len(results) - differences, "of", len(results))
+    print("Agreement at 0.1 millionths of a bit", len(results) - differences, "of", len(results))
     print("Maximum absolute MAE difference (bits)", max(abs(r[4] - r[3]) for r in results))
     if differences:
         raise SystemExit("Some refitted values differ at the displayed precision.")
