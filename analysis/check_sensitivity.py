@@ -1,5 +1,5 @@
 """Recompute CoRD matching, conditional ablations and the finite-sample check.
-Usage: python check_sensitivity.py PATH_TO_CoRD_v2.3.0 [--out EMPTY_DIRECTORY]
+Usage: python check_sensitivity.py PATH_TO_CoRD [--out EMPTY_DIRECTORY]
 Requires numpy and pandas as in the release. All inputs are read from the two
 release archives. No model fits, access to raw graphs, or network calls.
 """

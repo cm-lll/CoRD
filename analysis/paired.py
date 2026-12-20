@@ -1,5 +1,5 @@
 """Independent checks for the compressed CoRD paper. No graph generation or fitting.
-Usage: python -B audit.py /path/to/CoRD-v2.3.0
+Usage: python -B analysis/paired.py /path/to/CoRD
 Requires NumPy and pandas. The default output is stdout. No files are changed.
 """
 from itertools import product
@@ -59,7 +59,7 @@ def compare(panel,v,base):
 
 print('References 5-6. Baseline minus CoRD MAE. Units 1e-6 bits.')
 print('Descriptive central 95% ranges under reference resampling. No population inference.')
-print('flat = Joint, pooled = R0 only, no_exposure = Both in D4')
+print('flat = Joint, pooled = R0 only, no_exposure = correction for two-sided observations only')
 print('panel    v baseline    MAE base   MAE CoRD       gain       p2.5      p97.5     datasets improved')
 for c in ('real','groups','weak','align','same'):
     sel = df[(df.control==c)&df.block.isin([5,6])]

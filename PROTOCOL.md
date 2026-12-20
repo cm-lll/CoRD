@@ -4,7 +4,7 @@ This note records implementation details of the graph pairs and scores used in S
 
 ## Reference graphs
 
-Each dataset supplied six 192-node induced graphs. A separate preliminary graph provided target counts per node type. Expansion proceeded from a seed, favoring neighboring nodes of types below target, with restarts when necessary. Some references share nodes. Of the 42 references, 39 were connected. Eligibility requires connectivity of the sampled five-node set. See reference_stats.csv for graph sizes, tables/data.tex for ranges and per-dataset targets, and tables/generator.csv for the four generator settings.
+Each dataset supplied six 192-node induced graphs. A separate preliminary graph provided target counts per node type. Expansion proceeded from a seed, favoring neighboring nodes of types below target, with restarts when necessary. Some references share nodes. Of the 42 references, 39 were connected. Eligibility requires connectivity of the sampled five-node set. See reference_stats.csv for graph sizes, tables/historical/data.tex for ranges and per-dataset targets, and tables/generator.csv for the four generator settings.
 
 ## Generator settings
 
@@ -29,11 +29,13 @@ For the first report on each of 336 graph pairs, exchanging the two inputs chang
 
 For the weak-control zero counts use expected/reports.csv.gz in the classifier archive. Select control equal to weak and count exact zeros in pgdC and cordC separately. All 1,008 values of C are positive. The reports use repeated samples from fixed graph pairs. These counts are descriptive.
 
-The timing files record CPU times for sampling and exact enumeration separately. The 393,216-draw comparison on larger graphs is a check of agreement across budgets. The exact target is unknown there.
+Section 4.5 compares elapsed times including scoring. At 192 nodes, enumeration took less wall time than the median of three sampling trials for 300 of 336 pairs. CPU time is a separate field in the archive. For the 20 selected medium-sized reference–BCM pairs we compare enumeration with the median of five sampling trials. Sampling was faster for 17 pairs. The replay verifies recorded times and does not time the original hardware again.
 
 ## Current paper and version history
 
-Tables 1–3 cover generated graphs, controls and ablations. The additional generator settings appear in C7. Paired comparisons, generator profiles and matching checks appear in C1–C6. D1–D5 cover budgets and sensitivity. E1–E3 report runtime and accuracy for larger graphs. Refer to [the replay map](README.md) for the individual scripts. The three main tables express errors in millionths of a bit. Profiles and the direct scorer use bits.
+Tables 1 and 2 report errors on generated graphs and controls. Table 3(a) crosses empirical and corrected estimates of B and C. Each uncorrected term uses direct counting. Panel (b) fixes the estimate of B and compares the two individual corrections with their mixture for C. Table A1 covers the four main and three additional generator settings. Table A2 compares four nested budgets. All five tables express mean absolute errors in millionths of a bit. The graph scorer and the [Figure A1 data](tables/budget.csv) use bits. The [table guide](tables/README.md) gives the panel order.
+
+The synthetic Figure 1 example is separate from the benchmark. Its five nodes are a critic, a user, two films and their genre. The user follows the critic, the critic recommends film A, and the user watches A or B. Changing the viewed film preserves all four relation layers separately. Counting a match among all 1,000 subgraphs gives 7.5% on both sides, whereas the conditional shares are 75% and 25%. The [exact check](check_figure1.py) tests equal layer distributions, group membership, the two spanning-tree counts and the exact contribution of the illustrated group.
 
 For HGEN, we used an earlier test split with nine fits per dataset and seven additional fits on PubMed. Within each dataset the 192-node reference and embeddings stayed fixed across fits. Each fit had 3,750 discriminator updates, 750 generator updates and the same two assembly seeds. All 50 outputs were complete simple graphs with eligible subgraphs. These are conditional checks on two references.
 
@@ -41,13 +43,13 @@ The stored scores precede the explicit convention at D = R0 = 0. The current est
 
 In the mixed-change check, each shared group's two alignment distributions are interpolated toward their group-mass-weighted average, keeping group probabilities unchanged. The mixing strengths are 0, 0.25 and 1, with three independent draws per pair and strength. The common-weight check uses the minimum group probability across the reference and four outputs, normalized once per reference. The two checks reuse the original data and are exploratory.
 
-The reference-specific ranges in Table C4 use 20,000 reference resamples. The two-reference diagnostic in the text enumerates all ordered draws with replacement. Each dataset contributes 4 ordered draws, so there are 4^7 equally weighted outcomes. Positive differences are baseline MAE minus CoRD MAE. The first stage of replay also verifies the older Monte Carlo summaries for the subset.
+For analyses using all references we use 20,000 reference resamples within datasets. The two-reference diagnostic in the text enumerates all ordered draws with replacement. Each dataset contributes 4 ordered draws, so there are 4^7 equally weighted outcomes. Positive differences are baseline MAE minus CoRD MAE. The first stage of replay also verifies the older Monte Carlo summaries for the subset.
 
 The optional manuscript check compares only the numerical rows and their labels in the current table layout. Archived TeX fragments and logs use historical table numbers and precision. No paper source is included or sent to a service.
 
-## Four sampling budgets in Table D5
+## Four sampling budgets in Table A2
 
-This post hoc comparison adds Joint to the same nested samples used for Figure 3. Each of the 336 original pairs contributes three trials on the generated graph and three in the groups-only control. For the latter, keep the observed group totals and redraw within-group types under a common distribution as in Table 2. Use the archived random seeds and draw 24,576 observations per side with replacement, then successively thin each sample without replacement to 6,144, 1,536 and 144 observations. Nesting keeps the methods paired. It does not add independent graphs or trials.
+This post hoc comparison adds Joint to the same nested samples used for Figure A1. Each of the 336 original pairs contributes three trials on the generated graph and three in the groups-only control. For the latter, keep the observed group totals and redraw within-group types under a common distribution as in Table 2. Use the archived random seeds and draw 24,576 observations per side with replacement, then successively thin each sample without replacement to 6,144, 1,536 and 144 observations. Nesting keeps the methods paired. It does not add independent graphs or trials.
 
 For each of 8,064 sample pairs, apply the group correction to the full type counts for Joint. Subtract the same corrected B used by CoRD and clip the residual at zero. Retain Joint's original total even if the residual is clipped. For the null-only comparison, subtract the entire conditional chance term from the empirical C, then clip to the same interval as CoRD. A zero target for C makes its absolute error equal to the spurious contribution. Positive scores alone are not significance tests.
 

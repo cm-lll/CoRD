@@ -1,4 +1,4 @@
-"""Verify the current CoRD estimator, main Tables 1–3 and 16 appendix tables offline."""
+"""Verify the current CoRD estimator, Figure 1 and Tables 1–3, A1 and A2 offline."""
 import argparse
 import hashlib
 import re
@@ -75,7 +75,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Also recompute scores from counts and predictions.")
     parser.add_argument("--archive", type=Path, default=ARCHIVE, help="A copy of the pinned review ZIP.")
-    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against all 19 current tables.")
+    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against all five current tables.")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run replay with Python assertions enabled.")
@@ -90,7 +90,9 @@ def main():
             digest, name = line.split("  ", 1)
             verify(folder / name, digest)
         same(folder / "frequency.py", ROOT / "frequency.py")
-        same(folder / "figure1.py", ROOT / "figure1.py")
+        # The archived illustration is covered by the frozen manifest.
+        # Verify the new movie graph independently of the historical example.
+        run(ROOT, "check_figure1.py")
         for f in (folder / "refit").iterdir():
             if f.name not in ("README.md", "check_tables.py"):
                 same(f, ROOT / "refit" / f.name)
@@ -104,11 +106,12 @@ def main():
             same(folder / script, ROOT / "review" / script)
         same(folder / "timing/SUMMARY.txt", ROOT / "review/timing.txt")
         print("Verified archive digest, manifest and unchanged frozen inputs. Old table numbers in archived logs are historical.", flush=True)
-        run(folder, "sanity.py")
+        run(folder, "sanity.py", capture=True)
+        print("Historical input and boundary checks passed.", flush=True)
         tables = folder / "tables"
         rows = ("bydata.tex", "controls.tex", "ablation.tex", "extra.tex")
         for row in rows:
-            same(tables / row, ROOT / "tables" / row)
+            same(tables / row, ROOT / "tables/historical" / row)
             (tables / row).rename(folder / ("expected-" + row))
         run(folder, "manuscript_tables.py")
         for row in rows:

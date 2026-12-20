@@ -1,4 +1,4 @@
-> **Historical archive.** The table numbers, dependencies and standalone commands below describe the original inputs. Use the [current replay instructions](../README.md) for v2.4.0 and the current manuscript.
+> **Historical archive.** The table numbers, dependencies and standalone commands below describe the original inputs. Use the [current replay instructions](../README.md) for v2.5.0 and the current manuscript. The film example in the current paper is verified by [check_figure1.py](../check_figure1.py).
 
 # CoRD | Review package | v2.1.2
 

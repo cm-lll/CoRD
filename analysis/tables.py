@@ -1,224 +1,211 @@
-"""Rebuild the 19 manuscript tables from derived records, in publication units."""
-import re
-from pathlib import Path
+"""Recompute Tables 1–3 and A1–A2 from archived trials and nested samples."""
 import json
+from pathlib import Path
+import re
 
 import numpy as np
 import pandas as pd
 
+from .check_sensitivity import ablations
+
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ['ACM','DBLP','Hetionet','IMDB','LastFM','MovieLens','PubMed']
-FAMILIES = {'bcm':'BCM','cp':'TenGAN-CP','rescal':'TenGAN-R','vae':'VGAE'}
-METHODS = {'direct':'Direct','half':'Half','adaptive':'Adaptive','flat':'Joint','new':'CoRD'}
-KEY = ['series','tag','trial','control']
+NAMES = ['ACM', 'DBLP', 'Hetionet', 'IMDB', 'LastFM', 'MovieLens', 'PubMed']
+FAMILIES = {'bcm': 'BCM', 'cp': 'TenGAN-CP', 'rescal': 'TenGAN-R', 'vae': 'VGAE'}
+METHODS = ('direct', 'half', 'adaptive', 'flat', 'new')
+KEY = ['series', 'tag', 'trial', 'control']
+LAYOUT = {'main': 18, 'controls': 7, 'ablation': 11, 'extra': 14, 'jointbudgets': 8}
+SIZES = (144, 1536, 6144, 24576)
 
 
-def read(p):
-    return pd.read_csv(p, float_precision='round_trip')
+def read(path):
+    return pd.read_csv(path, float_precision='round_trip')
 
 
-def name(x):
-    return x.replace('LastFM','Last.fm')
+def fmt(values, digits=2, minima=None):
+    labels = [f'{x:.{digits}f}' for x in values]
+    if minima is None:
+        return labels
+    return [r'\textbf{' + text + '}' if x == low else text
+            for x, low, text in zip(values, minima, labels)]
 
 
-def fmt(xs, digits=2):
-    return [f'{x:.{digits}f}' for x in xs]
+def best(values, digits=2):
+    return fmt(values, digits, [min(values)] * len(values))
 
 
-def best(xs):
-    return [r'\textbf{' + s + '}' if x == min(xs) else s
-            for x, s in zip(xs, fmt(xs, 1))]
+def by_method(frame, target, pgd=True):
+    cols = (['pgd' + target] if pgd else []) + [target + '_' + m for m in METHODS]
+    errors = frame[cols].sub(frame[target], axis=0).abs() * 1e6
+    assert np.isfinite(errors.to_numpy()).all()
+    # Give references (for HGEN, training runs) equal weight within each dataset.
+    return errors.groupby([frame.bank, frame.unit]).mean().groupby(level=0).mean()
 
 
-def reduce_mae(data, errors):
-    # Each reference (or HGEN fit) gets the same weight within its dataset.
-    return errors.groupby([data.bank,data.unit]).mean().groupby(level=0).mean()
-
-
-def by_method(d, target):
-    cols = ['pgd'+target] + [target+'_'+m for m in METHODS]
-    e = d[cols].sub(d[target],axis=0).abs()*1e6
-    assert not e.isna().any().any()
-    return reduce_mae(d,e)
-
-
-def make(work, appendix):
-    app = appendix/'expected'
-    freq = work/'CoRD-frequency-replay/expected'
-    raw = read(freq/'reports.csv.gz')
-    flat = read(freq/'flat_rows.csv.gz')
-    pgd = read(work/'CoRD-typedPGD/expected/reports.csv.gz')
-    d = raw[raw.n==24576].merge(flat,on=KEY,validate='1:1')
-    d['unit'] = np.where(d.family=='hgen',d.fit.astype(str),d.block.astype(str))
-    d['J_new'] = d.B_new + d.C_new
-    for m in ('direct','half','adaptive'):
-        d['J_'+m] = d.B_raw + d['C_'+m]
-    z = d.merge(pgd[KEY+['pgdC','pgdJ','cordC','cordJ']],on=KEY,validate='1:1')
-    assert len(z)==4158
-    for t in 'CJ':
-        np.testing.assert_allclose(z[t+'_new'],z['cord'+t],rtol=0,atol=1e-12)
-    main = z[z.control=='real']
-    assert main.tag.nunique()==336 and len(main)==1008
-    tables = {}
-    def add(table,*values):
-        tables.setdefault(table,[]).append([str(s) for s in values])
-    for t in 'CJ':
-        add('main','Refs. 5--6', *best(by_method(main[main.block>=5],t).mean()))
-        errors = by_method(main,t)
-        for b in NAMES:
-            add('main',name(b),*best(errors.loc[b]))
-        add('main','All refs.',*best(errors.mean()))
-    for key,title in [('same','Same graph'),('groups','Groups only'),('align','Alignment'),('weak','Weak')]:
-        for t in ('C' if key=='groups' else 'CJ'):
-            add('controls',title+' $'+t+'$',*best(by_method(z[z.control==key],t).mean()))
-
-    observed = d[(d.control=='real') & d.family.isin(FAMILIES)]
-    for base,correction in [('Empirical','B_raw'),('Corrected','B_new')]:
-        for label,component in [('Adaptive','C_adaptive'),('CoRD','C_new')]:
-            vals=[]
-            for series in ('archive','fresh'):
-                h = observed[observed.series==series]
-                assert len(h)==1008
-                vals += [(h[component]-h.C).abs().mean()*1e6,
-                         (h[correction]+h[component]-h.J).abs().mean()*1e6]
-            add('ablation',base,label,*fmt(vals))
-
-    stats = read(ROOT/'reference_stats.csv')
-    graph = read(ROOT/'analysis/graph_aggregates.csv').set_index('bank')
-    assert graph.pairs_testing_overlap.sum()==63 and graph.max_edge_overlap.max()==0
-    for b in NAMES:
-        sub = stats[stats.bank==b]
-        def limits(k):
-            a,h = sub[k].min(),sub[k].max()
-            return str(a) if a==h else f'{a}--{h}'
-        add('dataset',name(b),*[limits(k) for k in ['types','relations','edges']],
-            graph.loc[b,'max_vertex_overlap'])
-
-    def profile(label,key,v):
-        for suffix in ('','_new'):
-            add(label,key if not suffix else '', 'CoRD' if suffix else 'Exact',
-                *fmt([v[t+suffix] for t in 'BCMJ'],5),f'{v.rho:.3f}' if suffix else '---')
-
-    for b in NAMES:
-        for fam,model in FAMILIES.items():
-            v = main[(main.bank==b)&(main.family==fam)].mean(numeric_only=True)
-            add('fullprofiles',name(b) if fam=='bcm' else '',model.replace('TenGAN-',''),
-                *fmt([v[t+s] for t in 'BCMJ' for s in ('','_new')],4))
-    extra = d[(d.control=='real') & (d.series=='archive')]
-    for b,count in [('IMDB',9),('PubMed',16)]:
-        h = extra[(extra.family=='hgen') & (extra.bank==b)]
-        assert h.fit.nunique()==count and len(h)==6*count
-        profile('hgen',b,h.groupby('fit').mean(numeric_only=True).mean())
-
-    for lo,hi in [(1,6),(1,3),(4,6),(5,6)]:
-        h = main[main.block.between(lo,hi)]
-        ys=[]
+def check_curve(raw):
+    """Figure A1 reports MAEs in bits. The same original draws feed Table A2."""
+    curve = read(ROOT / 'tables/budget.csv').set_index(['n', 'target'])
+    original = raw[(raw.series == 'archive') & (raw.control == 'real') &
+                   raw.family.isin(FAMILIES)]
+    assert set(original.n) == set(SIZES) and len(curve) == 2 * len(SIZES)
+    for n, h in original.groupby('n'):
+        assert h.tag.nunique() == 336 and len(h) == 1008
         for t in 'CJ':
-            avg = by_method(h,t).mean().to_numpy()
-            ys.append(100*(1-avg[-1]/avg[[0,1,2,4]]))
-        add('refs',f'{lo}--{hi}',*fmt(np.array(ys).T.ravel()))
-    paired = read(app/'paired_diagnostics.csv')
-    for t in 'CJ':
-        for b in NAMES:
-            q = paired[(paired.ref==1)&(paired.target==t)&(paired.bank==b)]
-            assert list(q.baseline)==['pgd'+t,t+'_direct',t+'_half',t+'_flat']
-            add('paired',name(b),*[f'$[{u*1e6:.1f},{v*1e6:.1f}]$' for u,v in q[['q025','q975']].values])
-    for row in read(work/'matches.csv').itertuples(index=False,name=None):
-        add('common',row[0],f'{row[1]*100:.1f}',*fmt(row[2:],5))
-    for fam,model in FAMILIES.items():
-        profile('profiles',model,main[main.family==fam].mean(numeric_only=True))
-    for method,title in METHODS.items():
-        v=[]
-        for family,size in [('gae',84),('threshold_cp',167),('hgen',50)]:
-            x=extra[extra.family==family]
-            assert len(x)==size*3
-            for t in 'CJ':
-                v.append(reduce_mae(x,(x[t+'_'+method]-x[t]).abs()).mean()*1e6)
-        add('extra',title,*fmt(v))
+            values = [h[t].mean()]
+            for method in ('direct', 'half', 'adaptive', 'new'):
+                pred = h['C_' + method]
+                if t == 'J':
+                    pred = pred + (h.B_new if method == 'new' else h.B_raw)
+                values.append((pred - h[t]).abs().mean())
+            np.testing.assert_allclose(values, curve.loc[(n, t)].values, rtol=0, atol=1e-12)
 
-    budgets = read(app/'budgets.csv')
-    for n,h in budgets.groupby('n'):
-        fields=[]
-        for t in 'BCJ':
-            a=h.set_index('target').loc[t]
-            fields += [f'${a.mean_signed*1e6:+.1f}$',f'{a.mean_within_pair_sd*1e6:.1f}']
-        add('budgets',f'{n:,}',*fields)
-    experiments=read(work/'sensitivity_records.csv')
-    additional=read(work/'extra.csv')
-    groups=[('real','Main'),('same','Same graph'),('groups','Groups only'),
-            ('align','Alignment'),('weak','Weak'),('gae','GAE'),
-            ('threshold_cp','Thresholded CP'),('hgen','HGEN')]
-    for key,title in groups:
-        if key in ('gae','threshold_cp','hgen'):
-            h=additional[additional.family==key]
-        else:
-            h=experiments[experiments.control==key].copy()
-            h['unit']=h.block
-        cols=['defaultC','groupC','defaultJ','groupJ','halfJ','oneJ']
-        err=pd.DataFrame({k:(h[k]-h[k[-1]]).abs()*1e6 for k in cols})
-        add('sensitivity',title,*fmt(reduce_mae(h,err).mean()))
-    mixed=read(work/'mixture_summary.csv').query("target=='C' and dataset=='Mean'")
-    for alpha,h in mixed.groupby('alpha'):
-        cols=['directC','halfC','jointC','null_only_C','cordC']
-        add('mixed',f'{alpha:.2f}',f'{h.truth.iloc[0]:.6f}',*fmt(h.set_index('method').mae.loc[cols]*1e6))
-    for row in read(work/'ablation.csv').itertuples(index=False,name=None):
-        add('conditional',row[0],*fmt(row[2:]))
-    nested = read(work/'joint_budgets.csv')
-    expected = read(ROOT/'tables/joint_budgets.csv')
+
+def check_timings(work, appendix):
+    """Check elapsed times in Section 4.5 independently of the older CPU-time summary."""
+    archive = work.parent / 'timing'
+    runs = read(archive / 'panel_runs.csv')
+    census = read(archive / 'panel_exact.csv').set_index('pair')
+    assert len(census) == census.index.nunique() == 336
+    assert len(runs) == 1008 and (runs.groupby('pair').size() == 3).all()
+    medians = runs.groupby('pair').total_wall_s.median().reindex(census.index)
+    assert medians.notna().all() and (census.total_wall_s < medians).sum() == 300
+    pairs = read(appendix / 'expected/medium_pairs.csv')
+    assert len(pairs) == 20 and (pairs['sample'] < pairs.exact).sum() == 17
+    np.testing.assert_allclose(pairs[['sample', 'exact']].median(), [0.315, 9.008],
+                               rtol=0, atol=0.0005)
+    print("Elapsed times verified: enumeration faster on 300/336 small pairs, "
+          "sampling faster on 17/20 medium pairs.")
+
+
+def make(work):
+    freq = work / 'CoRD-frequency-replay/expected'
+    raw = read(freq / 'reports.csv.gz')
+    check_curve(raw)
+    flat = read(freq / 'flat_rows.csv.gz')
+    d = raw[raw.n == 24576].merge(flat, on=KEY, validate='1:1')
+    assert len(d) == len(flat) == (raw.n == 24576).sum()
+    d['unit'] = np.where(d.family == 'hgen', d.fit.astype(str), d.block.astype(str))
+    d['J_new'] = d.B_new + d.C_new
+    for method in ('direct', 'half', 'adaptive'):
+        d['J_' + method] = d.B_raw + d['C_' + method]
+    pgd = read(work / 'CoRD-typedPGD/expected/reports.csv.gz')
+    z = d.merge(pgd[KEY + ['pgdC','pgdJ','cordC','cordJ']], on=KEY, validate='1:1')
+    assert len(z) == len(pgd) == 4158
+    for t in 'CJ':
+        np.testing.assert_allclose(z[t + '_new'], z['cord' + t], rtol=0, atol=1e-12)
+
+    # Tables 1 and 2. Only the first row of each panel in Table 1 is a subset.
+    tables = {label: [] for label in LAYOUT}
+    main = z[z.control == 'real']
+    subset = main[main.block >= 5]
+    assert main.tag.nunique() == 336 and len(main) == 1008
+    assert subset.tag.nunique() == 112 and len(subset) == 336
+    for t in 'CJ':
+        rows = tables['main']
+        rows.append(['Refs. 5--6', *best(by_method(subset, t).mean(), 1)])
+        errors = by_method(main, t)
+        for bank in NAMES:
+            rows.append([bank.replace('LastFM', 'Last.fm'), *best(errors.loc[bank], 1)])
+        rows.append(['All refs.', *best(errors.mean(), 1)])
+    for key, title in [('same', 'Same graph'), ('groups', 'Groups only'),
+                       ('align', 'Alignments only'), ('weak', 'Weak alignment changes')]:
+        h = z[z.control == key]
+        assert len(h) == (126 if key == 'same' else 1008)
+        for t in ('C' if key == 'groups' else 'CJ'):
+            tables['controls'].append([title + ' $' + t + '$', *best(by_method(h, t).mean(), 1)])
+
+    # Table 3(a). Cross raw and corrected B with raw and corrected C.
+    # The complete 336-pair design has equal numbers of trials in each cell.
+    observed = d[(d.control == 'real') & d.family.isin(FAMILIES)]
+    labels, matrix = [], []
+    for b, bcol in [('No','B_raw'), ('Yes','B_new')]:
+        for c, ccol in [('No','C_direct'), ('Yes','C_new')]:
+            vals = []
+            for series in ('archive','fresh'):
+                h = observed[observed.series == series]
+                assert h.tag.nunique() == 336 and len(h) == 1008
+                vals.extend([(h[ccol] - h.C).abs().mean() * 1e6,
+                             (h[bcol] + h[ccol] - h.J).abs().mean() * 1e6])
+            labels.append([b,c])
+            matrix.append(vals)
+    minima = np.min(matrix, axis=0)
+    for label, row in zip(labels, matrix):
+        tables['ablation'].append(label + fmt(row, minima=minima))
+
+    # Table 3(b). Fixed B and the same cap for all three alignment estimates.
+    variants = ablations(d)
+    for title, setting in [('Generated graphs','Generated'), ('References 5--6','References 5--6'),
+                           ('Fresh samples','Fresh samples'), ('Same graph','Same graph'),
+                           ('Groups only','Groups only'), ('Alignments only','Alignment'),
+                           ('Weak alignment changes','Weak alignment')]:
+        values = variants.loc[setting, ['C_pooled', 'C_unpooled', 'C_new']]
+        tables['ablation'].append([title, *best(values)])
+
+    # A1. The extra settings have no typed-PGD predictions.
+    settings = [(key, name, 84) for key, name in FAMILIES.items()]
+    settings.extend([('gae', 'GAE', 84), ('threshold_cp', 'Thresholded CP', 167),
+                     ('hgen', 'HGEN', 50)])
+    original = d[(d.series == 'archive') & (d.control == 'real')]
+    for t in 'CJ':
+        for family, title, count in settings:
+            h = original[original.family == family]
+            assert len(h) == count * 3 and h.tag.nunique() == count
+            if family == 'hgen':
+                assert h.groupby('bank').fit.nunique().to_dict() == {'IMDB': 9, 'PubMed': 16}
+            values = by_method(h, t, pgd=False).mean()
+            tables['extra'].append([f'{title} ({count})', *best(values)])
+
+    # A2. The comparison is recomputed from nested draws by joint_budgets.py.
+    nested = read(work / 'joint_budgets.csv')
+    expected = read(ROOT / 'tables/joint_budgets.csv')
     pd.testing.assert_frame_equal(nested, expected, check_exact=False, rtol=0, atol=1e-6)
+    assert list(zip(nested.references, nested.draws)) == [
+        (refs, n) for refs in ('1-6','5-6') for n in SIZES]
     for row in nested.itertuples(index=False, name=None):
-        add('jointbudgets', f'{row[1]:,}', *fmt(row[2:]))
-    for a in read(app/'medium_sizes.csv').itertuples():
-        add('med', 'All' if a.k=='all' else f'{int(a.k):,}',f'{int(a.wins)}/{int(a.count)}',
-            f'{100*a.accept:.1f}'+r'\%', *fmt([a.exact,a.sample],3),*fmt([a.MAE_C,a.MAE_J],6))
-    for a in read(app/'score_timings.csv').itertuples():
-        add('time','All' if a.bank=='all' else name(a.bank),
-            *fmt([1000*a.direct,1000*a.half,1000*a.joint,1000*a.cord,a.PGD]))
-    err=read(work/'medium.csv').groupby(['bank','k','method'])[['errC','errJ']].mean()
-    ours=err.xs('cord',level='method')
-    for method,title in METHODS.items():
-        m={'new':'cord','flat':'joint'}.get(method,method)
-        h=err.xs(m,level='method')
-        assert len(h)==20
-        wins=['---','---'] if m=='cord' else [str(w)+'/20' for w in (h>ours+1e-13).sum()]
-        add('medium',title,*fmt(h.mean()*1e6),*wins)
+        tables['jointbudgets'].append([f'{row[1]:,}', *fmt(row[2:])])
+    assert {k: len(v) for k, v in tables.items()} == LAYOUT
     return tables
 
 
 def from_tex(path):
-    s = path.read_text(encoding='utf-8')
-    main, appendix = s.split(r'\begin{appendices}',1)
-    result={}
-    for part, size in ((main,3),(appendix,16)):
-        blocks = re.findall(r'\\begin\{table\}(.*?)\\end\{table\}',part,re.S)
-        if len(blocks)!=size:
+    """Read only printed data rows, including both tabular environments of Table 3."""
+    main, appendix = path.read_text(encoding='utf-8').split(r'\begin{appendices}', 1)
+    result = {}
+    for part, size in ((main, 3), (appendix, 2)):
+        blocks = re.findall(r'\\begin\{table\}(.*?)\\end\{table\}', part, re.S)
+        if len(blocks) != size:
             raise ValueError(f'Expected {size} tables in this section, found {len(blocks)}')
         for block in blocks:
-            label=re.search(r'\\label\{tab:([^}]+)\}',block)[1]
-            body=block.split(r'\midrule',1)[1].split(r'\bottomrule')[0]
-            result[label]=[[s.strip() for s in line.strip()[:-2].split('&')]
-                for line in body.splitlines() if '&' in line and line.strip().endswith(r'\\')]
+            label = re.search(r'\\label\{tab:([^}]+)\}', block)[1]
+            panels = re.findall(r'\\begin\{tabular\*\}(.*?)\\end\{tabular\*\}', block, re.S)
+            if label in result or len(panels) != (2 if label == 'ablation' else 1):
+                raise ValueError('Duplicate table or unexpected panel layout in ' + label)
+            result[label] = []
+            for panel in panels:
+                body = panel.split(r'\midrule', 1)[1].split(r'\bottomrule')[0]
+                for line in body.splitlines():
+                    if '&' in line and line.strip().endswith(r'\\'):
+                        result[label].append([cell.strip() for cell in line.strip()[:-2].split('&')])
     return result
 
 
-def compare(rows,expected):
-    if list(rows)!=list(expected):
+def compare(rows, expected):
+    if list(rows) != list(expected):
         raise ValueError(f'Table labels or order differ: {list(rows)} vs {list(expected)}')
-    for label,values in rows.items():
-        want=expected[label]
-        if len(want)!=len(values):
+    for label, values in rows.items():
+        want = expected[label]
+        if len(want) != len(values):
             raise ValueError(f'{label}: expected {len(want)} rows, got {len(values)}')
-        for i,(a,b) in enumerate(zip(values,want),1):
-            if a!=b:
+        for i, (a, b) in enumerate(zip(values, want), 1):
+            if a != b:
                 raise ValueError(f'{label} row {i} differs: {a} vs {b}')
 
 
-def verify(work,appendix,tex):
-    result=make(work,appendix)
-    assert len(result)==19
-    expected=json.loads((ROOT/'tables/current.json').read_text(encoding='utf-8'))
-    compare(result,expected)
+def verify(work, appendix, tex):
+    check_timings(work, appendix)
+    result = make(work)
+    expected = json.loads((ROOT / 'tables/current.json').read_text(encoding='utf-8'))
+    compare(result, expected)
     if tex:
-        compare(from_tex(tex),result)
-    print('Verified 19 tables:',sum(map(len,result.values())),
-          'data rows, including row order, rounding and bold minima.')
+        compare(from_tex(tex), result)
+    print('Verified 5 tables (1, 2, 3, A1, A2):', sum(map(len, result.values())),
+          'data rows including order, rounding and bold minima. Figure A1 checked at four budgets.')

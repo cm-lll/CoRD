@@ -1,4 +1,4 @@
-"""Table D5. Reuse the original draws for Joint and CoRD at four budgets.
+"""Table A2. Reuse the original draws for Joint and CoRD at four budgets.
 
 Called by replay.py in its temporary workspace. The input directory contains
 the extracted CoRD-frequency-replay archive. No new graphs or fits are used.
@@ -37,7 +37,7 @@ def joint_total(x, y, n):
 
 def reports(folder):
     # The original routine recreates the same group-only draws and nested
-    # hypergeometric subsamples as Figure 3, using the stored seeds.
+    # hypergeometric subsamples as Figure A1, using the stored seeds.
     sys.path.insert(1, str(folder / 'src'))
     from data import budgets, jobs, multi_data
     for job in jobs():
