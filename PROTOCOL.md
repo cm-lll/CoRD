@@ -33,9 +33,11 @@ Section 4.5 compares elapsed times including scoring. At 192 nodes, enumeration 
 
 ## Current paper and version history
 
-Tables 1 and 2 report errors on generated graphs and controls. Table 3(a) crosses empirical and corrected estimates of B and C. Each uncorrected term uses direct counting. Panel (b) fixes the estimate of B and compares the two individual corrections with their mixture for C. Table A1 covers the four main and three additional generator settings. Table A2 compares four nested budgets. All five tables express mean absolute errors in millionths of a bit. The graph scorer and the [Figure A1 data](tables/budget.csv) use bits. The [table guide](tables/README.md) gives the panel order.
+Tables 1 and 2 report errors on generated graphs and controls. Table A1 covers four main and three additional generator settings. Table A2 compares four nested budgets. The [four tables](tables/) report MAEs in millionths of a bit. The graph scorer and [Figure A1 data](tables/budget.csv) use bits.
 
-The synthetic Figure 1 example is separate from the benchmark. Its five nodes are a critic, a user, two films and their genre. The user follows the critic, the critic recommends film A, and the user watches A or B. Changing the viewed film preserves all four relation layers separately. Counting a match among all 1,000 subgraphs gives 7.5% on both sides, whereas the conditional shares are 75% and 25%. The [exact check](check_figure1.py) tests equal layer distributions, group membership, the two spanning-tree counts and the exact contribution of the illustrated group.
+[Figure 3](figure3/) reports percentage reductions in MAE. Panel (a) crosses empirical and corrected B and C on original and fresh samples for the same 336 pairs. Panel (b) fixes the corrected B and compares the adaptive estimate of C with each single correction. All percentages use unrounded MAEs and the matching baseline in the same setting. The release preserves the underlying values in two CSVs.
+
+The [Figure 1 example](figure1.py) uses four edge types for friendship, viewing, recommendation and screening at a cinema. Switching the recommended film alone preserves each layer's structure in the first two patterns. Their combined count changes from 75 to 50 per 100 draws, while the same-film share within that group rises from 25/75 to 25/50. Both samples contain 25 instances of the highlighted same-film pattern. The third drawing has a different pair of user types. The [exact check](check_figure1.py) tests the group membership, spanning-tree counts and decomposition for one illustrative completion.
 
 For HGEN, we used an earlier test split with nine fits per dataset and seven additional fits on PubMed. Within each dataset the 192-node reference and embeddings stayed fixed across fits. Each fit had 3,750 discriminator updates, 750 generator updates and the same two assembly seeds. All 50 outputs were complete simple graphs with eligible subgraphs. These are conditional checks on two references.
 
@@ -45,7 +47,7 @@ In the mixed-change check, each shared group's two alignment distributions are i
 
 For analyses using all references we use 20,000 reference resamples within datasets. The two-reference diagnostic in the text enumerates all ordered draws with replacement. Each dataset contributes 4 ordered draws, so there are 4^7 equally weighted outcomes. Positive differences are baseline MAE minus CoRD MAE. The first stage of replay also verifies the older Monte Carlo summaries for the subset.
 
-The optional manuscript check compares only the numerical rows and their labels in the current table layout. Archived TeX fragments and logs use historical table numbers and precision. No paper source is included or sent to a service.
+The optional manuscript check compares the four tables including row labels, order, rounding and bold minima. It also checks the inclusion of Ablation.pdf as Figure 3. Verification of the plotted data uses the archived trials and the two CSV files. Archived TeX fragments and logs use historical table numbers and precision. No paper source is included or sent to a service.
 
 ## Four sampling budgets in Table A2
 

@@ -1,57 +1,76 @@
-"""One possible set of two graphs illustrating the film example in Fig. 1.
+"""One synthetic realization of the selected group in Figures 1 and 2.
 
-Each connected component has exactly five nodes. These components are the
-only eligible sets. Only the first two type counts and the combined mass of
-all other types are specified by the diagram.
+Each disjoint component has five nodes and is one eligible induced subgraph.
+The paper specifies only the size of the selected group and the count of its
+same-film pattern. The remaining components illustrate a different user type.
 """
+
 from collections import Counter
 from itertools import combinations, permutations
 
-# 0 = critic, 1 = user, 2 and 3 = films, 4 = genre (node indices).
+# Viewer, friend, two films and the cinema. The viewer always watches film 2
+# (zero-based node index). The recommendation can move between films.
 TYPES = (0, 1, 2, 2, 3)
-# Relation codes for these undirected simple graphs.
-RECOMMENDS, WATCHES, GENRE, FOLLOWS = 1, 2, 3, 4
-COMMON = ((0, 1, FOLLOWS), (2, 4, GENRE), (3, 4, GENRE), (0, 2, RECOMMENDS))
+OTHER_TYPES = (0, 0, 2, 2, 3)
+RECOMMENDS, WATCHES, SHOWS, FRIENDS = 1, 2, 3, 4
+COMMON = ((0, 1, FRIENDS), (2, 4, SHOWS), (3, 4, SHOWS), (0, 2, WATCHES))
 PATTERNS = (
-    COMMON + ((1, 2, WATCHES),),                        # User watches A.
-    COMMON + ((1, 3, WATCHES),),                        # User watches B.
-    COMMON + ((0, 3, RECOMMENDS), (1, 2, WATCHES)),     # Both recommended, one watched.
-    COMMON,                                             # One recommended, neither watched.
-    COMMON + ((0, 3, RECOMMENDS),),                     # Both recommended, neither watched.
+    COMMON + ((1, 2, RECOMMENDS),),
+    COMMON + ((1, 3, RECOMMENDS),),
 )
-DRAWS = ((75, 25, 300, 400, 200), (75, 225, 100, 200, 400))
+# The third drawing also has a match, but is outside the selected group.
+COMPONENTS = ((TYPES, PATTERNS[0]), (TYPES, PATTERNS[1]), (OTHER_TYPES, PATTERNS[0]))
+DRAWS = ((25, 50, 25), (25, 25, 50))
 
 
-def canonical(edges):
+def canonical(edges, types=TYPES):
     lookup = {tuple(sorted((u, v))): r for u, v, r in edges}
-    return TYPES + min(
+    return types + min(
         tuple(lookup.get(tuple(sorted(pair)), 0) for pair in combinations(p, 2))
-        for p in permutations(range(5)) if tuple(TYPES[i] for i in p) == TYPES
+        for p in permutations(range(5))
+        if tuple(types[i] for i in p) == types
     )
 
 
 def exact(side):
-    return Counter({canonical(edges): count for edges, count in zip(PATTERNS, DRAWS[side])})
+    return Counter(
+        {
+            canonical(edges, types): n
+            for (types, edges), n in zip(COMPONENTS, DRAWS[side])
+        }
+    )
 
 
 def example():
     result = {}
     for side, name in enumerate(("reference", "generated")):
         hist = exact(side)
-        shared, separate = [hist[canonical(edges)] for edges in PATTERNS[:2]]
+        shared, separate = [hist[canonical(edges)] for edges in PATTERNS]
         total, highlighted = sum(hist.values()), shared + separate
-        result[name] = dict(total=total, highlighted=highlighted, shared=shared,
-                            other_film=separate, other_subgraphs=total - highlighted,
-                            within_highlighted=shared / highlighted, overall=shared / total)
+        result[name] = dict(
+            total=total,
+            highlighted=highlighted,
+            shared=shared,
+            other_film=separate,
+            other_subgraphs=total - highlighted,
+            within_highlighted=shared / highlighted,
+            overall=shared / total,
+        )
     return result
 
 
 def write_graph(path, side):
-    lines = []
-    n = 0
-    for edges, freq in zip(PATTERNS, DRAWS[side]):
+    lines, labels = [], []
+    for (types, edges), freq in zip(COMPONENTS, DRAWS[side]):
         for _ in range(freq):
+            n = len(labels)
             lines.extend(f"{n + u} {n + v} {r}" for u, v, r in edges)
-            n += len(TYPES)
-    labels = " ".join(map(str, TYPES * sum(DRAWS[side])))
-    path.write_text(f"{n} {len(lines)}\n{labels}\n" + "\n".join(lines) + "\n")
+            labels.extend(types)
+    path.write_text(
+        f"{len(labels)} {len(lines)}\n"
+        + " ".join(map(str, labels))
+        + "\n"
+        + "\n".join(lines)
+        + "\n",
+        encoding="utf-8",
+    )

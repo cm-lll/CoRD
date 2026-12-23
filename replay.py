@@ -1,4 +1,4 @@
-"""Verify the current CoRD estimator, Figure 1 and Tables 1–3, A1 and A2 offline."""
+"""Verify the current CoRD estimator, Figures 1 and 3 and Tables 1, 2, A1 and A2 offline."""
 import argparse
 import hashlib
 import re
@@ -68,14 +68,14 @@ def run_current(folder, appendix, source):
         task("joint_budgets", data)
         verify_tables(work,appendix,source)
         if source:
-            print("All data rows agree with the supplied manuscript.")
+            print("All data rows agree with the supplied manuscript. Figure 3 includes Ablation.pdf.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Also recompute scores from counts and predictions.")
     parser.add_argument("--archive", type=Path, default=ARCHIVE, help="A copy of the pinned review ZIP.")
-    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against all five current tables.")
+    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against the four tables and Figure 3 inclusion.")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run replay with Python assertions enabled.")
@@ -113,7 +113,7 @@ def main():
         for row in rows:
             same(tables / row, ROOT / "tables/historical" / row)
             (tables / row).rename(folder / ("expected-" + row))
-        run(folder, "manuscript_tables.py")
+        run(folder, "manuscript_tables.py", capture=True)
         for row in rows:
             same(tables / row, folder / ("expected-" + row))
         report = run(folder, "timing/check_csv.py", capture=True)

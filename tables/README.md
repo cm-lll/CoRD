@@ -1,14 +1,14 @@
-# CoRD results for v2.5.0
+# CoRD results for v2.6.0
 
-Mean absolute error in millionths of a bit. **Bold** indicates the smallest observed error where marked in the manuscript. C is the node-sharing contribution and J is total local divergence. [Machine-readable rows](current.json) · [Computation](../analysis/tables.py) · [Replay instructions](../README.md)
+Mean absolute error in millionths of a bit. **Bold** indicates the smallest observed error where marked in the manuscript. C is the within-group component and J is total local divergence. [Machine-readable rows](current.json) · [Computation](../analysis/tables.py) · [Replay instructions](../README.md)
 
 ## Table 1. Generated graph pairs
 
 Each panel starts with the 112 pairs from references 5–6. The seven dataset rows and the final mean include all 336 pairs. PGD denotes the adapted typed-PGD baseline.
 
-### Alignment contribution C
+### Within-group component C
 
-| Dataset | PGD | Direct | Half | Adaptive | Joint | CoRD |
+| Dataset | typed-PGD | Direct | Half | Adaptive | Joint | CoRD |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Refs. 5–6 | 2599.7 | 730.3 | 859.8 | 755.3 | 672.5 | **671.1** |
 | ACM | 2286.9 | 581.4 | 717.6 | 636.0 | **574.2** | 578.0 |
@@ -20,9 +20,9 @@ Each panel starts with the 112 pairs from references 5–6. The seven dataset ro
 | PubMed | 12316.9 | 2295.8 | 3035.3 | 2400.5 | **1097.7** | 1181.9 |
 | All refs. | 4088.1 | 858.9 | 1045.6 | 884.3 | **612.7** | 625.3 |
 
-### Total divergence J
+### Total local divergence J
 
-| Dataset | PGD | Direct | Half | Adaptive | Joint | CoRD |
+| Dataset | typed-PGD | Direct | Half | Adaptive | Joint | CoRD |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Refs. 5–6 | 4354.4 | 2544.7 | 2376.6 | 2386.5 | 2170.1 | **2164.2** |
 | ACM | 4665.1 | 2161.7 | 2061.9 | 2085.0 | **2040.2** | 2043.9 |
@@ -40,46 +40,25 @@ The same-graph comparison uses 126 trials. Each other control uses 1,008 trials.
 
 ### Errors by target
 
-| Control | PGD | Direct | Half | Adaptive | Joint | CoRD |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Same graph C | **0.0** | 1005.1 | 620.1 | 632.6 | 32.6 | 53.8 |
-| Same graph J | **3.6** | 4417.0 | 4031.9 | 4044.4 | 115.6 | 151.4 |
-| Groups only C | **0.0** | 778.6 | 543.6 | 548.7 | 126.2 | 47.5 |
-| Alignments only C | 4514.7 | 1047.7 | 1386.4 | 1059.8 | 805.6 | **797.5** |
-| Alignments only J | 4125.7 | 3090.2 | 2140.5 | 2310.7 | 835.1 | **815.3** |
-| Weak alignment changes C | 1305.1 | 920.9 | 548.5 | 587.0 | 298.3 | **285.1** |
-| Weak alignment changes J | 1236.7 | 3237.9 | 2816.4 | 2872.9 | 342.0 | **331.5** |
+| Control | Target | PGD | Direct | Half | Adaptive | Joint | CoRD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Same graph | C | **0.0** | 1005.1 | 620.1 | 632.6 | 32.6 | 53.8 |
+|  | J | **3.6** | 4417.0 | 4031.9 | 4044.4 | 115.6 | 151.4 |
+| Across groups only | C | **0.0** | 778.6 | 543.6 | 548.7 | 126.2 | 47.5 |
+| Within groups only | C | 4514.7 | 1047.7 | 1386.4 | 1059.8 | 805.6 | **797.5** |
+|  | J | 4125.7 | 3090.2 | 2140.5 | 2310.7 | 835.1 | **815.3** |
+| Weak within-group shift | C | 1305.1 | 920.9 | 548.5 | 587.0 | 298.3 | **285.1** |
+|  | J | 1236.7 | 3237.9 | 2816.4 | 2872.9 | 342.0 | **331.5** |
 
-## Table 3. Effects of separate and adaptive corrections
+## Figure 3. Separate and adaptive corrections
 
-Panel (a) marks the smallest error per column. Panel (b) keeps the estimate of B fixed and marks the smallest error per row.
-
-### (a) Separate corrections
-
-| Correct B | Correct C | Original C | Original J | Fresh C | Fresh J |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| No | No | 858.90 | 3730.19 | 857.69 | 3794.86 |
-| No | Yes | **625.30** | 3282.75 | **601.61** | 3329.27 |
-| Yes | No | 858.90 | 2355.59 | 857.69 | 2324.06 |
-| Yes | Yes | **625.30** | **2142.50** | **601.61** | **2110.00** |
-
-### (b) Adaptive correction for C
-
-| Setting | R0 only | R1 only | CoRD |
-| --- | ---: | ---: | ---: |
-| Generated graphs | 739.22 | 649.08 | **625.30** |
-| References 5–6 | 696.75 | 676.51 | **671.06** |
-| Fresh samples | 698.03 | 625.16 | **601.61** |
-| Same graph | **46.24** | 314.95 | 53.76 |
-| Groups only | **41.82** | 190.85 | 47.52 |
-| Alignments only | 949.52 | 826.95 | **797.50** |
-| Weak alignment changes | **270.52** | 384.81 | 285.08 |
+[Reproduce both panels](../figure3/). The two CSV files preserve the unrounded errors and the percentage reductions shown in the chart.
 
 ## Table A1. Seven generator settings
 
 Counts in parentheses give the number of eligible outputs. The HGEN row gives equal weight to IMDB and PubMed, averaging over fits within each dataset. The other rows cover all seven datasets.
 
-### Alignment contribution C
+### Within-group component C
 
 | Generator | Direct | Half | Adaptive | Joint | CoRD |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -91,7 +70,7 @@ Counts in parentheses give the number of eligible outputs. The HGEN row gives eq
 | Thresholded CP (167) | 1178.08 | 758.19 | 748.38 | 631.13 | **608.07** |
 | HGEN (50) | 5558.37 | 1599.16 | 2392.97 | **1194.05** | 1397.03 |
 
-### Total divergence J
+### Total local divergence J
 
 | Generator | Direct | Half | Adaptive | Joint | CoRD |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -105,7 +84,7 @@ Counts in parentheses give the number of eligible outputs. The HGEN row gives eq
 
 ## Table A2. Nested samples
 
-Entries give errors on generated graph pairs and in the groups-only control. R0 subtracts the full conditional chance term. [Unrounded comparison](joint_budgets.csv) · [Figure A1 data in bits](budget.csv)
+Entries give errors on generated graph pairs and in the across-groups-only control. R0 subtracts the full conditional chance term. [Unrounded comparison](joint_budgets.csv) · [Figure A1 data in bits](budget.csv)
 
 ### All references
 
@@ -127,4 +106,4 @@ Entries give errors on generated graph pairs and in the groups-only control. R0 
 
 ## Older exports
 
-The [historical fragments](historical/) are retained for the frozen input checks. They predate the five-table layout. Other CSV files in this directory contain intermediate or supplementary summaries.
+The [historical fragments](historical/) are retained for the frozen input checks. They use earlier table numbers. Other CSV files in this directory contain intermediate or supplementary summaries.

@@ -1,6 +1,6 @@
 # CoRD
 
-**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.5.0](https://github.com/cm-lll/CoRD/tree/v2.5.0) · [Tables 1–3, A1 and A2](tables/) · [Figure 1](#figure-1-recommendations-and-views)
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.6.0](https://github.com/cm-lll/CoRD/tree/v2.6.0) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 1](#figure-1-recommendations-and-views)
 
 CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
@@ -19,9 +19,9 @@ python -m pip install -r requirements.txt
 python -B replay.py
 ~~~
 
-After installation the replay runs offline on a CPU. It checks the Figure 1 example and both frozen archives, reproduces the sensitivity analyses and verifies **58 data rows in five tables** against [current.json](tables/current.json). It checks Figure A1 at four sample sizes. Archived diagnostics use earlier table numbers. All intermediate work goes into temporary directories. Keep Python assertions enabled.
+After installation the replay runs offline on a CPU. It checks the Figure 1 example, the data for both panels of Figure 3 and both frozen archives, reproduces the sensitivity analyses and verifies **47 data rows in four tables** against [current.json](tables/current.json). It checks Figure A1 at four sample sizes. Archived diagnostics use earlier table numbers. All intermediate work goes into temporary directories. Keep Python assertions enabled.
 
-To additionally recompute scores from counts and saved classifier predictions, run the full version. To compare the data rows, row order, precision and boldface in a local manuscript, add the optional source path. The manuscript stays local. Omit that option if you have only the public materials. The checker reads the submitted LaTeX table layout and does not interpret prose, captions or mathematical derivations.
+To additionally recompute scores from counts and saved classifier predictions, run the full version. To compare the data rows, row order, precision and boldface in a local manuscript, add the optional source path. The manuscript stays local. Omit that option if you have only the public materials. The checker reads the four LaTeX tables and checks that the third main figure includes Ablation.pdf. The numerical check compares recomputed errors and percentages with the Figure 3 CSVs. It does not parse rendered graphics or manuscript prose.
 
 ~~~sh
 python -B replay.py --full
@@ -32,13 +32,24 @@ python -B replay.py --full --check-tex /path/to/sn-article.tex
 | --- | ---: | --- |
 | 1 | 18 | Generated graph pairs. The first row of each panel uses the 112 pairs from references 5–6. Dataset rows and the last mean use all 336 pairs. |
 | 2 | 7 | Same-graph samples, changes in group frequencies alone, alignment changes alone and weak alignment changes |
-| 3 | 11 | Four combinations of corrections for B and C on original and fresh draws, then seven [comparisons of correction strength](analysis/check_sensitivity.py) |
 | A1 | 14 | Two targets for each of seven generator settings. HGEN uses equal weights for training runs within each dataset. |
 | A2 | 8 | [Joint and CoRD on nested samples](analysis/joint_budgets.py) at four sizes for all references and references 5–6, including the groups-only control |
 
 [Replay code](replay.py) · [Table construction](analysis/tables.py) · [Protocol](PROTOCOL.md) · [Main archive](review/CoRD-review-replay.zip) · [Appendix archive](appendix/CoRD-appendix-evidence.zip) · [Figure A1 data](tables/budget.csv)
 
 The [paired checks](analysis/paired.py) enumerate all 16,384 ordered reference resamples for the two-reference subset. They keep every trial and generator output for the same reference together. The ranges describe reweighting the same references. The [single-group check](analysis/one_group.py) holds all remaining counts fixed. The [boundary test](analysis/boundary.py) covers identical histograms, including two and four draws per side, and checks all original penalties against the current mixing rule.
+
+## Figure 3. Ablation study
+
+To export both panels from the archived trials, choose a new output directory. The standard replay already verifies all 37 underlying MAEs, 12 bars and 14 points. Only drawing the figure needs the additional packages.
+
+~~~sh
+python -B -m analysis.figure3 --out outputs/numbers
+python -m pip install -r figure3/requirements.txt
+python -B -m analysis.figure3 --out outputs/chart --plot
+~~~
+
+The last command saves both CSVs, a vector PDF and an editable SVG. Use Liberation Sans for the manuscript layout. [Panel data and reading guide](figure3/) · [Calculations](analysis/figure3.py) · [Plot code](analysis/plot_figure3.py)
 
 ## What the controls show
 
@@ -52,25 +63,22 @@ The correction used references 1–3 in development, and descriptor selection us
 
 ## Figure 1. Recommendations and views
 
-A user follows a critic who recommends film A. Films A and B share a genre. The user watches A in one pattern and B in the other. The [example](figure1.py) treats follows, recommends, watches and genre membership as four separate edge types. Each graph contains 1,000 disjoint five-node components, so every eligible set is one component.
+Two films play at the same cinema. A viewer watches one film. A friend recommends either that film or the other one. These two patterns form the selected group. In the third drawing both users have the same node type, placing it outside that group.
 
-| Exact counts or proportions | Reference | Generated |
+| Count or proportion | Reference | Generated |
 | --- | ---: | ---: |
-| All eligible subgraphs | 1,000 | 1,000 |
-| Both illustrated patterns combined | 100 | 300 |
-| Other subgraphs | 900 | 700 |
-| Watches the recommended film | 75 | 75 |
-| Watches the other film | 25 | 225 |
-| Watches the recommendation among the two patterns | 75% | 25% |
-| Recommended-film pattern among all subgraphs | 7.5% | 7.5% |
-
-Run the exact check with the Python standard library.
+| All subgraphs | 100 | 100 |
+| Selected group | 75 | 50 |
+| Same film in that group | 25 | 25 |
+| Other film in that group | 50 | 25 |
+| Same-film share within the group | 1/3 | 1/2 |
+| Selected same-film pattern among all subgraphs | 25% | 25% |
 
 ~~~sh
 python -B check_figure1.py
 ~~~
 
-The remaining 900 and 700 subgraphs are unspecified in the paper. This example uses three additional types that preserve all four individual layer distributions. The illustrated group contributes 0.0286312 bits to C. The full values of B and J depend on how the other subgraphs are chosen. The two illustrated subgraphs have three and five spanning trees, respectively.
+The [synthetic demo](figure1.py) realizes the counts exactly using disjoint five-node components. For simplicity, every remaining component has the third pattern. The paper leaves these other counts unspecified. Only the first two patterns must match layer by layer. The check verifies their three and five spanning trees and the selected group's weights (0.625 and 0.60). The full divergence depends on how the other subgraphs are chosen.
 
 ## Compare two graphs
 
@@ -93,6 +101,6 @@ With saved histograms, only Python is required. Each JSON object maps a comma-se
 
 The archive includes derived counts, saved estimates, held-out predictions and timing records. Replay does not retrain generators or classifiers, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
 
-Version 2.5.0 aligns the replay with the five tables and the recommendation example. The estimator, experimental draws, saved predictions and both frozen ZIP archives are unchanged. The [previous release](https://github.com/cm-lll/CoRD/tree/v2.4.0) retains the longer manuscript's 19-table layout and the earlier illustration.
+Version 2.6.0 follows the four-table layout and the cinema example. Figure 3 replaces the former ablation table. The estimator, benchmark draws, saved predictions and frozen ZIPs are unchanged. [v2.5.0](https://github.com/cm-lll/CoRD/tree/v2.5.0) retains the previous five-table layout.
 
 In the current estimator the weight on the correction under equality is one whenever the empirical divergence does not exceed the chance term, including when both are zero. The archived records predate that explicit zero convention. The [boundary check](analysis/boundary.py) verifies its effect on degenerate inputs and agreement on the recorded benchmark scores.

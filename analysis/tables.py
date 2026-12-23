@@ -1,4 +1,4 @@
-"""Recompute Tables 1–3 and A1–A2 from archived trials and nested samples."""
+"""Recompute Tables 1, 2, A1 and A2 and Figure 3 from archived trials and nested samples."""
 import json
 from pathlib import Path
 import re
@@ -6,14 +6,14 @@ import re
 import numpy as np
 import pandas as pd
 
-from .check_sensitivity import ablations
+from .figure3 import verify as verify_figure3
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ['ACM', 'DBLP', 'Hetionet', 'IMDB', 'LastFM', 'MovieLens', 'PubMed']
 FAMILIES = {'bcm': 'BCM', 'cp': 'TenGAN-CP', 'rescal': 'TenGAN-R', 'vae': 'VGAE'}
 METHODS = ('direct', 'half', 'adaptive', 'flat', 'new')
 KEY = ['series', 'tag', 'trial', 'control']
-LAYOUT = {'main': 18, 'controls': 7, 'ablation': 11, 'extra': 14, 'jointbudgets': 8}
+LAYOUT = {'main': 18, 'controls': 7, 'extra': 14, 'jointbudgets': 8}
 SIZES = (144, 1536, 6144, 24576)
 
 
@@ -106,39 +106,14 @@ def make(work):
         for bank in NAMES:
             rows.append([bank.replace('LastFM', 'Last.fm'), *best(errors.loc[bank], 1)])
         rows.append(['All refs.', *best(errors.mean(), 1)])
-    for key, title in [('same', 'Same graph'), ('groups', 'Groups only'),
-                       ('align', 'Alignments only'), ('weak', 'Weak alignment changes')]:
+    for key, title in [('same', 'Same graph'), ('groups', 'Across groups only'),
+                       ('align', 'Within groups only'), ('weak', 'Weak within-group shift')]:
         h = z[z.control == key]
         assert len(h) == (126 if key == 'same' else 1008)
         for t in ('C' if key == 'groups' else 'CJ'):
-            tables['controls'].append([title + ' $' + t + '$', *best(by_method(h, t).mean(), 1)])
+            tables['controls'].append([title if t == 'C' else '', '$' + t + '$', *best(by_method(h, t).mean(), 1)])
 
-    # Table 3(a). Cross raw and corrected B with raw and corrected C.
-    # The complete 336-pair design has equal numbers of trials in each cell.
-    observed = d[(d.control == 'real') & d.family.isin(FAMILIES)]
-    labels, matrix = [], []
-    for b, bcol in [('No','B_raw'), ('Yes','B_new')]:
-        for c, ccol in [('No','C_direct'), ('Yes','C_new')]:
-            vals = []
-            for series in ('archive','fresh'):
-                h = observed[observed.series == series]
-                assert h.tag.nunique() == 336 and len(h) == 1008
-                vals.extend([(h[ccol] - h.C).abs().mean() * 1e6,
-                             (h[bcol] + h[ccol] - h.J).abs().mean() * 1e6])
-            labels.append([b,c])
-            matrix.append(vals)
-    minima = np.min(matrix, axis=0)
-    for label, row in zip(labels, matrix):
-        tables['ablation'].append(label + fmt(row, minima=minima))
-
-    # Table 3(b). Fixed B and the same cap for all three alignment estimates.
-    variants = ablations(d)
-    for title, setting in [('Generated graphs','Generated'), ('References 5--6','References 5--6'),
-                           ('Fresh samples','Fresh samples'), ('Same graph','Same graph'),
-                           ('Groups only','Groups only'), ('Alignments only','Alignment'),
-                           ('Weak alignment changes','Weak alignment')]:
-        values = variants.loc[setting, ['C_pooled', 'C_unpooled', 'C_new']]
-        tables['ablation'].append([title, *best(values)])
+    verify_figure3(d)
 
     # A1. The extra settings have no typed-PGD predictions.
     settings = [(key, name, 84) for key, name in FAMILIES.items()]
@@ -167,17 +142,21 @@ def make(work):
 
 
 def from_tex(path):
-    """Read only printed data rows, including both tabular environments of Table 3."""
+    """Check the four printed tables and the Figure 3 inclusion in the main text."""
     main, appendix = path.read_text(encoding='utf-8').split(r'\begin{appendices}', 1)
     result = {}
-    for part, size in ((main, 3), (appendix, 2)):
+    figures = re.findall(r'\\begin\{figure\}(.*?)\\end\{figure\}', main, re.S)
+    if (len(figures) != 3 or r'\label{fig:ablation}' not in figures[2] or
+            not re.search(r'\\includegraphics(?:\[[^]]*\])?\{Ablation\.pdf\}', figures[2])):
+        raise ValueError('Expected the third main figure to include Ablation.pdf')
+    for part, size in ((main, 2), (appendix, 2)):
         blocks = re.findall(r'\\begin\{table\}(.*?)\\end\{table\}', part, re.S)
         if len(blocks) != size:
             raise ValueError(f'Expected {size} tables in this section, found {len(blocks)}')
         for block in blocks:
             label = re.search(r'\\label\{tab:([^}]+)\}', block)[1]
             panels = re.findall(r'\\begin\{tabular\*\}(.*?)\\end\{tabular\*\}', block, re.S)
-            if label in result or len(panels) != (2 if label == 'ablation' else 1):
+            if label in result or len(panels) != 1:
                 raise ValueError('Duplicate table or unexpected panel layout in ' + label)
             result[label] = []
             for panel in panels:
@@ -207,5 +186,5 @@ def verify(work, appendix, tex):
     compare(result, expected)
     if tex:
         compare(from_tex(tex), result)
-    print('Verified 5 tables (1, 2, 3, A1, A2):', sum(map(len, result.values())),
+    print('Verified 4 tables (1, 2, A1, A2):', sum(map(len, result.values())),
           'data rows including order, rounding and bold minima. Figure A1 checked at four budgets.')

@@ -21,7 +21,7 @@ def cells(rows, metric):
 
 def printed(label):
     data = json.loads((ROOT / "tables/current.json").read_text(encoding="utf-8"))
-    return [float(re.sub(r"\\textbf\{(.*)\}", r"\1", row[1])) for row in data[label]]
+    return [float(re.sub(r"\\textbf\{(.*)\}", r"\1", row[2 if label == "controls" else 1])) for row in data[label]]
 
 
 def main():
