@@ -1,6 +1,6 @@
 # CoRD
 
-**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.7.0](https://github.com/cm-lll/CoRD/tree/v2.7.0) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 4](figure4/) · [Figure 1](#figure-1-recommendations-and-views)
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.7.1](https://github.com/cm-lll/CoRD/tree/v2.7.1) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 4](figure4/) · [Figure 1](#figure-1-recommendations-and-views)
 
 CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
@@ -112,6 +112,8 @@ With saved histograms, only Python is required. Each JSON object maps a comma-se
 ## Reproduction scope and versions
 
 The archive includes derived counts, saved estimates, held-out predictions and timing records. CPU replay does not train generators or TabPFN, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
+
+Version 2.7.1 fixes the Table 1 column used by the optional typed-PGD refit checker. CPU replay now tests all 25 typed-PGD cells through that checker as well. The results and estimator are unchanged.
 
 Version 2.7.0 adds three classifier adaptations in Table 1 and the graded permutation and matched comparisons in Figure 3. The ablation chart is now Figure 4. The estimator and two historical ZIPs are unchanged from [v2.6.0](https://github.com/cm-lll/CoRD/tree/v2.6.0).
 

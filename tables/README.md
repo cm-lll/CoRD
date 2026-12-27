@@ -1,4 +1,4 @@
-# CoRD results for v2.7.0
+# CoRD results for v2.7.1
 
 Mean absolute error in millionths of a bit. **Bold** indicates the smallest observed error where marked in the manuscript. C is the within-group component and J is total local divergence. [Machine-readable rows](current.json) · [Computation](../analysis/tables.py) · [Replay instructions](../README.md)
 

@@ -21,18 +21,18 @@ def cells(rows, metric):
 
 def printed(label):
     data = json.loads((ROOT / "tables/current.json").read_text(encoding="utf-8"))
-    return [float(re.sub(r"\\textbf\{(.*)\}", r"\1", row[2 if label == "controls" else 1])) for row in data[label]]
+    # The two tables have different baselines and leading label columns.
+    columns = {
+        "main": ("Sample", "Orbit-KLR", "GKLR-WL", "Typed GIN-KLR", "typed-PGD", "Direct", "Half", "CoRD"),
+        "controls": ("Control", "Target", "typed-PGD", "Direct", "Half", "Adaptive", "Joint", "CoRD"),
+    }[label]
+    if any(len(row) != len(columns) for row in data[label]):
+        raise ValueError(f"Unexpected layout of table {label}")
+    index = columns.index("typed-PGD")
+    return [float(re.sub(r"\\textbf\{(.*)\}", r"\1", row[index])) for row in data[label]]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("work", type=Path, help="Folder with all seven verified CSV files from verify.py")
-    work = parser.parse_args().work
-    with frozen() as a:
-        data = gzip.decompress(a.read(PREFIX + "expected/reports.csv.gz")).decode("utf-8")
-    reference = {(r["bank"], int(r["i"])): r for r in csv.DictReader(io.StringIO(data))}
-    if len(reference) != 4158:
-        raise ValueError("Incomplete reference scores.")
+def refit_pairs(work, reference):
     pairs = []
     used = set()
     for bank in BANKS:
@@ -50,6 +50,26 @@ def main():
                 pairs.append((reference[key], row))
     if used != reference.keys():
         raise ValueError("Run full verification for all seven datasets before comparing the tables.")
+    return pairs
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive-only", action="store_true", help="Check the archived 25 cells without refitting or writing files.")
+    parser.add_argument("work", nargs="?", type=Path, help="Folder with all seven verified CSV files from verify.py")
+    args = parser.parse_args()
+    work = args.work
+    if (work is None) != args.archive_only:
+        parser.error("Provide either the refit directory or --archive-only.")
+    with frozen() as a:
+        data = gzip.decompress(a.read(PREFIX + "expected/reports.csv.gz")).decode("utf-8")
+    reference = {(r["bank"], int(r["i"])): r for r in csv.DictReader(io.StringIO(data))}
+    if len(reference) != 4158:
+        raise ValueError("Incomplete reference scores.")
+    if args.archive_only:
+        pairs = [(r, {"C": r["pgdC"], "J": r["pgdJ"]}) for r in reference.values()]
+    else:
+        pairs = refit_pairs(work, reference)
     natural = [(r, v) for r, v in pairs if r["control"] == "real"]
     results = []
     for k in "CJ":
@@ -67,13 +87,17 @@ def main():
     text = printed("main") + printed("controls")
     if len(text) != len(results) or len(results) != 25:
         raise ValueError("Expected 18 typed-PGD entries in Table 1 and 7 in Table 2.")
+    for (number, label, k, archived, _), target in zip(results, text):
+        if round(archived * 1e6, 1) != target:
+            raise ValueError(f"Archived MAE disagrees with the published cell {number} {label} {k}.")
+    if args.archive_only:
+        print("Verified 25 typed-PGD table entries from archived scores. No classifier refitting.")
+        return
     differences = 0
     with (work / "typed-pgd-cells.csv").open("w", newline="") as f:
         table = csv.writer(f)
         table.writerow(["table", "subset", "metric", "archived_mae", "refitted_mae", "delta", "same_at_printed_precision"])
         for (number, label, k, archived, refitted), target in zip(results, text):
-            if round(archived * 1e6, 1) != target:
-                raise ValueError(f"Archived MAE disagrees with the published cell {number} {label} {k}.")
             same = round(refitted * 1e6, 1) == target
             table.writerow([number, label, k, archived, refitted, refitted - archived, same])
             if not same:

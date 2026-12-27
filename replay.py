@@ -97,6 +97,7 @@ def main():
         # The archived illustration is covered by the frozen manifest.
         # Verify the new movie graph independently of the historical example.
         run(ROOT, "check_figure1.py")
+        subprocess.run([sys.executable, "-B", str(ROOT / "refit/check_tables.py"), "--archive-only"], check=True)
         for f in (folder / "refit").iterdir():
             if f.name not in ("README.md", "check_tables.py"):
                 same(f, ROOT / "refit" / f.name)

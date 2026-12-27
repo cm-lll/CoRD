@@ -2,6 +2,8 @@
 
 Use this optional workflow for the typed-PGD comparison in Tables 1 and 2. The main CPU replay already checks the reported numbers from the saved predictions. This workflow refits the source classifier on precomputed descriptors. It uses the archived splits and feature selection. It does not require the original research project, a generator, raw graphs or an account on a compute service.
 
+The CPU replay checks the same 25 published typed-PGD cells using archived scores. To run that check alone, use `python -B refit/check_tables.py --archive-only`. Version 2.7.1 updates the column selection for the seven-method Table 1. This check does not fit a classifier or replace the optional GPU procedure below.
+
 ## Environment
 
 Use a separate Python 3.9 environment on Linux with an NVIDIA GPU. The reference configuration used PyTorch 2.5.1 with CUDA 12.1, TabPFN 6.3.2, four ensemble members, FP32 inference, random state 0 and temperature 0.9. Keep the CPU replay environment separate because the NumPy, pandas and SciPy versions differ. The attention code depends on the specified TabPFN version.
