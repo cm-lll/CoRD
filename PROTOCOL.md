@@ -13,9 +13,13 @@ Each dataset supplied six 192-node induced graphs. A separate preliminary graph 
 - The binary configuration model fits each relation separately. The log odds for an allowed edge between nodes i and j are the sum of their parameters. The optimization minimizes the negative log likelihood plus 0.00005 times the squared parameter norm. One fit gives two independent draws on each small reference. For large graphs, nodes of equal type and degree within a relation shared a parameter, with multiplicity weights on the likelihood and penalty. We fixed one output for the five sampling runs.
 - All outputs preserve node types and exclude loops and incompatible endpoints. For the additional HGEN check, the IMDB and PubMed subsets have nine and sixteen fits, respectively. Each fit supplied two outputs. Errors were averaged within each fit before averaging over fits and giving both datasets equal weight.
 
+## Additional comparisons
+
+The [shared inputs and evaluation protocol](experiments/) cover the three kernel classifiers in Table 1 and the native-scale graph evaluators in Figure 3. The [paired sensitivity analysis](figure3/) uses the full score J for CoRD and typed-PGD and the original score scale for each of four other evaluators. Only the matched-frequency intervention isolates within-group changes. Permuting a single layer can change both B and C.
+
 ## Descriptor selection and scoring
 
-We fixed one descriptor per dataset before refitting the classifier at the main sampling budget. Candidates were four-node orbits, typed graphlets, clustering, degrees, spectra and random graph neural network embeddings. Earlier descriptor selection pooled four batches of 48 observations per source from references 1–4 and earlier CP outputs. We selected the largest mean of the four stratified fold distances after taking the square root of the clipped score in each fold. These references overlap the evaluation set. Their historical CP outputs differ from the current outputs.
+For typed-PGD we fixed one descriptor per dataset before refitting the classifier at the main sampling budget. Candidates were four-node orbits, typed graphlets, clustering, degrees, spectra and random graph neural network embeddings. Earlier descriptor selection pooled four batches of 48 observations per source from references 1–4 and earlier CP outputs. We selected the largest mean of the four stratified fold distances after taking the square root of the clipped score in each fold. These references overlap the evaluation set. Their historical CP outputs differ from the current outputs.
 
 For each report we randomly split the 24,576 draws from each graph into three equal folds. Each fold used 16,384 observations per source for training. Each draw received one out-of-fold prediction. The group mean uses predictions from both sources and all folds of the same report, weighted by multiplicity. The group score is clipped between zero and the total score. The remainder is the alignment estimate. This decomposition and the adaptation to typed subgraphs are specific to the current comparison.
 
@@ -35,7 +39,7 @@ Section 4.5 compares elapsed times including scoring. At 192 nodes, enumeration 
 
 Tables 1 and 2 report errors on generated graphs and controls. Table A1 covers four main and three additional generator settings. Table A2 compares four nested budgets. The [four tables](tables/) report MAEs in millionths of a bit. The graph scorer and [Figure A1 data](tables/budget.csv) use bits.
 
-[Figure 3](figure3/) reports percentage reductions in MAE. Panel (a) crosses empirical and corrected B and C on original and fresh samples for the same 336 pairs. Panel (b) fixes the corrected B and compares the adaptive estimate of C with each single correction. All percentages use unrounded MAEs and the matching baseline in the same setting. The release preserves the underlying values in two CSVs.
+[Figure 4](figure4/) reports percentage reductions in MAE. Panel (a) crosses empirical and corrected B and C on original and fresh samples for the same 336 pairs. Panel (b) fixes the corrected B and compares the adaptive estimate of C with each single correction. All percentages use unrounded MAEs and the matching baseline in the same setting. The release preserves the underlying values in two CSVs.
 
 The [Figure 1 example](figure1.py) uses four edge types for friendship, viewing, recommendation and screening at a cinema. Switching the recommended film alone preserves each layer's structure in the first two patterns. Their combined count changes from 75 to 50 per 100 draws, while the same-film share within that group rises from 25/75 to 25/50. Both samples contain 25 instances of the highlighted same-film pattern. The third drawing has a different pair of user types. The [exact check](check_figure1.py) tests the group membership, spanning-tree counts and decomposition for one illustrative completion.
 
@@ -47,7 +51,7 @@ In the mixed-change check, each shared group's two alignment distributions are i
 
 For analyses using all references we use 20,000 reference resamples within datasets. The two-reference diagnostic in the text enumerates all ordered draws with replacement. Each dataset contributes 4 ordered draws, so there are 4^7 equally weighted outcomes. Positive differences are baseline MAE minus CoRD MAE. The first stage of replay also verifies the older Monte Carlo summaries for the subset.
 
-The optional manuscript check compares the four tables including row labels, order, rounding and bold minima. It also checks the inclusion of Ablation.pdf as Figure 3. Verification of the plotted data uses the archived trials and the two CSV files. Archived TeX fragments and logs use historical table numbers and precision. No paper source is included or sent to a service.
+The optional manuscript check compares the four tables including row labels, order, rounding and bold minima. It also checks the inclusion of Sensitivity.pdf and Ablation.pdf as Figures 3 and 4. Verification of the plotted data uses the archived trials and the figure CSV files. Archived TeX fragments and logs use historical table numbers and precision. No paper source is included or sent to a service.
 
 ## Four sampling budgets in Table A2
 

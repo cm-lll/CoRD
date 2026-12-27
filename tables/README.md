@@ -1,38 +1,38 @@
-# CoRD results for v2.6.0
+# CoRD results for v2.7.0
 
 Mean absolute error in millionths of a bit. **Bold** indicates the smallest observed error where marked in the manuscript. C is the within-group component and J is total local divergence. [Machine-readable rows](current.json) · [Computation](../analysis/tables.py) · [Replay instructions](../README.md)
 
 ## Table 1. Generated graph pairs
 
-Each panel starts with the 112 pairs from references 5–6. The seven dataset rows and the final mean include all 336 pairs. PGD denotes the adapted typed-PGD baseline.
+Each panel starts with the 112 pairs from references 5–6. Dataset rows and the final mean use all 336 pairs. The first four columns after Sample use held-out classifier probabilities. Orbit-KLR also uses group labels. See [classifier adaptations and paired comparisons](../experiments/).
 
 ### Within-group component C
 
-| Dataset | typed-PGD | Direct | Half | Adaptive | Joint | CoRD |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Refs. 5–6 | 2599.7 | 730.3 | 859.8 | 755.3 | 672.5 | **671.1** |
-| ACM | 2286.9 | 581.4 | 717.6 | 636.0 | **574.2** | 578.0 |
-| DBLP | 1025.8 | 359.8 | 353.0 | 351.7 | 351.2 | **348.5** |
-| Hetionet | 5223.7 | 1068.8 | 1186.2 | 1061.1 | **925.6** | 925.7 |
-| IMDB | 1474.1 | **424.2** | 472.7 | 438.0 | 425.4 | 425.5 |
-| Last.fm | 5297.3 | 1012.9 | 1282.0 | 1034.3 | **640.7** | 644.4 |
-| MovieLens | 991.9 | 269.4 | 272.5 | **268.7** | 274.1 | 273.1 |
-| PubMed | 12316.9 | 2295.8 | 3035.3 | 2400.5 | **1097.7** | 1181.9 |
-| All refs. | 4088.1 | 858.9 | 1045.6 | 884.3 | **612.7** | 625.3 |
+| Sample | Orbit-KLR | GKLR-WL | Typed GIN-KLR | typed-PGD | Direct | Half | CoRD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Refs. 5–6 | 3127.2 | 2381.4 | 2773.3 | 2599.7 | 730.3 | 859.8 | **671.1** |
+| ACM | 2639.8 | 2192.2 | 2631.4 | 2286.9 | 581.4 | 717.6 | **578.0** |
+| DBLP | 1044.1 | 941.6 | 1074.0 | 1025.8 | 359.8 | 353.0 | **348.5** |
+| Hetionet | 6219.3 | 4978.6 | 5477.6 | 5223.7 | 1068.8 | 1186.2 | **925.7** |
+| IMDB | 1513.7 | 1462.7 | 1787.1 | 1474.1 | **424.2** | 472.7 | 425.5 |
+| Last.fm | 6425.5 | 5050.7 | 5449.1 | 5297.3 | 1012.9 | 1282.0 | **644.4** |
+| MovieLens | 1012.3 | 949.6 | 1057.5 | 991.9 | **269.4** | 272.5 | 273.1 |
+| PubMed | 12498.2 | 8461.4 | 10541.0 | 12316.9 | 2295.8 | 3035.3 | **1181.9** |
+| All refs. | 4479.0 | 3433.8 | 4002.5 | 4088.1 | 858.9 | 1045.6 | **625.3** |
 
 ### Total local divergence J
 
-| Dataset | typed-PGD | Direct | Half | Adaptive | Joint | CoRD |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Refs. 5–6 | 4354.4 | 2544.7 | 2376.6 | 2386.5 | 2170.1 | **2164.2** |
-| ACM | 4665.1 | 2161.7 | 2061.9 | 2085.0 | **2040.2** | 2043.9 |
-| DBLP | 2689.8 | 2080.7 | 2063.4 | 2063.3 | 1984.6 | **1983.3** |
-| Hetionet | 5392.9 | 3909.0 | 3272.7 | 3380.6 | 2229.4 | **2213.0** |
-| IMDB | 3288.0 | 2118.6 | 2076.7 | 2088.5 | 2054.4 | **2051.6** |
-| Last.fm | 6911.4 | 4243.6 | 3463.9 | 3511.7 | 2425.7 | **2407.3** |
-| MovieLens | 2311.0 | 1768.3 | 1762.7 | 1763.3 | 1728.7 | **1728.3** |
-| PubMed | 27415.0 | 9829.6 | 6841.6 | 7045.5 | 2681.1 | **2570.2** |
-| All refs. | 7524.7 | 3730.2 | 3077.6 | 3134.0 | 2163.4 | **2142.5** |
+| Sample | Orbit-KLR | GKLR-WL | Typed GIN-KLR | typed-PGD | Direct | Half | CoRD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Refs. 5–6 | 8916.8 | 7835.5 | 8712.1 | 4354.4 | 2544.7 | 2376.6 | **2164.2** |
+| ACM | 7379.2 | 6725.5 | 7718.1 | 4665.1 | 2161.7 | 2061.9 | **2043.9** |
+| DBLP | 3480.5 | 3662.0 | 4058.9 | 2689.8 | 2080.7 | 2063.4 | **1983.3** |
+| Hetionet | 13874.7 | 11142.8 | 13318.1 | 5392.9 | 3909.0 | 3272.7 | **2213.0** |
+| IMDB | 6525.9 | 6690.1 | 6724.1 | 3288.0 | 2118.6 | 2076.7 | **2051.6** |
+| Last.fm | 15465.0 | 11881.8 | 12417.6 | 6911.4 | 4243.6 | 3463.9 | **2407.3** |
+| MovieLens | 2561.9 | 2592.5 | 2921.7 | 2311.0 | 1768.3 | 1762.7 | **1728.3** |
+| PubMed | 34846.3 | 24369.5 | 31174.5 | 27415.0 | 9829.6 | 6841.6 | **2570.2** |
+| All refs. | 12019.1 | 9580.6 | 11190.4 | 7524.7 | 3730.2 | 3077.6 | **2142.5** |
 
 ## Table 2. Controlled changes
 
@@ -50,9 +50,13 @@ The same-graph comparison uses 126 trials. Each other control uses 1,008 trials.
 | Weak within-group shift | C | 1305.1 | 920.9 | 548.5 | 587.0 | 298.3 | **285.1** |
 |  | J | 1236.7 | 3237.9 | 2816.4 | 2872.9 | 342.0 | **331.5** |
 
-## Figure 3. Separate and adaptive corrections
+## Figure 3. Sensitivity to structural changes
 
-[Reproduce both panels](../figure3/). The two CSV files preserve the unrounded errors and the percentage reductions shown in the chart.
+[Paired accuracy and reference resampling ranges](../figure3/) cover five permutation rates versus zero and strong versus weak changes at matched group frequencies.
+
+## Figure 4. Separate and adaptive corrections
+
+[Reproduce both panels](../figure4/). The two CSV files preserve the unrounded errors and the percentage reductions shown in the chart.
 
 ## Table A1. Seven generator settings
 

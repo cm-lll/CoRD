@@ -1,12 +1,15 @@
-"""Recompute Tables 1, 2, A1 and A2 and Figure 3 from archived trials and nested samples."""
+"""Recompute Tables 1, 2, A1 and A2 and Figures 3–4 from archived trials and nested samples."""
 import json
+from itertools import product
 from pathlib import Path
 import re
 
 import numpy as np
 import pandas as pd
 
-from .figure3 import verify as verify_figure3
+from .figure4 import verify as verify_figure4
+from . import external
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ['ACM', 'DBLP', 'Hetionet', 'IMDB', 'LastFM', 'MovieLens', 'PubMed']
@@ -76,7 +79,37 @@ def check_timings(work, appendix):
           "sampling faster on 17/20 medium pairs.")
 
 
-def make(work):
+def by_main(frame, target):
+    names = ['Orbit-KLR', 'GKLR-WL', 'Typed GIN-KLR']
+    cols = [m + '_' + target for m in names] + ['pgd' + target, target + '_direct', target + '_half', target + '_new']
+    errors = frame[cols].sub(frame[target], axis=0).abs() * 1e6
+    assert np.isfinite(errors.to_numpy()).all()
+    return errors.groupby([frame.bank, frame.unit]).mean().groupby(level=0).mean()
+
+
+def generated_gaps(subset):
+    # Keep all eight outputs and all three trials for each reference together.
+    weights = np.asarray(list(product([0., .5, .5, 1.], repeat=7)))
+    rows = []
+    for t in 'CJ':
+        for name, col in [('Orbit-KLR','Orbit-KLR_'+t), ('GKLR-WL','GKLR-WL_'+t),
+                          ('Typed GIN-KLR','Typed GIN-KLR_'+t), ('typed-PGD','pgd'+t),
+                          ('Direct',t+'_direct'), ('Half',t+'_half')]:
+            base = (subset[col]-subset[t]).abs()*1e6
+            cord = (subset[t+'_new']-subset[t]).abs()*1e6
+            delta = (base-cord).groupby([subset.bank,subset.block]).mean().unstack()
+            assert list(delta.columns)==[5,6] and len(delta)==7
+            samples = ((1-weights)*delta[5].to_numpy()+weights*delta[6].to_numpy()).mean(1)
+            lo,hi = np.quantile(samples,[.025,.975])
+            keep = subset.bank!='LastFM'
+            rows.append([t,name,samples.mean(),lo,hi,100*(1-cord.mean()/base.mean()),
+                         int(sum(delta.mean(1)>0)),100*(1-cord[keep].mean()/base[keep].mean())])
+    ref = read(ROOT/'experiments/generated_gaps.csv')
+    pd.testing.assert_frame_equal(pd.DataFrame(rows,columns=ref.columns),ref,rtol=0,atol=1e-6)
+    print('Verified 12 paired comparisons on references 5–6, including removal of Last.fm.')
+
+
+def make(work, full=False):
     freq = work / 'CoRD-frequency-replay/expected'
     raw = read(freq / 'reports.csv.gz')
     check_curve(raw)
@@ -95,14 +128,19 @@ def make(work):
 
     # Tables 1 and 2. Only the first row of each panel in Table 1 is a subset.
     tables = {label: [] for label in LAYOUT}
-    main = z[z.control == 'real']
+    refits = None
+    if full:
+        refits = external.recompute(work / 'CoRD-typedPGD/inputs', int(os.getenv('CORD_JOBS', '4')))
+    kernels = external.validate(pgd, refits)
+    main = z[z.control == 'real'].merge(kernels, on=['bank','tag','trial'], validate='1:1')
     subset = main[main.block >= 5]
     assert main.tag.nunique() == 336 and len(main) == 1008
+    generated_gaps(subset)
     assert subset.tag.nunique() == 112 and len(subset) == 336
     for t in 'CJ':
         rows = tables['main']
-        rows.append(['Refs. 5--6', *best(by_method(subset, t).mean(), 1)])
-        errors = by_method(main, t)
+        rows.append(['Refs. 5--6', *best(by_main(subset, t).mean(), 1)])
+        errors = by_main(main, t)
         for bank in NAMES:
             rows.append([bank.replace('LastFM', 'Last.fm'), *best(errors.loc[bank], 1)])
         rows.append(['All refs.', *best(errors.mean(), 1)])
@@ -113,7 +151,7 @@ def make(work):
         for t in ('C' if key == 'groups' else 'CJ'):
             tables['controls'].append([title if t == 'C' else '', '$' + t + '$', *best(by_method(h, t).mean(), 1)])
 
-    verify_figure3(d)
+    verify_figure4(d)
 
     # A1. The extra settings have no typed-PGD predictions.
     settings = [(key, name, 84) for key, name in FAMILIES.items()]
@@ -142,13 +180,17 @@ def make(work):
 
 
 def from_tex(path):
-    """Check the four printed tables and the Figure 3 inclusion in the main text."""
+    """Check the four printed tables and Figures 3–4 in the main text."""
     main, appendix = path.read_text(encoding='utf-8').split(r'\begin{appendices}', 1)
     result = {}
     figures = re.findall(r'\\begin\{figure\}(.*?)\\end\{figure\}', main, re.S)
-    if (len(figures) != 3 or r'\label{fig:ablation}' not in figures[2] or
-            not re.search(r'\\includegraphics(?:\[[^]]*\])?\{Ablation\.pdf\}', figures[2])):
-        raise ValueError('Expected the third main figure to include Ablation.pdf')
+    if len(figures) != 4:
+        raise ValueError('Expected four main figures')
+    for f, name, label in zip(figures[2:], ['Sensitivity.pdf','Ablation.pdf'], ['sensitivity','ablation']):
+        if r'\label{fig:' + label + '}' not in f or '{' + name + '}' not in f:
+            raise ValueError('Expected ' + name)
+    if r'Sample & Orbit-KLR & GKLR-WL & \shortstack[r]{Typed\\GIN-KLR} & typed-PGD & Direct & Half & CoRD' not in main:
+        raise ValueError('Unexpected Table 1 methods or order')
     for part, size in ((main, 2), (appendix, 2)):
         blocks = re.findall(r'\\begin\{table\}(.*?)\\end\{table\}', part, re.S)
         if len(blocks) != size:
@@ -179,9 +221,9 @@ def compare(rows, expected):
                 raise ValueError(f'{label} row {i} differs: {a} vs {b}')
 
 
-def verify(work, appendix, tex):
+def verify(work, appendix, tex, full=False):
     check_timings(work, appendix)
-    result = make(work)
+    result = make(work, full)
     expected = json.loads((ROOT / 'tables/current.json').read_text(encoding='utf-8'))
     compare(result, expected)
     if tex:

@@ -1,6 +1,6 @@
 # CoRD
 
-**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.6.0](https://github.com/cm-lll/CoRD/tree/v2.6.0) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 1](#figure-1-recommendations-and-views)
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.7.0](https://github.com/cm-lll/CoRD/tree/v2.7.0) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 4](figure4/) · [Figure 1](#figure-1-recommendations-and-views)
 
 CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
@@ -19,9 +19,11 @@ python -m pip install -r requirements.txt
 python -B replay.py
 ~~~
 
-After installation the replay runs offline on a CPU. It checks the Figure 1 example, the data for both panels of Figure 3 and both frozen archives, reproduces the sensitivity analyses and verifies **47 data rows in four tables** against [current.json](tables/current.json). It checks Figure A1 at four sample sizes. Archived diagnostics use earlier table numbers. All intermediate work goes into temporary directories. Keep Python assertions enabled.
+After installation the replay runs offline on a CPU. It checks the Figure 1 example, both panels of Figures 3 and 4 and both frozen archives, reproduces the sensitivity analyses and verifies **47 data rows in four tables** against [current.json](tables/current.json). It checks Figure A1 at four sample sizes. Archived diagnostics use earlier table numbers. All intermediate work goes into temporary directories. Keep Python assertions enabled.
 
-To additionally recompute scores from counts and saved classifier predictions, run the full version. To compare the data rows, row order, precision and boldface in a local manuscript, add the optional source path. The manuscript stays local. Omit that option if you have only the public materials. The checker reads the four LaTeX tables and checks that the third main figure includes Ablation.pdf. The numerical check compares recomputed errors and percentages with the Figure 3 CSVs. It does not parse rendered graphics or manuscript prose.
+Full replay refits Orbit-KLR, GKLR-WL and Typed GIN-KLR from saved features and folds. It reconstructs the 756 permutation trials, including the independent draws at 0%, and checks native scores for 2,772 trials. It recomputes CoRD and typed-PGD using counts and archived out-of-fold predictions. Set `CORD_JOBS=1` to reduce memory use during refits (default 4 workers). [Inputs and protocol](experiments/)
+
+The optional manuscript check reads a local LaTeX source. It compares all four tables including row order, rounding and boldface, and checks the inclusions of Sensitivity.pdf and Ablation.pdf. Numerical checks use the plotted data. They do not parse rendered graphics or prose. Omit the source argument when using just the public release.
 
 ~~~sh
 python -B replay.py --full
@@ -39,17 +41,27 @@ python -B replay.py --full --check-tex /path/to/sn-article.tex
 
 The [paired checks](analysis/paired.py) enumerate all 16,384 ordered reference resamples for the two-reference subset. They keep every trial and generator output for the same reference together. The ranges describe reweighting the same references. The [single-group check](analysis/one_group.py) holds all remaining counts fixed. The [boundary test](analysis/boundary.py) covers identical histograms, including two and four draws per side, and checks all original penalties against the current mixing rule.
 
-## Figure 3. Ablation study
+## Figure 3. Graded permutations and matched changes
+
+Use the six native scores to compare stronger and weaker interventions **within** each method. A tie earns half credit. This test measures ordering, whereas Table 1 measures errors in bits. The [paired results](figure3/) include each dataset, the smaller reference subset and an unclipped typed-PGD diagnostic.
+
+~~~sh
+python -B -m analysis.figure3 --out outputs/paired
+python -m pip install -r figure3/requirements.txt
+python -B -m analysis.figure3 --out outputs/sensitivity --plot
+~~~
+
+## Figure 4. Ablation study
 
 To export both panels from the archived trials, choose a new output directory. The standard replay already verifies all 37 underlying MAEs, 12 bars and 14 points. Only drawing the figure needs the additional packages.
 
 ~~~sh
-python -B -m analysis.figure3 --out outputs/numbers
-python -m pip install -r figure3/requirements.txt
-python -B -m analysis.figure3 --out outputs/chart --plot
+python -B -m analysis.figure4 --out outputs/numbers
+python -m pip install -r figure4/requirements.txt
+python -B -m analysis.figure4 --out outputs/chart --plot
 ~~~
 
-The last command saves both CSVs, a vector PDF and an editable SVG. Use Liberation Sans for the manuscript layout. [Panel data and reading guide](figure3/) · [Calculations](analysis/figure3.py) · [Plot code](analysis/plot_figure3.py)
+The last command saves both CSVs, a vector PDF and an editable SVG. Use Liberation Sans for the manuscript layout. [Panel data and reading guide](figure4/) · [Calculations](analysis/figure4.py) · [Plot code](analysis/plot_figure4.py)
 
 ## What the controls show
 
@@ -99,8 +111,8 @@ With saved histograms, only Python is required. Each JSON object maps a comma-se
 
 ## Reproduction scope and versions
 
-The archive includes derived counts, saved estimates, held-out predictions and timing records. Replay does not retrain generators or classifiers, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
+The archive includes derived counts, saved estimates, held-out predictions and timing records. CPU replay does not train generators or TabPFN, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
 
-Version 2.6.0 follows the four-table layout and the cinema example. Figure 3 replaces the former ablation table. The estimator, benchmark draws, saved predictions and frozen ZIPs are unchanged. [v2.5.0](https://github.com/cm-lll/CoRD/tree/v2.5.0) retains the previous five-table layout.
+Version 2.7.0 adds three classifier adaptations in Table 1 and the graded permutation and matched comparisons in Figure 3. The ablation chart is now Figure 4. The estimator and two historical ZIPs are unchanged from [v2.6.0](https://github.com/cm-lll/CoRD/tree/v2.6.0).
 
 In the current estimator the weight on the correction under equality is one whenever the empirical divergence does not exceed the chance term, including when both are zero. The archived records predate that explicit zero convention. The [boundary check](analysis/boundary.py) verifies its effect on degenerate inputs and agreement on the recorded benchmark scores.

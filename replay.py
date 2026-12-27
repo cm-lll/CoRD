@@ -1,4 +1,4 @@
-"""Verify the current CoRD estimator, Figures 1 and 3 and Tables 1, 2, A1 and A2 offline."""
+"""Verify the current CoRD estimator, Figures 1, 3 and 4 and Tables 1, 2, A1 and A2 offline."""
 import argparse
 import hashlib
 import re
@@ -8,6 +8,10 @@ import sys
 import tempfile
 import zipfile
 
+import os
+
+for key in ("OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","OMP_NUM_THREADS"):
+    os.environ[key]="1"
 from frequency import replay as replay_frequency
 
 ROOT = Path(__file__).resolve().parent
@@ -39,7 +43,7 @@ def same(a, b):
         raise SystemExit(f"Unexpected difference in {a.name} and {b.name}")
 
 
-def run_current(folder, appendix, source):
+def run_current(folder, appendix, source, full=False):
     """Compute current analyses in disposable storage. Leave the checkout untouched."""
     from analysis.tables import verify as verify_tables
     analysis = ROOT / "analysis"
@@ -66,16 +70,16 @@ def run_current(folder, appendix, source):
         task("extra",appendix,data/"src/model.py")
         task("check_mixture",appendix)
         task("joint_budgets", data)
-        verify_tables(work,appendix,source)
+        verify_tables(work,appendix,source,full=full)
         if source:
-            print("All data rows agree with the supplied manuscript. Figure 3 includes Ablation.pdf.")
+            print("All data rows agree with the supplied manuscript. Figures 3 and 4 use Sensitivity.pdf and Ablation.pdf.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--full", action="store_true", help="Also recompute scores from counts and predictions.")
+    parser.add_argument("--full", action="store_true", help="Also refit three kernel classifiers and recompute native scores, CoRD and typed-PGD from frozen inputs.")
     parser.add_argument("--archive", type=Path, default=ARCHIVE, help="A copy of the pinned review ZIP.")
-    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against the four tables and Figure 3 inclusion.")
+    parser.add_argument("--check-tex", type=Path, help="Optional local manuscript to check against the four tables and Figures 3 and 4.")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run replay with Python assertions enabled.")
@@ -132,7 +136,7 @@ def main():
         same(appendix / "requirements.txt", folder / "frozen/method/requirements.txt")
         command = [sys.executable, "-B", "check.py", "--main-data", str(folder)]
         subprocess.run(command, cwd=appendix, check=True)
-        run_current(folder, appendix, args.check_tex)
+        run_current(folder, appendix, args.check_tex, args.full)
         if args.full:
             for archive_name, directory in (
                 ("CoRD-frequency-replay.zip", "CoRD-frequency-replay"),

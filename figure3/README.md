@@ -1,28 +1,17 @@
-# Figure 3. Ablation study
+# Figure 3. Sensitivity to structural changes
 
-Run from the repository root in the [replay environment](../README.md). The output directory must be new.
-
-~~~sh
-python -B -m analysis.figure3 --out outputs/data
-~~~
-
-For the PDF and editable SVG, install the optional plotting dependencies first. The renderer uses Liberation Sans with DejaVu Sans as a fallback. Font choice or backend versions may change the layout slightly.
+Run from the repository root after installing [the replay dependencies](../README.md). Choose a new output directory.
 
 ~~~sh
+python -B -m analysis.figure3 --out outputs/paired
 python -m pip install -r figure3/requirements.txt
-python -B -m analysis.figure3 --out outputs/plot --plot
+python -B -m analysis.figure3 --out outputs/sensitivity --plot
 ~~~
 
-[Numeric checks](../analysis/figure3.py) use unrounded trial results. Both CSV files give MAEs in millionths of a bit. Columns ending in **reduction_pct** give percentages. Each reduction is 100 times (baseline MAE minus method MAE) divided by baseline MAE. Round only for the plot. Positive values mean lower error for the method, negative values mean higher error and zero means equal error.
+The plot command produces the two CSV files, PDF, SVG and PNG. Use Liberation Sans for the manuscript appearance. The standalone command checks the [trial archive](../experiments/) against both CSVs. For score reconstruction run `python -B replay.py --full`.
 
-## (a) Correcting across and within groups
+- **Panel (a)** compares 10%, 30%, 50%, 70% and 100% with the zero-rate draw on the same path. Each point covers 7 datasets × 6 references × 3 replicates. One 10% comparison has exact J = 0 and is retained. Exact J decreased at least once on 86 of 126 paths. The plot tests ordering against zero, not monotonicity between adjacent rates.
+- **Panel (b)** compares full and quarter-strength changes at matched group frequencies for the same graph pair and replicate. Each of the 336 pairs contributes three comparisons. This control isolates within-group changes.
+- A higher score under the stronger intervention earns one point. A tie within 1e-12 earns half a point. Reversals earn zero. For CoRD and typed-PGD use total J estimates. The four other evaluators retain their own scales. The reported accuracy measures ordering and cannot establish error in bits.
 
-[separate.csv](separate.csv) contains 16 errors. Each of the four combinations of corrections is tested for both the within-group component C and total divergence J, on both original and fresh draws. Each sample series covers the same 336 graph pairs with three trials per pair. The row **Neither** gives the direct-counting baselines. For each target and sample series the plot shows the remaining three rows, for a total of 12 bars.
-
-## (b) Adaptive weighting
-
-[adaptive.csv](adaptive.csv) contains 21 errors. The estimate of B stays fixed. Each line connects two comparisons for the same setting. The blue circle uses full subtraction (R0 only) as the baseline. The orange diamond uses R1 only, which reduces the correction for patterns observed on just one side. Both points compare CoRD with their respective baselines.
-
-On generated graphs both points favor CoRD (+15.4% and +3.7%). For two samples from the same graph the blue circle lies left of zero (−16.3%) and the orange diamond lies right (+82.9%). The line pairs comparisons within one row. It does not represent an uncertainty interval.
-
-The [renderer](../analysis/plot_figure3.py) uses the recomputed data directly. All four [tables](../tables/) and the data for Figure 3 are checked by the top-level replay.
+[paired_accuracy.csv](paired_accuracy.csv) lists wins, ties, reversals and accuracy in percent by dataset and reference subset. The plotted rows have scope `all` and bank `All`. `PGD_signed` is an additional diagnostic without clipping. [paired_gaps.csv](paired_gaps.csv) reports CoRD minus each method in percentage points and the middle 95% of 20,000 shared reference resamples within datasets (seed 25122026). Each resampled reference retains all its comparisons. [Calculations](../analysis/figure3.py) · [Renderer](../analysis/plot_figure3.py) · [Ablation study](../figure4/)
