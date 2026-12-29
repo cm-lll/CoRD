@@ -1,5 +1,6 @@
 """Recompute the film illustration. No external data or third-party packages required."""
 
+from fractions import Fraction
 from itertools import combinations
 from math import isclose, log2
 from cord.forms import form
@@ -14,7 +15,6 @@ from figure1 import (
     COMPONENTS,
     canonical,
     exact,
-    example,
 )
 
 
@@ -63,13 +63,20 @@ def main():
     assert len(set(keys)) == 3
     groups = [form(k) for k in keys]
     assert groups[0] == groups[1] != groups[2]
-    for side, (expected, share) in enumerate(((75, 1 / 3), (50, 1 / 2))):
+    for side, (group_share, within) in enumerate(
+        ((Fraction(3, 4), Fraction(1, 3)), (Fraction(1, 2), Fraction(1, 2)))
+    ):
         hist = exact(side)
-        assert sum(hist.values()) == 100
-        assert hist[keys[0]] == 25
-        assert hist[keys[0]] + hist[keys[1]] == expected
-        assert hist[keys[0]] / expected == share
-    p, q = [[x / 100 for x in counts] for counts in DRAWS]
+        # Compare the synthetic census with the four equal units in each row.
+        units = (1, 2, 1) if side == 0 else (1, 1, 2)
+        for counts in (tuple(hist[k] for k in keys), units):
+            total = sum(counts)
+            selected = counts[0] + counts[1]
+            assert Fraction(selected, total) == group_share
+            assert Fraction(counts[0], selected) == within
+            assert Fraction(counts[0], total) == group_share * within == Fraction(1, 4)
+    p, q = [[x / sum(counts) for x in counts] for counts in DRAWS]
+
     b = js([sum(p[:2]), p[2]], [sum(q[:2]), q[2]])
     j = js(p, q)
     # Only the selected group has more than one observed alignment.
@@ -84,11 +91,10 @@ def main():
         entropy(pi / 3 + (1 - pi) / 2) - pi * entropy(1 / 3) - (1 - pi) * entropy(1 / 2)
     )
     assert isclose(j, b + c, rel_tol=0, abs_tol=1e-14)
-    print(
-        "Figure 1 verified: 25/75 and 25/50 in the selected group, both 25/100 overall."
-    )
-    print("The first two patterns match in all four layers. Spanning trees: 3 and 5.")
-    print(example())
+    print("Figure 1 verified: selected group 75% vs 50%, same film within group "
+          "1/3 vs 1/2, highlighted pattern 25% in both samples (Figure 2).")
+    print("Both selected patterns match in all four layers. Spanning trees: 3 and 5.")
+
     print("Illustrative completion in bits:", dict(B=b, C=c, J=j))
 
 

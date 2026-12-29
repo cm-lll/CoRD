@@ -1,6 +1,6 @@
 # CoRD
 
-**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.7.1](https://github.com/cm-lll/CoRD/tree/v2.7.1) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 4](figure4/) · [Figure 1](#figure-1-recommendations-and-views)
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.7.2](https://github.com/cm-lll/CoRD/tree/v2.7.2) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 4](figure4/) · [Figure 1](#figure-1-recommendations-and-views)
 
 CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
@@ -75,26 +75,25 @@ The correction used references 1–3 in development, and descriptor selection us
 
 ## Figure 1. Recommendations and views
 
-Two films play at the same cinema. A viewer watches one film. A friend recommends either that film or the other one. These two patterns form the selected group. In the third drawing both users have the same node type, placing it outside that group.
+A viewer watches one of two films showing at the same cinema. A friend recommends either the same film or the other one. The red brackets in Figure 1 mark the group containing these two patterns. In the gray diagrams the friend has a different node type, so those subgraphs fall outside the group.
 
-| Count or proportion | Reference | Generated |
+| Proportion | Reference | Generated |
 | --- | ---: | ---: |
-| All subgraphs | 100 | 100 |
-| Selected group | 75 | 50 |
-| Same film in that group | 25 | 25 |
-| Other film in that group | 50 | 25 |
-| Same-film share within the group | 1/3 | 1/2 |
-| Selected same-film pattern among all subgraphs | 25% | 25% |
+| Selected group among all sampled subgraphs | 75% | 50% |
+| Same-film pattern within the selected group | 1/3 | 1/2 |
+| Highlighted pattern among all sampled subgraphs | 25% | 25% |
+
+The group becomes less frequent while the same-film pattern becomes more frequent within it. The changes cancel because 75% × 1/3 = 50% × 1/2 = 25%. This is the highlighted pattern shown in Figure 2.
 
 ~~~sh
 python -B check_figure1.py
 ~~~
 
-The [synthetic demo](figure1.py) realizes the counts exactly using disjoint five-node components. For simplicity, every remaining component has the third pattern. The paper leaves these other counts unspecified. Only the first two patterns must match layer by layer. The check verifies their three and five spanning trees and the selected group's weights (0.625 and 0.60). The full divergence depends on how the other subgraphs are chosen.
+The [synthetic demo](figure1.py) uses 100 disjoint five-node components per graph to realize these proportions. Each component is one eligible subgraph. The total is a convenient choice for the demo. The check also verifies the proportions at the four equal units shown in each row of Figure 1. It tests the layer structures, the three and five spanning trees of the same-film and different-film patterns, and the selected group's weights (0.625 and 0.60). The reported divergence uses the gray pattern for the remaining mass.
 
 ## Compare two graphs
 
-The first command below compiles the sampler with g++ and C++17 on Linux. Its `figure1_exact` field gives the counts above. The estimates of B, C and J use 24,576 random draws with replacement per graph and may vary with the seed. The second command scores the saved histograms again.
+The first command below compiles the sampler with g++ and C++17 on Linux. Its `figure1_exact` field gives the synthetic counts and corresponding shares. The estimates of B, C and J use 24,576 random draws with replacement per graph and may vary with the seed. The second command scores the saved histograms again.
 
 ~~~sh
 python -B compare.py --demo --save-counts demo-counts
@@ -112,6 +111,8 @@ With saved histograms, only Python is required. Each JSON object maps a comma-se
 ## Reproduction scope and versions
 
 The archive includes derived counts, saved estimates, held-out predictions and timing records. CPU replay does not train generators or TabPFN, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
+
+Version 2.7.2 expresses the film example in Figures 1 and 2 as proportions and checks that the same shares hold at two sample sizes. The synthetic graphs, estimator and benchmark results are unchanged.
 
 Version 2.7.1 fixes the Table 1 column used by the optional typed-PGD refit checker. CPU replay now tests all 25 typed-PGD cells through that checker as well. The results and estimator are unchanged.
 

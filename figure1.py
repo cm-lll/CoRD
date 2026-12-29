@@ -1,8 +1,8 @@
 """One synthetic realization of the selected group in Figures 1 and 2.
 
 Each disjoint component has five nodes and is one eligible induced subgraph.
-The paper specifies only the size of the selected group and the count of its
-same-film pattern. The remaining components illustrate a different user type.
+The figure shows proportions. The demo realizes them with 100 components per
+graph, using the gray pattern for subgraphs outside the selected group.
 """
 
 from collections import Counter
@@ -18,7 +18,7 @@ PATTERNS = (
     COMMON + ((1, 2, RECOMMENDS),),
     COMMON + ((1, 3, RECOMMENDS),),
 )
-# The third drawing also has a match, but is outside the selected group.
+# The gray pattern also has a match, but belongs to a different group.
 COMPONENTS = ((TYPES, PATTERNS[0]), (TYPES, PATTERNS[1]), (OTHER_TYPES, PATTERNS[0]))
 DRAWS = ((25, 50, 25), (25, 25, 50))
 
