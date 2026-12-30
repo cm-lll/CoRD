@@ -1,6 +1,6 @@
 # CoRD
 
-**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.7.2](https://github.com/cm-lll/CoRD/tree/v2.7.2) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 4](figure4/) · [Figure 1](#figure-1-recommendations-and-views)
+**Measuring cross-relation discrepancy in generated heterogeneous graphs** · [v2.7.3](https://github.com/cm-lll/CoRD/tree/v2.7.3) · [Tables 1, 2, A1 and A2](tables/) · [Figure 3](figure3/) · [Figure 4](figure4/) · [Figure A2](figure_a2/) · [Figure 1](#figure-1-recommendations-and-views)
 
 CoRD compares one reference graph with one generated graph. It samples connected, induced five-node subgraphs with at least two edge types. It groups subgraphs by the shape of each relation layer, then measures how often the layers share nodes in different ways within each group.
 
@@ -19,11 +19,11 @@ python -m pip install -r requirements.txt
 python -B replay.py
 ~~~
 
-After installation the replay runs offline on a CPU. It checks the Figure 1 example, both panels of Figures 3 and 4 and both frozen archives, reproduces the sensitivity analyses and verifies **47 data rows in four tables** against [current.json](tables/current.json). It checks Figure A1 at four sample sizes. Archived diagnostics use earlier table numbers. All intermediate work goes into temporary directories. Keep Python assertions enabled.
+After installation the replay runs offline on a CPU. It checks the Figure 1 example, both panels of Figures 3 and 4 and both frozen archives, reproduces the sensitivity analyses and verifies **47 data rows in four tables** against [current.json](tables/current.json). It checks Figure A1 at four sample sizes and verifies the paired rankings and errors in Figure A2. Archived diagnostics use earlier table numbers. All intermediate work goes into temporary directories. Keep Python assertions enabled.
 
 Full replay refits Orbit-KLR, GKLR-WL and Typed GIN-KLR from saved features and folds. It reconstructs the 756 permutation trials, including the independent draws at 0%, and checks native scores for 2,772 trials. It recomputes CoRD and typed-PGD using counts and archived out-of-fold predictions. Set `CORD_JOBS=1` to reduce memory use during refits (default 4 workers). [Inputs and protocol](experiments/)
 
-The optional manuscript check reads a local LaTeX source. It compares all four tables including row order, rounding and boldface, and checks the inclusions of Sensitivity.pdf and Ablation.pdf. Numerical checks use the plotted data. They do not parse rendered graphics or prose. Omit the source argument when using just the public release.
+The optional manuscript check reads a local LaTeX source. It compares all four tables including row order, rounding and boldface, and checks the inclusions of Sensitivity.pdf, Ablation.pdf and SensitivityChecks.pdf. Numerical checks use the plotted data. They do not parse rendered graphics or prose. Omit the source argument when using just the public release.
 
 ~~~sh
 python -B replay.py --full
@@ -62,6 +62,17 @@ python -B -m analysis.figure4 --out outputs/chart --plot
 ~~~
 
 The last command saves both CSVs, a vector PDF and an editable SVG. Use Liberation Sans for the manuscript layout. [Panel data and reading guide](figure4/) · [Calculations](analysis/figure4.py) · [Plot code](analysis/plot_figure4.py)
+
+## Figure A2. Ranking and estimation
+
+[Panel data and instructions](figure_a2/) · [Calculations](analysis/figure_a2.py) · [Plot code](analysis/plot_figure_a2.py)
+
+Figure A2 compares all six methods in Table 2 on Figure 3's trials. At 10% permutation, Direct ranks more pairs correctly than CoRD under the half-credit rule, yet its total divergence MAE is about eleven times as large. The panels report both outcomes.
+
+~~~sh
+python -m pip install -r figure_a2/requirements.txt
+python -B -m analysis.figure_a2 --out outputs/a2-verified --plot
+~~~
 
 ## What the controls show
 
@@ -111,6 +122,8 @@ With saved histograms, only Python is required. Each JSON object maps a comma-se
 ## Reproduction scope and versions
 
 The archive includes derived counts, saved estimates, held-out predictions and timing records. CPU replay does not train generators or TabPFN, rebuild the exact graph census or benchmark new hardware. Raw graphs and third-party model weights are excluded. Obtain them separately under the providers' terms for independent training. The [standalone typed-PGD workflow](refit/README.md) can refit the classifier directly from the archived descriptors and fold counts using a separate CUDA environment and the licensed TabPFN checkpoint. The fit uses no earlier project code. The original generator training, descriptor selection and exhaustive graph enumeration are outside this replay. The demo uses only synthetic data.
+
+Version 2.7.3 adds Figure A2, the two underlying CSVs, a standalone plotting command and numerical verification in the main replay. It reuses the released observations without changing the estimator or the four tables.
 
 Version 2.7.2 expresses the film example in Figures 1 and 2 as proportions and checks that the same shares hold at two sample sizes. The synthetic graphs, estimator and benchmark results are unchanged.
 

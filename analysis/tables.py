@@ -180,10 +180,14 @@ def make(work, full=False):
 
 
 def from_tex(path):
-    """Check the four printed tables and Figures 3–4 in the main text."""
+    """Check the four printed tables and the inclusion of Figures 3, 4 and A2."""
     main, appendix = path.read_text(encoding='utf-8').split(r'\begin{appendices}', 1)
     result = {}
     figures = re.findall(r'\\begin\{figure\}(.*?)\\end\{figure\}', main, re.S)
+    checks = [body for body in re.findall(r'\\begin\{figure\}(.*?)\\end\{figure\}', appendix, re.S)
+              if r'\label{fig:checks}' in body]
+    if len(checks) != 1 or '{SensitivityChecks.pdf}' not in checks[0]:
+        raise ValueError('Expected SensitivityChecks.pdf for Figure A2')
     if len(figures) != 4:
         raise ValueError('Expected four main figures')
     for f, name, label in zip(figures[2:], ['Sensitivity.pdf','Ablation.pdf'], ['sensitivity','ablation']):

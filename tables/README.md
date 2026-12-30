@@ -1,4 +1,4 @@
-# CoRD results for v2.7.2
+# CoRD results for v2.7.3
 
 Mean absolute error in millionths of a bit. **Bold** indicates the smallest observed error where marked in the manuscript. C is the within-group component and J is total local divergence. [Machine-readable rows](current.json) · [Computation](../analysis/tables.py) · [Replay instructions](../README.md)
 
@@ -51,6 +51,8 @@ The same-graph comparison uses 126 trials. Each other control uses 1,008 trials.
 |  | J | 1236.7 | 3237.9 | 2816.4 | 2872.9 | 342.0 | **331.5** |
 
 ## Figure 3. Sensitivity to structural changes
+
+[Figure A2](../figure_a2/) compares the Table 2 methods on these trials and gives the absolute errors at each permutation rate.
 
 [Paired accuracy and reference resampling ranges](../figure3/) cover five permutation rates versus zero and strong versus weak changes at matched group frequencies.
 

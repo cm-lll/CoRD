@@ -17,6 +17,8 @@ Each dataset supplied six 192-node induced graphs. A separate preliminary graph 
 
 The [shared inputs and evaluation protocol](experiments/) cover the three kernel classifiers in Table 1 and the native-scale graph evaluators in Figure 3. The [paired sensitivity analysis](figure3/) uses the full score J for CoRD and typed-PGD and the original score scale for each of four other evaluators. Only the matched-frequency intervention isolates within-group changes. Permuting a single layer can change both B and C.
 
+[Figure A2](figure_a2/) takes the same permutation and matched trials and applies the six Table 2 methods. Rankings use the estimated total score J. In the permutation experiment we also compare the estimates of J and C with their exact targets at each rate, including the independent zero-rate sample. Each error is the mean of absolute trial errors. Rankings can be accurate even when both members of a pair have similar bias.
+
 ## Descriptor selection and scoring
 
 For typed-PGD we fixed one descriptor per dataset before refitting the classifier at the main sampling budget. Candidates were four-node orbits, typed graphlets, clustering, degrees, spectra and random graph neural network embeddings. Earlier descriptor selection pooled four batches of 48 observations per source from references 1–4 and earlier CP outputs. We selected the largest mean of the four stratified fold distances after taking the square root of the clipped score in each fold. These references overlap the evaluation set. Their historical CP outputs differ from the current outputs.
@@ -51,7 +53,7 @@ In the mixed-change check, each shared group's two alignment distributions are i
 
 For analyses using all references we use 20,000 reference resamples within datasets. The two-reference diagnostic in the text enumerates all ordered draws with replacement. Each dataset contributes 4 ordered draws, so there are 4^7 equally weighted outcomes. Positive differences are baseline MAE minus CoRD MAE. The first stage of replay also verifies the older Monte Carlo summaries for the subset.
 
-The optional manuscript check compares the four tables including row labels, order, rounding and bold minima. It also checks the inclusion of Sensitivity.pdf and Ablation.pdf as Figures 3 and 4. Verification of the plotted data uses the archived trials and the figure CSV files. Archived TeX fragments and logs use historical table numbers and precision. No paper source is included or sent to a service.
+The optional manuscript check compares the four tables including row labels, order, rounding and bold minima. It also checks the inclusion of Sensitivity.pdf, Ablation.pdf and SensitivityChecks.pdf as Figures 3, 4 and A2. Verification of the plotted data uses the archived trials and the figure CSV files. Archived TeX fragments and logs use historical table numbers and precision. No paper source is included or sent to a service.
 
 ## Four sampling budgets in Table A2
 
